@@ -1,0 +1,34 @@
+<div class="container-historique-logs">
+    <div class="bloc custom-shadow">
+        @if (loadingLogsListe()) {
+            <app-loader-logo [width]="50"></app-loader-logo>
+        } @else {
+            <div class="wrapper-historique-logs d-flex flex-column">
+                <div class="title-historique-logs">Journal des modifications</div>
+                <div class="wrapper-search-and-refresh d-flex">
+                    <app-search-bar (searchChange)="onFilterTextBoxChanged($event)"></app-search-bar>
+                    <app-refresh-component (refresh)="refreshListLogs()"></app-refresh-component>
+                </div>
+
+                <div class="container-historique-tab">
+                    <ag-grid-angular class="ag-theme-alpine" style="height:45vh;width: auto;" [columnDefs]="colDefs"
+                                     [defaultColDef]="defaultColDef" [rowData]="rowData" [rowHeight]="50"
+                                     [animateRows]="true"
+                                     [pagination]="true" [paginationPageSize]="paginationPageSize"
+                                     (gridReady)="onGridReady($event)" [localeText]="localeTextFr"
+                                     [gridOptions]="gridOptions"
+                                     [autoSizeStrategy]="autoSizeStrategy"
+                                     [suppressRowHoverHighlight]="true"
+                                     (firstDataRendered)="firstDataRendered($event)"
+                                     [context]="context"
+                    >
+                    </ag-grid-angular>
+                </div>
+            </div>
+
+        }
+
+    </div>
+
+
+</div>

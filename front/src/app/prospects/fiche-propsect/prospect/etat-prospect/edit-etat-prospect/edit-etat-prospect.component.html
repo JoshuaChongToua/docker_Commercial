@@ -1,0 +1,30 @@
+<div class="content-edit-etat-prospect">
+    <div class="wrapper-heading">
+        <h5>Modifier le statut du prospect</h5>
+    </div>
+    <div class="wrapper-cross-btn">
+        <button class="cross-btn" (click)="closeModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" id="Outline" viewBox="0 0 24 24">
+                <path
+                    d="M18,6h0a1,1,0,0,0-1.414,0L12,10.586,7.414,6A1,1,0,0,0,6,6H6A1,1,0,0,0,6,7.414L10.586,12,6,16.586A1,1,0,0,0,6,18H6a1,1,0,0,0,1.414,0L12,13.414,16.586,18A1,1,0,0,0,18,18h0a1,1,0,0,0,0-1.414L13.414,12,18,7.414A1,1,0,0,0,18,6Z"/>
+            </svg>
+        </button>
+    </div>
+    <div class="container-input">
+        <mat-form-field appearance="outline">
+            <mat-label>Statut du prospect</mat-label>
+            <mat-select [formControl]="newEtatProspectForm">
+                @for (statut of listeStatus(); track $index) {
+                    <mat-option [value]="statut.id">{{ statut.nom }}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+    </div>
+    <div class="wrapper-cta">
+        @if (newEtatProspectForm.valid && !newEtatProspectForm.pristine) {
+            <button class="btn-main-outline" (click)="sendNewEtat()">Enregistrer</button>
+        } @else {
+            <button class="btn-main-outline disabled">Enregistrer</button>
+        }
+    </div>
+</div>

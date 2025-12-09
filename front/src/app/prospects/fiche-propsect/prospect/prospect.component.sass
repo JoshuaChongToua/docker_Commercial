@@ -1,0 +1,79 @@
+@use '../../../../variables' as *
+
+.wrapper-bloc
+    margin-top: 20px
+    width: 100%
+    gap: 20px
+    flex-direction: column
+
+    .line-blocs
+        gap: 20px
+
+        .custom-bloc
+            background-color: var(--bloc-color)
+            border-radius: 20px
+            padding: 20px
+
+            &.infos
+                flex-grow: 1
+
+            &.histo-etat
+                flex-grow: 1
+
+            .cta-switch-edit-infos
+                background-color: var(--bg-color)
+                border-radius: 12px
+                width: 35px
+                height: 35px
+                display: flex
+                justify-content: center
+                align-items: center
+                cursor: pointer
+
+                svg
+                    fill: $main-color
+
+        .column-bloc
+            gap: 20px
+
+            &.first
+                width: 45%
+                transition: 1s all
+
+            &.second
+                flex-direction: column
+                width: 25%
+
+                .custom-bloc.abo
+                    flex-grow: 1
+
+            &.third
+                display: flex
+                flex-direction: column
+                width: 30%
+
+                .custom-bloc
+
+                    &.agenda
+                        flex-grow: 1
+
+        &.second
+            .column-bloc.first
+                flex-grow: 2
+
+                .alertes-commentaires-rdv
+                    width: 100%
+
+            .column-bloc.second
+                display: flex
+                flex-direction: column
+                flex-grow: 1
+                max-width: 470px
+                gap: 20px
+
+                .add-alertes-commentaires-rdv
+                    height: fit-content
+                    padding: 0
+
+
+

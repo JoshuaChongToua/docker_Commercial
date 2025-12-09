@@ -1,0 +1,59 @@
+@use '../../../../../variables' as *
+
+.content-bloc
+    display: flex
+    flex-wrap: wrap
+    gap: 10px
+    margin-top: 20px
+
+    .line
+        display: flex
+        width: 100%
+        gap: 10px
+
+        .bloc
+            display: flex
+            flex-direction: column
+            align-items: flex-start
+            gap: 5px
+            min-width: 32%
+
+            .entete
+                color: var(--text-color-third)
+                font-size: 16px
+
+            .valeur
+                font-weight: bold
+
+    .wrapper-cta
+        display: flex
+        gap: 20px
+        width: 100%
+        margin-top: 30px
+
+        .wrapper-cloture-contrat
+            button.btn-main-outline
+                color: $error-color
+                border-color: $error-color
+
+                &:hover
+                    background-color: transparent !important
+                    color: $error-color !important
+
+    .line-input
+        display: flex
+        gap: 20px
+        width: 100%
+
+
+        input
+            color: var(--text-color-main)
+
+        &.qte-prix-moyen-paiement, &.duree-date-titulaire
+            mat-form-field
+                width: 33%
+
+.wrapper-save-btn
+    width: 100%
+    display: flex
+    gap: 20px

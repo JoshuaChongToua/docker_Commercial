@@ -1,0 +1,101 @@
+@use '../../../../../../variables' as *
+.hors-periode-essai
+    .infos-consos
+        .wrapper-type
+            padding: 20px 0
+
+            .type
+                font-size: 16px
+                font-weight: 600
+
+        .nb-credits-dispos
+            .nb
+                font-size: 24px
+                font-weight: 700
+
+            .detail-prix
+                //font-weight: 600
+                .color
+                    font-weight: 600
+                    color: $main-color
+
+.consommation-graphique
+    width: 100%
+    height: fit-content
+    border-radius: 15px
+
+    .header-consommation
+        .title-consommation
+            margin-bottom: 0
+
+    .conso-barre-wrapper
+        display: flex
+        flex-direction: column
+
+        .barre-pleine
+            width: 100%
+            background-color: #d4e0fa !important
+            min-height: 25px
+            border-radius: 15px
+            margin: 30px 0
+            position: relative
+
+            .consommation
+                min-height: 25px
+                border-radius: 15px
+                transition: 0.3s all ease-in-out
+
+                &.vert
+                    background-color: $validation-color
+
+                &.orange
+                    background-color: $warning-color
+
+                &.rouge
+                    background-color: $error-color
+
+        .conso-ecrite-wrapper
+            width: 100%
+            text-align: center
+            margin-bottom: 30px
+
+            p
+                margin-bottom: 0
+                min-width: 55%
+
+            .credits-consommes
+                color: var(--text-color-main)
+                border-radius: 5px
+                padding: 5px
+                position: relative
+                display: inline-block
+
+                &:after
+                    content: ""
+                    width: 20px
+                    height: 20px
+                    display: block
+                    position: absolute
+                    right: -20px
+                    top: 50%
+                    transform: translateY(-50%)
+                    border-radius: 50px
+
+                &.vert
+                    &:after
+                        background-color: $validation-color
+
+                &.orange
+                    &:after
+                        background-color: $warning-color
+
+                &.rouge
+                    &:after
+                        background-color: $error-color
+
+                span
+                    color: var(--text-color-main)
+
+            .credits-restants
+                position: relative
+                display: inline-block

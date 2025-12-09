@@ -1,0 +1,29 @@
+<div class="container-tranfert-prospect-to-client">
+    <div class="wrapper-heading">
+        <h5>
+            Transfert en client
+        </h5>
+    </div>
+    @if (prospect) {
+        <div class="content" [ngClass]="prospect.plateforme.id != 1 ? 'unavailable' : ''">
+            <div class="text-explicatif">
+                <p>
+                    Toutes les informations de la fiche prospect doivent être complétées afin de procéder au transfert
+                    du
+                    prospect en client. Les alertes et commentaires seront également transférés.
+                </p>
+            </div>
+            @if (prospect.plateforme.id == 1) {
+                <div class="wrapper-cta">
+                    <button class="btn-main-outline" (click)="openConfirm('convertir')">
+                        Convertir en client
+                    </button>
+                    <button class="btn-main-outline" (click)="openConfirm('associer')">
+                        Associer
+                    </button>
+                </div>
+            }
+        </div>
+    }
+</div>
+

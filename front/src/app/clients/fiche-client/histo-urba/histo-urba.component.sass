@@ -1,0 +1,75 @@
+@use '../../../../variables' as *
+
+.container-historique-urba
+    padding-top: 40px
+
+    .bloc
+        background-color: var(--bloc-color)
+        border-radius: 15px
+        padding: 20px
+
+    .wrapper-search-and-refresh
+        align-items: center
+        justify-content: space-between
+        margin: 20px 0 10px
+
+        app-search-bar
+            width: 50%
+
+        .container-refresh
+            background-color: var(--bloc-color)
+            border-radius: 8px
+            padding: 10px
+            cursor: pointer
+
+            svg
+                width: 20px
+                height: 20px
+                fill: var(--text-color-main)
+
+    .container-historique-tab
+
+        ::ng-deep .ag-cell
+            display: bloc
+
+
+            &.violet
+                .libelle-status
+                    padding: 5px 15px
+                    border-radius: 15px
+                    color: #fff
+                    text-align: center
+                    background-color: $violet-color
+
+
+            &.orange
+                .libelle-status
+                    padding: 5px 15px
+                    border-radius: 15px
+                    color: #fff
+                    text-align: center
+                    background-color: $warning-color
+
+            &.vert
+                .libelle-status
+                    padding: 5px 15px
+                    border-radius: 15px
+                    color: #fff
+                    text-align: center
+                    background-color: $validation-color
+
+            &.rouge
+                .libelle-status
+                    padding: 5px 15px
+                    border-radius: 15px
+                    color: #fff
+                    text-align: center
+                    background-color: $error-color
+
+
+
+
+
+.title-historique-urba
+    font-weight: 700
+    font-size: 24px

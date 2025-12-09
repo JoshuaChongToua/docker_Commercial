@@ -1,0 +1,50 @@
+{% extends "emailBase.html.twig" %}
+
+
+{% block body %}
+
+	<!-- Corps du message -->
+		<tr>
+			<td colspan="2">
+				<p>Bonjour,</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2">
+				<p>{{ sujet }}</p>
+			</td>
+
+		</tr>
+		<tr>
+			<td colspan="2">
+				<p>La facture
+					{{ facture.numero }}
+					{% if abonnement.id is not null %}
+						correspondant à votre abonnement n°{{ abonnement.id }}
+					{% endif %}
+				</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2">
+				<p>
+					Retrouvez votre facture directement depuis la rubrique «
+					<a href="https://www.nota-risques-urba.fr">Mon compte</a>
+					» puis
+					Contrat et factures
+					»
+				</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2">
+				<p>
+					Nous nous tenons bien entendu à votre disposition pour toute question et vous remercions
+										                pour votre confiance.
+				</p>
+			</td>
+
+		</tr>
+
+
+{% endblock %}

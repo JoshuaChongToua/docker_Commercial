@@ -1,0 +1,11 @@
+<mat-form-field class="select-commercial-form" appearance="outline">
+    <mat-label class="nom-info">Commercial</mat-label>
+    <mat-select (selectionChange)="onSelectCommercial($event.value)">
+
+        <mat-option [value]="commercialConnected()?.id">-- Aucun --</mat-option>
+
+        @for (commercial of infosAllCommerciaux$ | async; track $index) {
+            <mat-option [value]="commercial.id">{{ commercial.prenom }} {{ commercial.nom }}</mat-option>
+        }
+    </mat-select>
+</mat-form-field>

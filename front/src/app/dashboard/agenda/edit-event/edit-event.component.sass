@@ -1,0 +1,233 @@
+@use '../../../../variables' as *
+
+.bloc
+    background-color: var(--bloc-color)
+    padding: 25px
+    border-radius: 15px
+    .wrapper-header
+        display: flex
+        align-items: center
+        gap: 20px
+
+        h2
+            margin: 0
+
+        .wrapper-icon
+            display: flex
+            justify-content: center
+            padding: 15px
+            border-radius: 15px
+
+            svg
+                width: 20px
+                height: 20px
+                fill: #ffffff
+
+            &.alertes
+                background-color: $alerte-color
+
+            &.rdv
+                background-color: $rendez-vous-color
+
+        .wrapper-cross-btn
+            display: flex
+            justify-content: end
+            flex-grow: 1
+
+            .cross-btn
+                padding: 15px
+                border-radius: 15px
+                background-color: var(--bg-color)
+                display: flex
+                justify-content: center
+                align-items: center
+                border: none !important
+                outline: none !important
+
+                &:hover
+                    svg
+                        fill: $error-color
+
+                svg
+                    width: 20px
+                    height: 20px
+                    fill: var(--text-color-main)
+
+            .go-back-btn:hover
+                svg
+                    fill: $main-color
+
+
+    .infos-contact-wrapper
+        margin-top: 30px
+        display: flex
+        flex-direction: column
+
+        .line
+            width: 100%
+            display: flex
+
+            .libelle-data
+                display: flex
+                flex-direction: column
+                width: 50%
+                margin: 10px 0
+
+                .libelle
+                    color: var(--text-color-second)
+                    font-size: 14px
+
+
+                .data
+                    font-weight: bold
+
+                    a
+                        display: flex
+                        align-items: center
+
+                    svg
+                        margin-left: 10px
+
+                    &.plateforme
+                        display: flex
+                        gap: 10px
+
+                        .pastille
+                            display: block
+                            width: 20px
+                            height: 20px
+                            border-radius: 50px
+
+                            &.nota
+                                background-color: $not-dore
+
+                            &.natural
+                                background-color: $nr-orange
+
+                            &.ere
+                                background-color: $ep-vert
+
+    .form-container
+        margin-top: 30px
+
+        .form
+
+            .input-label
+                display: flex
+                justify-content: center
+                width: 50%
+
+                label
+                    padding: 6px 18px
+                    border-radius: 50px
+                    cursor: pointer
+                    width: 100%
+                    text-align: center
+                    user-select: none !important
+
+                input:checked + label
+                    background-color: $main-color
+                    color: #ffffff
+
+            .content
+                .line
+                    mat-form-field
+                        width: 100%
+
+                    &.date-heure
+                        display: flex
+                        gap: 15px
+
+                        mat-form-field
+                            width: 50%
+
+                .wrapper-send-btn
+                    display: flex
+                    justify-content: space-between
+                    margin-top: 30px
+                    gap: 25px
+
+                    button
+                        width: 50%
+
+                        &.cancel-btn
+                            border: 2px solid var(--text-color-third) !important
+                            background-color: transparent !important
+                            color: var(--text-color-third) !important
+
+                .masquer-alerte-rdv
+                    display: flex
+                    justify-content: center
+                    margin-top: 20px
+
+                    label
+                        position: relative
+                        user-select: none
+                        padding-left: 25px
+
+                        &:before
+                            content: ""
+                            width: 15px
+                            height: 15px
+                            border: 1px solid $main-color
+                            position: absolute
+                            left: 0
+                            top: 50%
+                            transform: translateY(-50%)
+                            border-radius: 4px
+
+                    input:checked + label
+                        &:before
+                            background-color: $main-color
+
+                .services-choice
+                    display: flex
+                    flex-direction: column
+                    padding: 0
+
+                    label
+                        padding-left: 25px
+
+                        &:before
+                            left: 0
+
+                    .wrapper-input
+                        display: flex
+                        justify-content: space-between
+                        padding: 15px 0
+
+.wrapper-statut
+    .libelle
+        color: var(--text-color-second)
+        font-size: 14px
+
+    .custom-radio-traitement
+        display: flex
+        gap: 20px
+
+        label
+            min-width: 35%
+            background-color: #F4F7FE
+            color: #AEB8D5
+            border-radius: 10px
+            padding: 15px 15px
+            text-align: center
+            cursor: pointer
+            display: flex
+            justify-content: center
+            transition: 0.5s all ease-in-out
+            font-weight: bold
+            user-select: none
+
+        input:checked + label.a-traiter
+            background-color: $light-red
+            color: $error-color
+            flex-grow: 1
+
+
+        input:checked + label.traitee
+            background-color: $light-green
+            color: $validation-color
+            flex-grow: 1
+
+

@@ -1,0 +1,58 @@
+<div class="wrapper-edition-utilisateur">
+    <div class="wrapper-title">
+        <h2>Modifier un utilisateur</h2>
+        <div class="wrapper-cross-btn">
+            <button class="cross-btn" (click)="closeModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" id="Outline" viewBox="0 0 24 24">
+                    <path
+                        d="M18,6h0a1,1,0,0,0-1.414,0L12,10.586,7.414,6A1,1,0,0,0,6,6H6A1,1,0,0,0,6,7.414L10.586,12,6,16.586A1,1,0,0,0,6,18H6a1,1,0,0,0,1.414,0L12,13.414,16.586,18A1,1,0,0,0,18,18h0a1,1,0,0,0,0-1.414L13.414,12,18,7.414A1,1,0,0,0,18,6Z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+    <div class="wrapper-form" [formGroup]="editUtilisateurForm">
+        <div class="line">
+            <mat-form-field appearance="outline">
+                <mat-label>Email</mat-label>
+                <input type="text" matInput formControlName="email">
+                <mat-error>{{ getFormControlErrorText(editUtilisateurForm.get('email')!) }}</mat-error>
+            </mat-form-field>
+        </div>
+        <div class="line">
+            <mat-form-field appearance="outline">
+                <mat-label>Prénom</mat-label>
+                <input type="text" matInput formControlName="prenom">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Nom</mat-label>
+                <input type="text" matInput formControlName="nom">
+            </mat-form-field>
+        </div>
+        <div class="line">
+            <mat-form-field appearance="outline">
+                <mat-label>Role</mat-label>
+                <mat-select formControlName="roles">
+                    <mat-option [value]="'ROLE_COMMERCIAL'">ROLE_COMMERCIAL</mat-option>
+                    <mat-option [value]="'ROLE_RESPONSABLE_COMMERCIAL'">ROLE_RESPONSABLE_COMMERCIAL</mat-option>
+                    <mat-option [value]="'ROLE_COMPTABLE'">ROLE_COMPTABLE</mat-option>
+                    <mat-option [value]="'ROLE_ADMIN'">ROLE_ADMIN</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="wrapper-submit-btn d-flex justify-content-center">
+            @if (!sendingEditFormLoader()) {
+                @if (editUtilisateurForm.valid && !editUtilisateurForm.pristine) {
+                    <button class="btn-main" (click)="sendingEditForm()">
+                        Enregistrer
+                    </button>
+                } @else {
+                    <button class="btn-main disabled" [disabled]="true">
+                        Enregistrer
+                    </button>
+                }
+            } @else {
+                <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+            }
+        </div>
+    </div>
+</div>

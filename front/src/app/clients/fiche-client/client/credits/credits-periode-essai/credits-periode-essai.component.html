@@ -1,0 +1,49 @@
+<div class="periode-essai">
+    <div class="infos-consos">
+        <div class="wrapper-type">
+            <span class="type">Période d'essai {{ jourRestantsPeriodeEssaiErp < 0 ? 'dépassée' : '' }}</span>
+        </div>
+        <div class="fin-periode">
+            @if (jourRestantsPeriodeEssaiErp > 0) {
+                <span class="date">Fin dans
+                    <span class="color">{{ jourRestantsPeriodeEssaiErp }} jour(s)</span>
+                    ({{ client.etude.date_fin_periode_gratuite_erp | date : 'dd/MM/yyyy, h:mm' }})
+                </span>
+            } @else if (jourRestantsPeriodeEssaiErp < 0) {
+                <span class="date">Depuis
+                    <span class="color">{{ jourRestantsPeriodeEssaiErp }} jour(s)</span>
+                    ({{ client.etude.date_fin_periode_gratuite_erp | date : 'dd/MM/yyyy, h:mm' }})
+                </span>
+            } @else {
+                <span class="date">Fin
+                    <span class="color">aujourd'hui</span>
+                    ({{ client.etude.date_fin_periode_gratuite_erp | date : 'dd/MM/yyyy, h:mm' }})
+                </span>
+            }
+        </div>
+    </div>
+</div>
+<div class="consommation-graphique">
+    <div class="conso-barre-wrapper">
+        @if (jourRestantsPeriodeEssaiErp > 0) {
+            <div class="barre-pleine pack">
+                <div class="consommation" [style]="{width :100 - pourcentageConsommationPack + '%'}"
+                     [ngClass]="couleur">
+                </div>
+            </div>
+
+        }
+        <p class="credits-offerts periode-essai" [ngClass]="couleur">
+            <span class="fw-bold">{{ consommation + solde() }} crédits offerts </span><span>en periode d'essai</span>
+        </p>
+        <p class="credits-restants periode-essai" [ngClass]="couleur">
+            <span class="fw-bold">{{ solde() }}</span>
+            crédits restants
+        </p>
+        <div class="wrapper-btn">
+            <button class="btn-main-outline" (click)="switchOngletToDisplay('gestion')">
+                Créer une offre
+            </button>
+        </div>
+    </div>
+</div>

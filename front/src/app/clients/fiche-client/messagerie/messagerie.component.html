@@ -1,0 +1,63 @@
+@if (view == 'all-conversation-view') {
+<div class="wrapper-blocs">
+    @if (!listeDesConversationsLoadinng()) {
+    <div class="bloc custom-shadow filter-bloc d-flex">
+        <div class="wrapper-input-filtre">
+            <legend>Messages</legend>
+
+            <ul class="filter-messagerie read-unread">
+                <li>
+                    <input class="d-none" id="all" type="radio" [(ngModel)]="filterRead" name="filter_read"
+                        [value]="'all'" (change)="onFilterReadUnreadChange()">
+                    <label class="read-unread" for="all">Tous</label>
+                </li>
+                <li>
+                    <input class="d-none" id="unread" type="radio" [(ngModel)]="filterRead" name="filter_read"
+                        [value]="'unread'" (change)="onFilterReadUnreadChange()">
+                    <label class="read-unread" for="unread">Non lus</label>
+                </li>
+
+            </ul>
+            <legend>Services</legend>
+
+            <ul class="filter-messagerie service">
+                @for (service of listeServices$ | async; track $index) {
+                <li>
+                    <input class="d-none" type="checkbox" (change)="onFilterServiceChange()"
+                        [(ngModel)]="filters[service.slug]" id="{{service.slug}}" [checked]="filters[service.slug]">
+                    <label [ngClass]="service.slug" for="{{service.slug}}">{{ service.libelle }}</label>
+                </li>
+                }
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="bloc custom-shadow liste-conversations-bloc">
+        <div class="wrapper-search-and-refresh d-flex">
+            <app-search-bar (searchChange)="onFilterTextBoxChanged($event)"></app-search-bar>
+            <div class="wrapper-new-msg-refresh d-flex">
+                @if (!isGlobaleMessagerie) {
+                <div class="wrapper-btn-wew-msg">
+                    <button class="btn-main" (click)="openNewConversation()">Nouveau message</button>
+                </div>
+                }
+                <app-refresh-component (refresh)="refreshListeConversations()"></app-refresh-component>
+            </div>
+        </div>
+        <ag-grid-angular class="ag-theme-alpine" [style]="{height: heightAgGrid,width: 'auto'}" [columnDefs]="colDefs"
+            [defaultColDef]="defaultColDef" [rowData]="filteredData" [rowHeight]="50" [animateRows]="true"
+            [pagination]="true" [paginationPageSize]="paginationPageSize" (gridReady)="onGridReady($event)"
+            [localeText]="localeTextFr" [gridOptions]="gridOptions" [suppressRowHoverHighlight]="true"
+            (firstDataRendered)="firstDataRendered($event)" (rowDoubleClicked)="onRowDoubleCLiked($event)"
+            [context]="context">
+        </ag-grid-angular>
+    </div>
+    } @else {
+    <app-loader-logo [width]="45" [height]="45"></app-loader-logo>
+    }
+</div>
+} @else if (view == 'single-conversation-view') {
+<app-single-conversation [singleConversation]="selectionnedConv" (siwtchToAllView)="switchToAllConvView()"
+    [edited]="bricolage" [client]="client"></app-single-conversation>
+}

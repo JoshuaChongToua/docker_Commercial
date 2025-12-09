@@ -1,0 +1,100 @@
+<div class="bloc custom-shadow bloc-facturation">
+    <div class="header-bloc">
+        <h5>Adresse de facturation</h5>
+    </div>
+    <div class="content-bloc" [formGroup]="adresseFacturationForm">
+        <p>
+            <span>
+                Adresse de facturation actuelle :
+            </span>
+            <span class="fw-bold">
+
+                {{
+                    client.etude.adresse_facturation ?
+                        client.etude.adresse_facturation + ' - ' + client.etude.cp_facturation + ' - ' +
+                        client.etude.ville_facturation :
+                        client.etude.adresse + ' - ' + client.etude.cp + ' - ' + client.etude.ville
+                }}
+            </span>
+        </p>
+        <div class="wrapper-form-adresse-facturation">
+
+
+            @if (showFormFacturation) {
+                <div class="formEditAdresse">
+
+                    <div class="line-input">
+                        <mat-form-field appearance="outline" class="w-50 adresse">
+                            <mat-label>Adresse</mat-label>
+                            <input matInput type="text" formControlName="adresse">
+                            <mat-error>{{ errors.adresse }}</mat-error>
+                        </mat-form-field>
+                        <mat-form-field appearance="outline" class="w-50 code-postal">
+                            <mat-label>Code postal</mat-label>
+                            <input matInput type="text" formControlName="code_postal" (input)="rechercheVille()">
+                            <mat-error>{{ errors.code_postal }}</mat-error>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline" class="w-50 ville">
+
+                            <mat-label>
+                                Ville
+                            </mat-label>
+                            @if (listeVilles.length > 0) {
+                                <mat-select matInput type="text" formControlName="ville">
+                                    @for (ville of listeVilles; track $index) {
+                                        <mat-option value={{ville.nom}}>{{ ville.nom }}
+                                        </mat-option>
+                                    }
+                                </mat-select>
+                            } @else {
+                                <input readonly="true" matInput formControlName="ville">
+                            }
+                            <mat-error>{{ errors.ville }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="wrapper-save-btn">
+                    @if (adresseFacturationForm.valid && !adresseFacturationForm.pristine) {
+
+
+                        <div class="modif-adresse-facturation">
+                            <button class="btn-main-outline" (click)="annulerEditionAdresseFacturation()">
+                                Annuler
+                            </button>
+                            @if (loadingAdresseFacturation()) {
+                                <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+                            } @else {
+                                <button class="btn-main-outline"
+                                        (click)="sendEditionAdresseFacturation() ; showFormadresseFacturationForm()">
+                                    Enregistrer
+                                </button>
+                            }
+
+                        </div>
+                    } @else {
+                        <div class="modif-adresse-facturation">
+                            <button class="btn-main-outline" (click)="showFormadresseFacturationForm()">
+                                Retour
+                            </button>
+
+                            <button class="btn-main disabled">
+                                Enregister
+                            </button>
+                        </div>
+                    }
+                </div>
+            }
+
+            @if (!showFormFacturation) {
+                <div class="modif-adresse-facturation">
+                    <button class="btn-main-outline btn-valid-adressefacturation"
+                            (click)="showFormadresseFacturationForm()">
+                        Modifier l'adresse de facturation
+                    </button>
+
+                </div>
+            }
+        </div>
+    </div>
+</div>

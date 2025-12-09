@@ -1,0 +1,79 @@
+<div class="bloc">
+    <div class="heading">
+        <div class="wrapper-title-picto">
+            <div class="picto">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_4554_42697)">
+                        <path
+                            d="M6.0195 9C8.50125 9 10.5195 6.98175 10.5195 4.5C10.5195 2.01825 8.5005 0 6.0195 0C3.5385 0 1.5195 2.01825 1.5195 4.5C1.5195 6.98175 3.53775 9 6.0195 9ZM6.0195 2.25C7.26 2.25 8.2695 3.2595 8.2695 4.5C8.2695 5.7405 7.26 6.75 6.0195 6.75C4.779 6.75 3.7695 5.7405 3.7695 4.5C3.7695 3.2595 4.779 2.25 6.0195 2.25ZM7.5 11.625C7.5 12.2467 6.99675 12.75 6.375 12.75C4.10025 12.75 2.25 14.6003 2.25 16.875C2.25 17.4967 1.74675 18 1.125 18C0.50325 18 0 17.4967 0 16.875C0 13.3597 2.85975 10.5 6.375 10.5C6.99675 10.5 7.5 11.0033 7.5 11.625ZM17.7323 13.3237L15.9578 14.769L16.692 17.004C16.7925 17.3063 16.6905 17.6392 16.4377 17.8335C16.185 18.0278 15.837 18.0413 15.5707 17.868L13.5052 16.5233L11.4742 17.8822C11.3482 17.967 11.2028 18.009 11.0573 18.009C10.899 18.009 10.7407 17.9587 10.6073 17.859C10.3523 17.6685 10.2465 17.337 10.3417 17.0333L11.0475 14.7712L9.26475 13.3207C9.02475 13.1175 8.937 12.786 9.04575 12.4905C9.1545 12.195 9.435 11.9992 9.74925 11.9992H12L12.7965 9.76425C12.906 9.471 13.1865 9.276 13.4993 9.276C13.812 9.276 14.0925 9.471 14.202 9.76425L14.9985 11.9992H17.2493C17.5643 11.9992 17.8455 12.1965 17.9535 12.492C18.0615 12.7882 17.973 13.1205 17.7323 13.3237Z"
+                            fill="white"/>
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_4554_42697">
+                            <rect width="18" height="18" fill="white"/>
+                        </clipPath>
+                    </defs>
+                </svg>
+            </div>
+
+            <h5>Ajouter un utilisateur</h5>
+        </div>
+        <div class="wrapper-cross-btn">
+            <button class="cross-btn" (click)="closeModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" id="Outline" viewBox="0 0 24 24">
+                    <path
+                        d="M18,6h0a1,1,0,0,0-1.414,0L12,10.586,7.414,6A1,1,0,0,0,6,6H6A1,1,0,0,0,6,7.414L10.586,12,6,16.586A1,1,0,0,0,6,18H6a1,1,0,0,0,1.414,0L12,13.414,16.586,18A1,1,0,0,0,18,18h0a1,1,0,0,0,0-1.414L13.414,12,18,7.414A1,1,0,0,0,18,6Z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+    <div class="content">
+        <div class="form" [formGroup]="createUtilisateurForm">
+            <div class="line">
+                <mat-form-field appearance="outline">
+                    <mat-label>Nom</mat-label>
+                    <input type="text" matInput formControlName="nom">
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Prénom</mat-label>
+                    <input type="text" matInput formControlName="prenom">
+                </mat-form-field>
+            </div>
+            <div class="line">
+                <mat-form-field appearance="outline">
+                    <mat-label>Mail</mat-label>
+                    <input type="text" matInput formControlName="email">
+                    <mat-error>{{ getFormControlErrorText(createUtilisateurForm.get('email')!) }}</mat-error>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Role</mat-label>
+                    <mat-select formControlName="roles">
+                        <mat-option [value]="'ROLE_COMMERCIAL'">Commercial</mat-option>
+                        <mat-option [value]="'ROLE_ASSISTANT_COMMERCIAL'">Assistant commercial</mat-option>
+                        <mat-option [value]="'ROLE_RESPONSABLE_COMMERCIAL'">Respondable Commercial</mat-option>
+                        <mat-option [value]="'ROLE_COMPTABLE'">Comptable</mat-option>
+                        <mat-option [value]="'ROLE_ADMIN'">Admin</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div class="line">
+                <div class="wrapper-sumbmit-btn">
+                    @if (!sendingCreationLoading()) {
+
+                        @if (createUtilisateurForm.valid) {
+                            <button class="btn-main-outline" (click)="sendFormCreationUtilisateur()">Envoyer le lien
+                                d'activation
+                            </button>
+                        } @else {
+                            <button class="btn-main-outline disabled">Envoyer le lien
+                                d'activation
+                            </button>
+                        }
+                    } @else {
+                        <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

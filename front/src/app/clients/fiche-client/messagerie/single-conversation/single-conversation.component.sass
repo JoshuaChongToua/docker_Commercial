@@ -1,0 +1,136 @@
+@use '../../../../../variables' as *
+
+app-single-conversation
+    display: flex
+    flex-wrap: wrap
+    height: 100%
+
+    .wrapper-bloc
+        width: 100%
+        margin-top: 30px
+
+        .bloc
+            width: 100%
+            background-color: var(--bloc-color)
+            border-radius: 15px
+
+            .wrapper-single-conversation
+                padding: 25px
+                width: 100%
+
+                .entete-conversation
+                    display: flex
+                    position: relative
+                    justify-content: space-between
+                    padding-bottom: 60px
+
+                    .cta-go-back
+
+                        .go-back
+                            display: flex
+                            justify-content: center
+                            align-items: center
+                            background: var(--bg-color)
+                            border: none
+                            width: 40px
+                            height: 40px
+                            border-radius: 8px
+                            cursor: pointer
+                            position: absolute
+                            left: 0
+                            top: 0
+
+                            svg
+                                height: 25px
+                                width: 25px
+                                fill: var(--text-color-second)
+
+                    .sujet
+                        font-weight: bold
+
+                .contenu-conversation
+                    display: flex
+                    flex-direction: column
+                    gap: 25px
+
+                    .wrapper-ligne-msg
+                        padding: 15px
+
+                        &.admin
+                            background-color: var(--bg-color)
+                            color: #000
+
+                            border-radius: 15px 15px 15px 0
+                            align-self: start
+                            width: 55%
+
+                            .contenu-msg
+                                color: var(--text-color-main)
+
+                            .date-heure
+                                font-size: 12px
+
+                        &.client
+
+                            background-color: var(--main-color)
+                            color: var(--bloc-color)
+                            border-radius: 15px 15px 0 15px
+                            align-self: end
+                            min-width: 55%
+
+                            .contenu-msg
+                                color: var(--bloc-color)
+
+                            .date-heure
+                                font-size: 12px
+                                color: var(--bloc-color)
+
+                        .piece-jointe
+                            a
+                                cursor: pointer
+
+            .action-bar
+                display: flex
+                gap: 20px
+                justify-content: space-between
+                align-items: center
+                align-self: end
+                padding: 15px
+                border-top: 1px solid var(--text-color-second)
+                width: 100%
+
+                .container-input-new-msg
+                    flex-grow: 1
+
+                    textarea
+                        border: none
+                        width: 100%
+                        height: 100%
+                        outline: none
+                        background-color: var(--bg-color)
+                        color: var(--text-color-main)
+                        padding: 15px
+                        border-radius: 8px
+
+                .cta-join
+                    display: flex
+                    width: 15%
+                    cursor: pointer
+
+                    .file
+                        margin-right: 7px
+
+                    .display-file
+                        span
+                            color: #9D9D9D
+
+                        img
+                            width: 17px
+                            height: 17px
+
+                .send-wrapper
+                    .custom-btn
+                        display: flex
+                        align-items: center
+                        justify-content: center
+                        gap: 10px

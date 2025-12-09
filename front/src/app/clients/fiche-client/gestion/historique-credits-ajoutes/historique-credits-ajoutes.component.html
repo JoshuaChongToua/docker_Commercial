@@ -1,0 +1,15 @@
+<div class="wrapper-historique-credits-ajoutes">
+    <div class="header-bloc">
+        <h5>Historique des crédits ajoutés</h5>
+    </div>
+    <div class="content-bloc">
+        <ag-grid-angular class="ag-theme-alpine" [style]="{height: '350px'}"
+                         [rowData]="rowData | async"
+                         [columnDefs]="colDefs"
+                         [suppressRowHoverHighlight]="true"
+                         (firstDataRendered)="firstDataRendered($event)"
+                         [pagination]="true" [paginationPageSize]="paginationPageSize"
+                         (gridReady)="onGridReady($event)" [localeText]="localeTextFr"
+        />
+    </div>
+</div>

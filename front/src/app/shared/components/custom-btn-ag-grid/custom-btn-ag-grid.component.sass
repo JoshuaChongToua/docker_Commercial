@@ -1,0 +1,162 @@
+@use '../../../../variables' as *
+
+.wrapper-btn
+    width: 100%
+
+    .fake-btn
+        background-color: transparent
+        text-align: center
+        color: $main-color
+        border-radius: 10px
+        cursor: pointer
+        padding: 0 8px
+        min-width: 40px
+        border: 1px solid $main-color
+
+        //&:hover
+        //    background-color: darken($main-color, 5%)
+
+        svg
+            width: 20px
+            height: 20px
+            fill: $main-color
+
+        .downloadFactures
+            font-weight: 500
+            font-size: 14px
+            margin-left: 15px
+
+    &.cle
+        .fake-btn
+            border: none
+
+            svg
+                fill: $main-color
+
+    &.voir
+        .voir
+            margin: 0 5px
+        .fake-btn
+            border: none
+            display: flex
+            align-items: center
+
+    &.options
+        .fake-btn
+            display: flex
+            gap: 20px
+            border: none
+
+        .voir, .options-select
+            display: flex
+            gap: 5px
+            align-items: center
+
+            svg
+                width: 16px
+                height: 16px
+            .chevron
+                width: 12px
+                height: 12px
+                fill: none
+
+    &.navigateToFicheClient
+        .fake-btn
+            display: flex
+            gap: 20px
+            border: none
+
+        .voir
+            display: flex
+            gap: 5px
+            align-items: center
+
+            svg
+                width: 16px
+                height: 16px
+
+
+
+    &.telecharger
+        .fake-btn
+            border: none
+
+            svg
+                fill: $validation-color
+                width: 24px
+                height: 24px
+
+    //&:hover
+    //    background-color: darken($validation-color, 5%)
+
+    &.bloquer
+        .fake-btn
+            background-color: $warning-color
+
+            &:hover
+                background-color: darken($warning-color, 5%)
+
+
+    &.editer, &.reinitialise-mdp, &.reinitialise-mdp-commercial, &.annuler
+        .fake-btn
+            border: none !important
+            background-color: unset !important
+            text-align: left
+            color: var(--text-color-main) !important
+
+    &.reinitialise-mdp, &.reinitialise-mdp-commercial
+        svg.success
+            fill: $validation-color !important
+
+        svg.loading
+            animation: rotateLoading infinite 1s
+
+    &.read
+        .fake-btn
+            border: none !important
+            background-color: unset !important
+
+            svg
+                fill: var(--text-color-second) !important
+
+    &.unread
+        .fake-btn
+            border: none !important
+            background-color: unset !important
+
+            svg
+                fill: $validation-color
+                animation: clignotte infinite 1.5s
+
+    &.annuler
+        .fake-btn
+            display: flex
+            align-items: center
+
+            svg
+                width: 18px
+                height: 18px
+                margin-right: 5px
+
+
+@keyframes rotateLoading
+    0%
+        transform: rotate(0)
+
+    100%
+        transform: rotate(360deg)
+
+@keyframes clignotte
+    0%
+        fill: $validation-color
+    20%
+        fill: lighten($validation-color, 5%)
+    40%
+        fill: lighten($validation-color, 10%)
+    60%
+        fill: lighten($validation-color, 10%)
+    80%
+        fill: lighten($validation-color, 5%)
+    100%
+        fill: $validation-color
+

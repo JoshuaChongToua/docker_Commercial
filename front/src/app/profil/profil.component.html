@@ -1,0 +1,125 @@
+<div class="wrapper-blocs">
+    @if (userConnected | async; as user) {
+
+
+        <div class="bloc custom-shadow profil">
+            <div class="heading">
+                <h5>Mon profil</h5>
+            </div>
+            <div class="wrapper-infos-perso">
+                <div class="cercle-with-initiales">{{ user | initiales }}</div>
+                <div class="nom-prenom-role">
+                    <div class="nom-prenom">{{ user.prenom + ' ' + user.nom }}</div>
+                    <div class="role">{{ user.roles }}</div>
+                </div>
+            </div>
+            <div class="semi-heading">Informations personnelles</div>
+            <div class="infos">
+                <div class="prenom">
+                    <span class="entete">Prénom</span>
+                    <span>{{ user.prenom }}</span>
+                </div>
+                <div class="nom">
+                    <span class="entete">Nom</span>
+                    <span>{{ user.nom }}</span>
+                </div>
+                <div class="mail">
+                    <span class="entete">Adresse e-mail</span>
+                    <span>{{ user.username }}</span>
+                </div>
+            </div>
+            <div class="semi-heading">Mettre à jour le mot de passe</div>
+            <div class="password-container" [formGroup]="newPasswordForm">
+                <div class="line">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Entrez votre mot de passe actuel</mat-label>
+                        <input matInput [type]="hide1 ? 'password' : 'text'" formControlName="current_password">
+                        <mat-icon [class]="'visibility_password'"
+
+                                  (click)="hide1 = !hide1"
+                                  matSuffix>{{
+                                hide1 ?
+                                    'visibility_off' : 'visibility'
+                            }}
+                        </mat-icon>
+                    </mat-form-field>
+
+                </div>
+                <div class="line">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Choisissez un nouveau mot de passe</mat-label>
+                        <input matInput [type]="hide2 ? 'password' : 'text'" formControlName="new_password">
+                        <mat-icon [class]="'visibility_password'"
+
+                                  (click)="hide2 = !hide2"
+                                  matSuffix>{{
+                                hide2 ?
+                                    'visibility_off' : 'visibility'
+                            }}
+                        </mat-icon>
+                    </mat-form-field>
+                </div>
+                <div class="line">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Confirmez le mot de passe</mat-label>
+                        <input matInput [type]="hide3 ? 'password' : 'text'" formControlName="confirm_new_password">
+                        <mat-icon [class]="'visibility_password'"
+
+                                  (click)="hide3 = !hide3"
+                                  matSuffix>{{
+                                hide3 ?
+                                    'visibility_off' : 'visibility'
+                            }}
+                        </mat-icon>
+                    </mat-form-field>
+                    @if (showFormError$ | async) {
+                        <mat-error>Les mots de passe doivent être identiques</mat-error>
+                    }
+                </div>
+            </div>
+            <div class="wrapper-btn-maj-mdp">
+                @if (!loadingSendingNewPassword()) {
+                    @if (newPasswordForm.valid) {
+                        <button class="btn-main-outline" (click)="sendMajPassword()">Mettre à jour le mot de passe
+                        </button>
+                    } @else {
+                        <button class="btn-main-outline disabled">Mettre à jour le mot de passe</button>
+                    }
+                } @else {
+                    <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+                }
+            </div>
+
+
+        </div>
+        <div class="bloc custom-shadow secteurs">
+            <div class="heading">
+                <h5>Secteurs</h5>
+            </div>
+            <div class="wrapper-info-dep">
+                <span>Département selectionné
+                    :
+                    <span
+                        class="info-dep">{{ nomDepartementSelected ?? '' }} {{ numeroDepartementSelected ?? '' }}</span>
+                </span>
+            </div>
+            <div class="container-map">
+                <app-map-departements [context]="'profil'"
+                                      [userWithdepartements]="userWithSecteurs"
+                                      (clickEmitter)="openInfosDepartement($event)"></app-map-departements>
+            </div>
+            <div class="wrapper-departements-assignes">
+                <h5>Départements assignés</h5>
+                <div class="container-liste-departements-assignes">
+                    @for (depart of (userWithSecteurs | async)?.departements; track $index) {
+                        <div class="departement-assigne">
+                            <div class="entete">{{ depart.numero }}</div>
+                            <div class="dep">{{ depart.nom }}</div>
+                        </div>
+
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

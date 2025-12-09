@@ -1,0 +1,27 @@
+{% apply inline_css(source('@styles/mail.css')) %}
+
+    <table class="wrapper-main">
+        <thead class="wrapper-header ">
+        <tr>
+{#            <img src="{{ email.image('@images/email-img/header.jpg') }}"#}
+{#                 alt="1ère Plateforme de génération d'Etat des Risques et documents d'urbanisme dédiée au Notariat ">#}
+        </tr>
+        </thead>
+
+        {% block body %}
+
+        {% endblock %}
+
+        <tfoot class="wrapper-footer">
+        <tr>
+
+{#            <img src="{{ email.image('@images/email-img/footer.jpg') }}"#}
+{#                 alt="Une question ? Contactez notre service client au 01 75 43 80 00  ">#}
+        </tr>
+
+        </tfoot>
+
+
+    </table>
+{% endapply %}
+

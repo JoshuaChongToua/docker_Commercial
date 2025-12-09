@@ -1,0 +1,51 @@
+<div class="hors-periode-essai">
+    <div class="infos-consos">
+        <div class="wrapper-type">
+            <span class="type">Pack de crédits</span>
+        </div>
+        <div class="nb-credits-dispos">
+                <span
+                    class="nb">{{ solde() <= 1 ? solde() + ' crédit' : solde() + ' crédits' }} </span><span> disponibles</span>
+
+            <!--            <div class="detail-prix">-->
+            <!--                <span class="color">/XXX</span> crédits à <span class="color">XX€</span>-->
+            <!--            </div>-->
+
+        </div>
+    </div>
+</div>
+<div class="consommation-graphique">
+    <div class="conso-barre-wrapper">
+        <div class="barre-pleine pack">
+            <div class="consommation" [style]="{width : 100 -  pourcentageConsommationPack + '%'}"
+                 [ngClass]="couleur">
+            </div>
+        </div>
+        <div class="conso-ecrite-wrapper" [ngClass]="couleur">
+            @if (consommation <= 1) {
+                <p class="credits-consommes">
+                    <span class="fw-bold">{{ consommation }} </span>
+                    crédit consommé
+                </p>
+            } @else {
+                <p class="credits-consommes" [ngClass]="couleur">
+                    <span class="fw-bold">{{ consommation }}</span>
+                    crédits consommés
+                </p>
+            }
+            @if (solde() <= 1) {
+                <p class="credits-restants" [ngClass]="couleur">
+                    <span class="fw-bold">{{ solde() }}</span> crédit
+                    restant
+                </p>
+            } @else {
+                <p class="credits-restants" [ngClass]="couleur">
+                    <span class="fw-bold">{{ solde() }} </span>
+                    crédits restants
+                </p>
+            }
+
+        </div>
+
+    </div>
+</div>

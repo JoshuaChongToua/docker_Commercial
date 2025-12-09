@@ -1,0 +1,65 @@
+<div class="wrapper-comptabilite">
+    <h5>Factures</h5>
+    @if (loading()) {
+        <app-loader-logo [height]="40"></app-loader-logo>
+    } @else {
+        <div class="actions-bar">
+            <div class="input-actions">
+                <mat-form-field appearance="outline" class="mat-btn-action">
+                    <mat-label>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M13.3333 9.00012V12.3335C13.3333 14.3548 11.688 16.0001 9.66667 16.0001H3.66667C1.64533 16.0001 0 14.3548 0 12.3335V3.66679C0 1.64479 1.64533 0.00012284 3.66667 0.00012284H9C9.552 0.00012284 10 0.447456 10 1.00012C10 1.55279 9.552 2.00012 9 2.00012H3.66667C2.74733 2.00012 2 2.74812 2 3.66679V12.3335C2 13.2528 2.74733 14.0001 3.66667 14.0001H9.66667C10.586 14.0001 11.3333 13.2528 11.3333 12.3335V9.00012C11.3333 8.44746 11.7813 8.00012 12.3333 8.00012C12.8853 8.00012 13.3333 8.44746 13.3333 9.00012ZM15.6747 0.566123C15.0913 -0.147211 14.0373 -0.186544 13.402 0.448789L9.53 4.32079C8.988 4.86279 8.684 5.59746 8.684 6.36346V7.00012C8.684 7.18412 8.83333 7.33346 9.01733 7.33346H9.654C10.42 7.33346 11.1553 7.02879 11.6967 6.48746L15.5067 2.67746C16.0733 2.11079 16.182 1.18679 15.6747 0.566123ZM5.66933 9.63946L4.82733 10.4588L4.67933 10.3221C4.274 9.94679 3.64067 9.97079 3.266 10.3761C2.89067 10.7808 2.91467 11.4141 3.32 11.7895L3.81133 12.2435C4.084 12.5168 4.44733 12.6675 4.83333 12.6675C5.21933 12.6675 5.58267 12.5168 5.83933 12.2595L7.05333 11.0841C7.452 10.7028 7.466 10.0695 7.084 9.67079C6.70133 9.27146 6.06933 9.25812 5.67 9.64012L5.66933 9.63946ZM7.08333 5.67012C6.70067 5.27079 6.06867 5.25746 5.66933 5.63946L4.82733 6.45879L4.67933 6.32212C4.274 5.94679 3.64067 5.97079 3.266 6.37612C2.89067 6.78079 2.91467 7.41412 3.32 7.78946L3.81133 8.24346C4.084 8.51679 4.44733 8.66746 4.83333 8.66746C5.21933 8.66746 5.58267 8.51679 5.83933 8.25946L7.05333 7.08412C7.452 6.70279 7.466 6.06946 7.084 5.67079L7.08333 5.67012ZM9 12.6675C9.552 12.6675 10 12.2201 10 11.6675C10 11.1148 9.552 10.6675 9 10.6675H8.94467C8.392 10.6675 7.97267 11.1148 7.97267 11.6675C7.97267 12.2201 8.448 12.6675 9.00067 12.6675H9Z"
+                                fill="#7551FF"/>
+                        </svg>
+                        <span class="btn-action-groupe">Actions groupées</span>
+                    </mat-label>
+                    <mat-select [(ngModel)]="selectedAction">
+
+                        @for (action of actionsDisponibles$ | async; track $index) {
+                            <mat-option [value]="action">
+                                {{ action.label }}
+                            </mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <div class="wrapper-btn-submit">
+                @if (loadingAppliquer()) {
+                    <app-loader-logo [height]="40"></app-loader-logo>
+                } @else {
+                    <button class="btn-main"
+                        [class.disabled]="selectedKeys.length === 0 || !selectedAction"
+                        [disabled]="selectedKeys.length === 0 || !selectedAction"
+                        (click)="appliquer()"
+                    >
+                        <span class="btn-appliquer">Appliquer</span>
+                    </button>
+                }
+            </div>
+            <div class="factures-selectionnees">
+                <span [ngClass]="selectedKeys.length >= 1 ? 'color-selection' : ''" >{{ selectedKeys.length }} sélectionnée{{ selectedKeys.length > 1 ? 's' : '' }}</span>
+            </div>
+            <div class="search-bar">
+                <app-search-bar (searchChange)="onFilterTextBoxChanged($event)" class="search-bar"></app-search-bar>
+            </div>
+        </div>
+        <div class="checkbox-ag-grid">
+            <ag-grid-angular class="ag-theme-alpine" style="height:45vh;width: auto;" [columnDefs]="colDefsFactures"
+                             [defaultColDef]="defaultColDef" [rowData]="rowData" [rowHeight]="50"
+                             [animateRows]="true"
+                             [pagination]="true" [paginationPageSize]="paginationPageSize"
+                             (gridReady)="onGridReady($event)" [localeText]="localeTextFr"
+                             [gridOptions]="gridOptions"
+                             [autoSizeStrategy]="autoSizeStrategy"
+                             [suppressRowHoverHighlight]="true"
+                             (firstDataRendered)="firstDataRendered($event)"
+                             (selectionChanged)="onSelectionChanged()"
+                             [context]="context"
+            >
+            </ag-grid-angular>
+        </div>
+    }
+</div>

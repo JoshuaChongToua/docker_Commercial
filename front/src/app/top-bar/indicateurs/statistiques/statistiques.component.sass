@@ -1,0 +1,110 @@
+@use '../../../../variables' as *
+
+.custom-bloc
+    .wrapper-stats
+        display: flex
+        gap: 20px
+
+        .statistiques
+            display: flex
+            flex-direction: column
+            background-color: var(--bloc-color)
+            padding: 20px
+            border-radius: 20px
+
+            &.clickable
+                cursor: pointer
+
+            &.five-bloc
+                flex: 1
+
+                &.selected
+                    background-color: $main-color
+                    color: var(--bloc-color)
+
+                    .periode span, .data span, .rapport .text-rapport, .rapport .stat-rapport
+                        color: var(--bloc-color) !important
+
+            &.min-bloc
+                min-width: 318px
+
+                &.selected
+                    background-color: $main-color
+
+                    .periode span, .data span, .rapport .text-rapport, .rapport .stat-rapport
+                        color: var(--bloc-color) !important
+
+
+            .periode
+                span
+                    font-weight: bold
+                    font-size: 16px
+
+            .data
+                span
+                    color: var(--text-color-main)
+                    font-weight: bold
+                    font-size: 34px
+
+                    .achats
+                        color: $opacity-color
+
+            .data-rapport
+                display: flex
+                flex-wrap: wrap
+                gap: 10px
+
+                .data-percent
+                    display: flex
+                    flex-direction: column
+                    padding-top: 20px
+                    gap: 5px
+
+                    .percent
+                        color: var(--text-color-main)
+                        font-weight: 500
+                        font-size: 14px
+
+                .data-name
+                    display: flex
+                    flex-direction: column
+                    padding-top: 20px
+                    gap: 5px
+
+                    .text-percent
+                        font-weight: 500
+                        font-size: 14px
+                        color: $opacity-color
+
+
+            .rapport
+                display: flex
+                align-items: baseline
+                gap: 5px
+
+                .text-rapport
+                    font-size: 14px
+                    color: $opacity-color
+                    font-weight: 500
+
+                .stat-rapport
+                    color: $btn-green
+                    font-weight: bold
+                    font-size: 12px
+
+                    &.down
+                        color: $alerte-color
+
+                    .arrow-up
+                        fill: $btn-green
+
+                    .arrow-down
+                        fill: $alerte-color
+
+
+
+
+
+
+
+

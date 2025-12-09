@@ -1,0 +1,104 @@
+<div class="wrapper-new-message d-flex flex-column">
+    <div class="wrapper-title-and-close-btn d-flex justify-content-between mb-3">
+        <h3>Ecrire un nouveau message</h3>
+        <button class="cross-btn" (click)="closeModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" id="Outline" viewBox="0 0 24 24">
+                <path
+                    d="M18,6h0a1,1,0,0,0-1.414,0L12,10.586,7.414,6A1,1,0,0,0,6,6H6A1,1,0,0,0,6,7.414L10.586,12,6,16.586A1,1,0,0,0,6,18H6a1,1,0,0,0,1.414,0L12,13.414,16.586,18A1,1,0,0,0,18,18h0a1,1,0,0,0,0-1.414L13.414,12,18,7.414A1,1,0,0,0,18,6Z"/>
+            </svg>
+        </button>
+    </div>
+    <!--    <p class="new-message-champs-obligatoire">-->
+    <!--        <em>Les champs obligatoires sont marqués d’un astérisque (*)</em>-->
+    <!--    </p>-->
+    <form class="new-message-form d-flex flex-column" [formGroup]="newConversationForm">
+        <section class="form-service">
+            <legend class="mb-2">Selectionner un service <span class="asterisque">*</span></legend>
+            <div class="services-group d-flex flex-wrap">
+                @if (!listeDesServicesLoading()) {
+                    @for (service of listeServices$ | async; track $index) {
+                        <div class="d-flex w-50">
+                            <input class="d-none" type="radio" name="service" id="{{service.slug}}-message"
+                                   value="{{service.id}}" formControlName="service">
+                            <label class="{{service.slug}}" for="{{service.slug}}-message">{{ service.libelle }}</label>
+                        </div>
+                    }
+
+                } @else {
+                    <app-loader-logo  [width]="45" [height]="45"></app-loader-logo>
+                }
+            </div>
+        </section>
+
+        <div class="input-group d-flex flex-column">
+
+            <mat-form-field class="form-destinataire" appearance="outline">
+                <mat-label>Destinataire</mat-label>
+                <mat-select formControlName="destinataire">
+                    @for (utilisateur of data.client.etude.users; track utilisateur.id) {
+                        <mat-option [value]="utilisateur.id">{{ utilisateur.email }}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field class="form-sujet" appearance="outline">
+                <mat-label>Sujet du message</mat-label>
+                <input matInput formControlName="sujet"/>
+            </mat-form-field>
+            <mat-form-field class="form-message" appearance="outline">
+                <mat-label>Message</mat-label>
+                <textarea matInput formControlName="message"></textarea>
+            </mat-form-field>
+        </div>
+
+        <div class="files-group w-100">
+            <legend class="mb-2">Inclure des fichiers</legend>
+            <div class="container-file-input d-flex mb-3" [ngClass]="dropZoneHovered ? 'hover': ''" id="drop_zone"
+                 (drop)="dropHandler($event)" (dragover)="dragOverHandler($event) "
+                 (dragleave)="dragLeaveHandler($event)" (click)="file_input.click()">
+                <svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" data-name="Layer 1" viewBox="0 0 24 24">
+                    <path
+                        d="M17.974,7.146c-.331-.066-.602-.273-.742-.569-1.55-3.271-5.143-5.1-8.734-4.438-3.272,.6-5.837,3.212-6.384,6.501-.162,.971-.15,1.943,.033,2.89,.06,.309-.073,.653-.346,.901-1.145,1.041-1.801,2.524-1.801,4.07,0,3.032,2.467,5.5,5.5,5.5h11c4.136,0,7.5-3.364,7.5-7.5,0-3.565-2.534-6.658-6.026-7.354Zm-1.474,12.854H5.5c-1.93,0-3.5-1.57-3.5-3.5,0-.983,.418-1.928,1.146-2.59,.786-.715,1.155-1.773,.963-2.763-.138-.712-.146-1.445-.024-2.181,.403-2.422,2.365-4.421,4.771-4.862,.385-.07,.768-.104,1.146-.104,2.312,0,4.405,1.289,5.422,3.434,.413,.872,1.2,1.482,2.158,1.673,2.56,.511,4.417,2.779,4.417,5.394,0,3.032-2.468,5.5-5.5,5.5Zm-1.379-7.707c.391,.391,.391,1.023,0,1.414-.195,.195-.451,.293-.707,.293s-.512-.098-.707-.293l-1.707-1.707v5c0,.553-.448,1-1,1s-1-.447-1-1v-5l-1.707,1.707c-.391,.391-1.023,.391-1.414,0s-.391-1.023,0-1.414l2.707-2.707c.386-.386,.893-.58,1.4-.583l.014-.003,.014,.003c.508,.003,1.014,.197,1.4,.583l2.707,2.707Z"/>
+                </svg>
+                <input #file_input type="file" name=[] hidden accept=".jpg, .png, .pdf" multiple #f_input
+                       (change)="handleFileInputChange($event)" formControlName="file"/>
+                <div class="d-flex flex-column">
+                    <span class="info-regle-upload">Cliquez ou déposez vos fichiers dans cette
+                        zone</span>
+                    <span class="info-regle-upload">5 fichiers max. - 5Mo par fichier max.</span>
+                    <span>Formats: jpg, png, zip, rar, pdf</span>
+                </div>
+            </div>
+            @if (tableauDesFichiers.length > 0) {
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Nom du fichier</th>
+                        <th class="text-center">Supprimer</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                        @for (fichier of tableauDesFichiers; track $index) {
+                            <tr>
+                                <td>{{ fichier.name }}</td>
+                                <td class="text-center remove" (click)="removeFile($index)">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M2.34315 13.6569C5.46573 16.7794 10.5343 16.7794 13.6569 13.6569C16.7794 10.5343 16.7794 5.46574 13.6569 2.34316C10.5343 -0.779426 5.46573 -0.779426 2.34315 2.34316C-0.779438 5.46574 -0.779438 10.5343 2.34315 13.6569ZM5.73726 4.6059L8 6.86864L10.2627 4.6059L11.3941 5.73727L9.13137 8.00001L11.3941 10.2628L10.2627 11.3941L8 9.13138L5.73726 11.3941L4.60589 10.2628L6.86863 8.00001L4.60589 5.73727L5.73726 4.6059Z"
+                                            fill="#E31A1A"/>
+                                    </svg>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+
+        @if (newConversationForm.valid) {
+            <button class="btn-main" (click)="createNewConversation()">Envoyer</button>
+        } @else {
+            <button class="btn-main disabled" disabled>Envoyer</button>
+        }
+    </form>
+</div>

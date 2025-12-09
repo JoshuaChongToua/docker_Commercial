@@ -1,0 +1,12 @@
+<div class="progress-circle" [attr.data-value]="incrementPourcentage">
+    <div class="progress-masque">
+        <div class="progress-barre"
+             [ngStyle]="{ transform: 'rotate(' + (360 * incrementPourcentage / 100) + 'deg)'}"
+             [ngClass]="incrementPourcentage > 80 ? 'vert': incrementPourcentage > 50 ? 'orange' : 'rouge'"></div>
+        <div class="progress-sup50"
+             [ngClass]="incrementPourcentage > 80 ? 'vert': incrementPourcentage > 50 ? 'orange' : 'rouge'"></div>
+    </div>
+    <span
+        [ngClass]="incrementPourcentage > 80 ? 'vert': incrementPourcentage > 50 ? 'orange' : 'rouge'">{{ incrementPourcentage + '%' }}
+    </span>
+</div>

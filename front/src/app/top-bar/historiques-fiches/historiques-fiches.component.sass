@@ -1,0 +1,37 @@
+@use '../../../variables' as *
+
+.custom-bloc
+    margin-top: 10px
+
+    .wrapper-onglet-fiches
+        background-color: var(--bloc-color)
+        width: 100%
+        border-radius: 50px
+        padding: 8px
+        gap: 8px
+
+        .histo-onglet-custom
+            background-color: var(--bg-color)
+            padding: 8px 12px
+            border-radius: 50px
+            cursor: pointer
+            color: var(--text-color-second)
+            position: relative
+
+            img
+                z-index: 999
+
+            &:hover:before
+                content: ''
+                width: 100%
+                height: 100%
+                background-color: rgba(0, 0, 0, 0.1)
+                position: absolute
+                top: 0
+                left: 0
+                border-radius: 50px
+
+            &.active
+                background-color: $main-color
+                color: #fff
+

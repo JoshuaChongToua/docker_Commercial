@@ -1,0 +1,106 @@
+@use '../../variables' as *
+
+.wrapper-top-bar
+    padding: 20px 20px
+
+    .top-bar
+        align-items: center
+        justify-content: space-between
+
+        .wrapper-cta-recherche-rapid-profile
+            background-color: var(--bloc-color)
+            display: flex
+            align-items: center
+            justify-content: space-between
+            padding: 8px
+            border-radius: 50px
+            gap: 20px
+
+            .toggleTheme
+                cursor: pointer
+
+                svg
+                    fill: var(--text-color-second)
+
+                &:hover
+                    svg
+                        fill: darkblue
+
+            .info-user
+                width: 45px
+                height: 45px
+                background-color: var(--text-color-second)
+                border-radius: 500px
+                display: flex
+                justify-content: center
+                align-items: center
+                color: #ffffff
+                user-select: none
+                cursor: pointer
+
+                &:hover
+                    background-color: $main-color
+
+            button
+                svg
+                    width: 20px
+                    height: 20px
+                    fill: #fff
+                    margin-right: 10px
+
+        .wrapper-indicateurs
+            flex-grow: 1
+
+            .indicateur
+                padding: 8px 10px
+                border-radius: 20px
+                color: $main-color
+                font-weight: bold
+                cursor: pointer
+                background-color: var(--bloc-color)
+                display: flex
+                flex-direction: column
+                align-items: center
+                justify-content: center
+                gap: 3px
+                min-width: 60px
+                min-height: 60px
+
+                &:hover
+                    background-color: var(--bloc-color-hover)
+
+                svg
+                    fill: var(--main-color)
+                    height: 20px
+                    width: 20px
+
+                span
+                    color: var(--text-color-main)
+
+            .isNew
+
+                animation: clignotte infinite 2.5s
+
+:host-context(.dark)
+    .toggleTheme
+        cursor: pointer
+
+        svg
+            fill: var(--text-color-second)
+
+        &:hover
+            svg
+                fill: darkgoldenrod !important
+
+@keyframes clignotte
+    0%
+        outline: solid 1px $main-color
+
+    50%
+        outline: $main-color
+
+    100%
+        outline: solid 1px $main-color
+
+
+

@@ -1,0 +1,52 @@
+<div class="wrapper-bloc d-flex">
+    <div class="column-bloc first d-flex" [ngStyle]="editInfoUser() ? {'flex-grow': 2}: {'flex-grow': 0}">
+        <div class="custom-bloc custom-shadow">
+            @if (!editInfoUser()) {
+                <app-infos-client [client]="client" (switchMode)="switchMode()"></app-infos-client>
+            } @else {
+                <app-edit-infos-client [client]="client" (switchMode)="switchMode()"></app-edit-infos-client>
+            }
+        </div>
+    </div>
+    @if (!editInfoUser()) {
+        <div class="column-bloc second d-flex">
+            <div class="custom-bloc custom-shadow first etat">
+                <app-etat-compte [client]="client"></app-etat-compte>
+            </div>
+            <div class="custom-bloc custom-shadow second abo">
+                <app-credits [client]="client"></app-credits>
+            </div>
+        </div>
+    }
+    <div class="column-bloc third d-flex">
+        <div class="custom-bloc custom-shadow first agenda">
+            <app-agenda [client]="client"></app-agenda>
+        </div>
+        <div class="custom-bloc custom-shadow second offrir-credits">
+            <app-offrir-credits-widget [client]="client"></app-offrir-credits-widget>
+        </div>
+    </div>
+</div>
+
+<div class="wrapper-bloc d-flex">
+    <div class="column-bloc alertesCommentaireRendezVous">
+        <div class="custom-bloc custom-shadow alertesCommentaireRendezVous">
+            <!--            <app-alertes-commentaires [client]="client" [showFilter]="false"></app-alertes-commentaires>-->
+            <app-alertes-commentaires-rdv [client]="client"
+                                          [contextChargement]="'client_widget'">
+            </app-alertes-commentaires-rdv>
+        </div>
+    </div>
+    <div class="column-bloc ajoutAlertesCommentaireRendezVous">
+        <div class="custom-bloc form">
+            <div class="custom-bloc custom-shadow form">
+                <app-ajout-alertes-commentaires-rdv [client]="client"
+                                                    [onPageClient]=true
+                                                    [contextChargement]="'client_widget'">
+                </app-ajout-alertes-commentaires-rdv>
+            </div>
+        </div>
+    </div>
+</div>
+
+

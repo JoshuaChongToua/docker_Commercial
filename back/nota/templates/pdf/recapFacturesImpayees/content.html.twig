@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+
+<style>
+
+    * {
+        box-sizing: border-box;
+        font-family: "DMSans", sans-serif;
+        font-style: normal;
+        font-weight: normal;
+    }
+
+    html {
+        margin: 0;
+        padding: 0;
+        font-size: 14px;
+    }
+
+    .wrapper-main-content {
+        margin-top: 20px;
+        width: 100%;
+        border-collapse: collapse;
+
+    }
+
+    .wrapper-main-content .wrapper-title {
+        background-color: #175979;
+        vertical-align: middle;
+        margin: 10px 0;
+
+    }
+
+    .wrapper-title-svg {
+        width: 100%;
+        position: relative;
+        margin: 0;
+    }
+
+    .title-svg {
+        width: 100%;
+        height: 100px;
+
+    }
+
+    .title-contrat {
+        position: absolute;
+        top: 45px;
+        right: 20%;
+        align-content: center;
+        color: white;
+        margin: 0;
+        font-weight: bold;
+    }
+
+    .wrapper-adresses {
+        display: table;
+        width: 90%;
+        table-layout: fixed;
+    }
+
+
+    .wrapper-adresses .infos-mi {
+        display: table-cell;
+        text-align: start;
+
+    }
+
+    .wrapper-adresses .infos-mi h3,
+    .wrapper-adresses .infos-client h3 {
+        font-weight: 600;
+        font-size: 18px;
+    }
+
+    .wrapper-adresses .infos-client {
+        display: table-cell;
+        text-align: start;
+        width: 30%;
+        white-space: normal;
+    }
+
+    .wrapper-objet {
+        margin: 25px 0;
+    }
+
+    .wrapper-objet p {
+        display: table-cell;
+        background-color: #eaf0f6;
+        padding: 10px;
+        border-radius: 5px;
+        font-weight: 500;
+    }
+
+    table, td, th {
+
+        border: solid black 1px;
+        border-collapse: collapse;
+        font-size: 12px;
+
+    }
+
+    td, th {
+        padding: 5px;
+        text-align: center;
+    }
+
+    th {
+        background-color: #175979;
+        color: white;
+        font-weight: bold;
+    }
+
+    /*.wrapper-tableau-total {*/
+    /*    width: 100%;*/
+    /*}*/
+
+    .wrapper-tableau-total table {
+        margin-top: 50px;
+        margin-left: auto;
+        width: 30%;
+    }
+
+    .wrapper-informations-bancaires {
+        width: 100%;
+
+        page-break-before: always;
+
+    }
+
+    .wrapper-informations-bancaires h3 {
+        text-align: center;
+    }
+
+    .important {
+        padding-top: 20px;
+        color: red;
+        font-weight: bold;
+
+    }
+
+    .wrapper-table-infos-bancaires table, .ref-bancaires-internationales table {
+        width: 100%;
+    }
+
+    .wrapper-table-infos-bancaires caption, .ref-bancaires-internationales caption {
+        font-weight: bold;
+        font-size: 16px;
+        padding: 10px 0;
+    }
+</style>
+
+<div class="wrapper-main-content">
+    <div class="wrapper-title-svg">
+        <div class="title-svg">
+            {{ source('@images/header-contrat.svg') }}
+        </div>
+        <h2 class="title-contrat">RECAPITULATIF DE(S) FACTURE(S) IMPAYEE(S)</h2>
+    </div>
+    <div class="wrapper-adresses">
+        <div class="infos-mi">
+            <h3>MEDIA IMMO</h3>
+            <p>124 rue Louis Baudoin
+                <br>
+                91100 Corbeil-Essonnes
+            </p>
+        </div>
+        <div class="infos-client">
+
+            <p>{{ etude.societe }}
+                <br>
+                {% if etude.facturation_differente == true %}
+                    <br>
+                    {{ etude.adresse_facturation }}
+                    <br>
+                    {{ etude.cp_facturation}}
+                    -
+                    {{ etude.ville_facturation}}
+                {% else %}
+                <br>
+                {{ etude.adresse }}
+                <br>
+                {{ etude.cp }}
+                -
+                {{ etude.ville }}
+
+                {% endif %}
+            </p>
+        </div>
+    </div>
+    <div class="wrapper-objet">
+        <p>Récapitulatif n° {{ etude.id }} - {{ recapId }}</p>
+    </div>
+    <div class="wrapper-tableau-factures">
+        <table>
+            <thead>
+            <tr>
+                <th>Numéro de la facture</th>
+                <th>Référence du dossier</th>
+                <th>Adresse</th>
+                <th>Date</th>
+                <th>Date échéance</th>
+                <th>MontantHT</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for facture in recapitulatif %}
+                <tr>
+                    <td>{{ facture.num_facture }}</td>
+                    <td></td>
+                    <td>{{ etude.adresse }},{{ etude.cp }},{{ etude.ville }}</td>
+                    <td>{{ facture.date | date('d/m/Y') }}</td>
+                    <td>{{ facture.date_echeance | date('d/m/Y') }}</td>
+                    <td>{{ facture.montantHT }}€</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="wrapper-tableau-total">
+        <table>
+            <tr>
+                <th>Montant Total HT</th>
+                <td>{{ totalHT }}€</td>
+            </tr>
+            <tr>
+                <th>TVA ( {{ etude.tva | round(2) }}% )</th>
+                <td>{{ totalTTC - totalHT }}€</td>
+            </tr>
+            <tr>
+                <th>Montant Total TTC</th>
+                <td>{{ totalTTC }}€</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="wrapper-informations-bancaires">
+        <h3 class="important"> Lors du virement, merci d'indiquer votre numéro de bon de commande
+            : {{ etude.id }} - {{ recapId }}</h3>
+    </div>
+    <div class="wrapper-table-infos-bancaires">
+        <table>
+            <caption>Informations bancaires</caption>
+            <thead>
+            <tr>
+                <th>Banque</th>
+                <th>Indicatif</th>
+                <th>N° de compte</th>
+                <th>Clé RIB</th>
+                <th>Domiciliation</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>30002</td>
+                <td>05646</td>
+                <td>0000230444R</td>
+                <td>66</td>
+                <td>EPGE SDC EVRY N40</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="ref-bancaires-internationales">
+        <table>
+            <caption>Références bancaires internationales</caption>
+            <tbody>
+            <tr>
+                <th>IBAN :</th>
+                <td> FR71 3000 2056 4600 0023 0444 R66</td>
+            </tr>
+            <tr>
+                <th>BIC :</th>
+                <td> CRLYFRPPXXX</td>
+            </tr>
+            <tr>
+                <th>TITULAIRE DU COMPTE :</th>
+                <td>SAS MEDIA IMMO</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+
+</html>

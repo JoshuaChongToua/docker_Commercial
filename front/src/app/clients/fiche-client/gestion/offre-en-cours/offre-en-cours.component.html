@@ -1,0 +1,27 @@
+<div class="wrapper-offre-en-cours">
+    <div class="header-bloc">
+        <h5>Offre en cours</h5>
+    </div>
+    <div class="content-bloc">
+        <ag-grid-angular class="ag-theme-alpine" [style]="{height: '350px'}"
+                         [rowData]="listeDesOffres$ | async"
+                         [columnDefs]="colDefs"
+                         [suppressRowHoverHighlight]="true"
+                         [rowClassRules]="rowClassRules"
+                         (firstDataRendered)="firstDataRendered($event)"
+                         [pagination]="true" [paginationPageSize]="paginationPageSize"
+                         (gridReady)="onGridReady($event)" [localeText]="localeTextFr"
+                         [gridOptions]="gridOptions"
+                         [context]="context"
+        />
+    </div>
+
+    <div class="wrapper-legend">
+        <div class="bloc-pastille-legend">
+            <div class="pastille-color">
+            </div>
+            <span class="legend">Offre nationale</span>
+        </div>
+    </div>
+</div>
+

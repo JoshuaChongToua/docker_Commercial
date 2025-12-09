@@ -1,0 +1,25 @@
+<div class="container-coonfirm">
+    <div class="wrapper-title">
+        <h2 mat-dialog-title class="title">{{ data.title }}</h2>
+    </div>
+    <mat-dialog-content>
+        <div class="wrapper-msg">
+            <p class="message">{{ data.message }}</p>
+        </div>
+        @if (data.erreurs && data.erreurs.length > 0) {
+            <ul>
+                @for (err of data.erreurs; track $index) {
+                    <li>{{ err + ' ' }}</li>
+                }
+            </ul>
+        }
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div class="wrapper-cta">
+            <button class="btn-main" mat-button mat-dialog-close cdkFocusInitial
+                    (click)="close()">{{ data.btnCloseText | titlecase }}
+            </button>
+        </div>
+    </mat-dialog-actions>
+</div>
+

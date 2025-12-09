@@ -1,0 +1,194 @@
+security:
+  # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
+  password_hashers:
+    Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+      algorithm: auto
+  # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
+  providers:
+    # used to reload user from session & other features (e.g. switch_user)
+    app_user_provider:
+      entity:
+        class: App\Entity\User
+        property: email
+  firewalls:
+    login:
+      pattern: ^/api/login
+      stateless: true
+      custom_authenticator: App\Security\CustomAuthenticator
+      json_login:
+        check_path: /api/login_check
+        success_handler: lexik_jwt_authentication.handler.authentication_success
+        failure_handler: lexik_jwt_authentication.handler.authentication_failure
+
+    api:
+      pattern: ^/api
+      stateless: true
+      jwt: ~
+
+    dev:
+      pattern: ^/(_(profiler|wdt)|css|images|js)/
+      security: false
+    main:
+      lazy: true
+      provider: app_user_provider
+
+      # activate different ways to authenticate
+      # https://symfony.com/doc/current/security.html#the-firewall
+
+      # https://symfony.com/doc/current/security/impersonating_user.html
+      # switch_user: true
+
+  # Easy way to control access for large sections of your site
+  # Note: Only the *first* access control that matches will be used
+  access_control:
+    - { path: ^/register, roles: PUBLIC_ACCESS }
+    - { path: ^/api/login, roles: PUBLIC_ACCESS }
+    - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }
+    # TO DO: Gérer les rôles et les accès
+    - {
+        path: ^/commercial,
+        roles: PUBLIC_ACCESS,
+        # ips:
+        # [
+        #     127.0.0.1,
+        #     ::1,
+        #     167.114.55.219,
+        #     167.114.55.217,
+        #     192.95.44.22,
+        #     192.95.44.27,
+        #     198.27.102.72,
+        #     198.27.102.68,
+        #     89.91.66.45,
+        #     89.91.66.44,
+        #     89.91.66.43,
+        #     81.252.152.165,
+        #     81.252.152.163,
+        #     198.27.102.67,
+        #     51.75.98.42,
+        #     51.75.98.41,
+
+        # ]
+    }
+    - { path: ^/commercial, roles: ROLE_NO_ACCESS}
+    - {
+        path: ^/retour,
+        roles: PUBLIC_ACCESS,
+        ips:
+        [
+          127.0.0.1,
+          ::1,
+          167.114.55.219,
+          167.114.55.217,
+          192.95.44.22,
+          192.95.44.27,
+          198.27.102.72,
+          198.27.102.68,
+          89.91.66.45,
+          81.252.152.165,
+          198.27.102.67,
+          51.75.98.42,
+        ]
+    }
+    - { path: ^/retour, roles: ROLE_NO_ACCESS}
+    - {
+        path: ^/systemPay,
+        roles: PUBLIC_ACCESS,
+        ips:
+        [
+          "%env(IP_SYS_PAY)%",
+          127.0.0.1,
+          ::1,
+          167.114.55.219,
+          167.114.55.217,
+          192.95.44.22,
+          192.95.44.27,
+          198.27.102.72,
+          198.27.102.68,
+          89.91.66.45,
+          81.252.152.165,
+          198.27.102.67,
+          51.75.98.42,
+        ]
+    }
+    - { path: ^/systemPay, roles: ROLE_NO_ACCESS }
+    - { path: ^/paiementResponse, roles: PUBLIC_ACCESS }
+    - {
+        path: ^/genere-facture,
+        roles: PUBLIC_ACCESS,
+        ips:
+        [
+          "%env(IP_GENERE_FACTURE)%",
+          192.168.1.51,
+          127.0.0.1,
+          ::1,
+          167.114.55.219,
+          167.114.55.217,
+          192.95.44.22,
+          192.95.44.27,
+          198.27.102.72,
+          198.27.102.68,
+          89.91.66.45,
+          81.252.152.165,
+          198.27.102.67,
+          51.75.98.42,
+        ]
+    }
+    - { path: ^/genere-facture, roles: ROLE_NO_ACCESS }
+    - {
+        path: ^/genere-document,
+        roles: PUBLIC_ACCESS,
+        ips:
+        [
+          "%env(IP_GENERE_DOCUMENT)%",
+          192.168.1.51,
+          127.0.0.1,
+          ::1,
+          167.114.55.219,
+          167.114.55.217,
+          192.95.44.22,
+          192.95.44.27,
+          198.27.102.72,
+          198.27.102.68,
+          89.91.66.45,
+          81.252.152.165,
+          198.27.102.67,
+          51.75.98.42,
+        ]
+    }
+    - { path: ^/genere-document, roles: ROLE_NO_ACCESS }
+    - {
+        path: ^/genere-contrat,
+        roles: PUBLIC_ACCESS,
+        ips:
+        [
+          127.0.0.1,
+          192.168.1.51,
+          ::1,
+          167.114.55.219,
+          167.114.55.217,
+          192.95.44.22,
+          192.95.44.27,
+          198.27.102.72,
+          198.27.102.68,
+          89.91.66.45,
+          81.252.152.165,
+          198.27.102.67,
+          51.75.98.42,
+        ]
+    }
+    - { path: ^/genere-contrat, roles: ROLE_NO_ACCESS }
+    - { path: ^/passerelle, roles: PUBLIC_ACCESS }
+
+
+when@test:
+  security:
+    password_hashers:
+      # By default, password hashers are resource intensive and take time. This is
+      # important to generate secure password hashes. In tests however, secure hashes
+      # are not important, waste resources and increase test times. The following
+      # reduces the work factor to the lowest possible values.
+      Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+        algorithm: auto
+        cost: 4 # Lowest possible value for bcrypt
+        time_cost: 3 # Lowest possible value for argon
+        memory_cost: 10 # Lowest possible value for argon

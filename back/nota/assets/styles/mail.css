@@ -1,0 +1,44 @@
+/*@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');*/
+
+.wrapper-main {
+    font-family: "DM Sans", sans-serif;
+    width: 60% !important;
+    margin: 0 auto !important;
+    font-size: clamp(16px, 2vw, 24px);
+    border-collapse: collapse;
+
+
+}
+.wrapper-main td{
+    padding: 10px 0;
+}
+
+.text-yellow {
+    color: #cfa806;
+}
+
+.text-blue {
+    color: #155979;
+}
+
+/* HEADER */
+
+/* BODY */
+
+.wrapper-message {
+    font-size: 20px;
+    margin: 20px auto;
+    width: 95%;
+}
+
+.wrapper-message a {
+    color: #155979;
+}
+
+.wrapper-actions {
+    width: 60%; /* Utilisation de largeur fixe */
+    text-align: center;
+}
+
+
+

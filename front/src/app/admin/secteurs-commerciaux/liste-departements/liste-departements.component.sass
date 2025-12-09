@@ -1,0 +1,82 @@
+@use '../../../../variables' as *
+
+.container-departements
+    padding: 20px
+    background-color: var(--bloc-color)
+
+    .heading
+        display: flex
+        justify-content: space-between
+        margin-bottom: 30px
+
+        .picto-title
+            display: flex
+            align-items: center
+            gap: 10px
+
+            h5
+                margin: 0
+
+            .picto
+                background-color: $main-color
+                padding: 10px 14px
+                border-radius: 10px
+
+        .infos-commercial
+            display: flex
+            gap: 10px
+
+            > div
+                display: flex
+                align-items: center
+                color: var(--text-color-second)
+                font-size: 22px
+
+                span
+                    font-weight: bold
+                    color: var(--text-color-main)
+
+    .formDep
+        display: flex
+        flex-wrap: wrap
+        align-items: center
+        flex-direction: column
+        gap: 5px
+        padding: 0 40px
+        max-height: 70vh
+        overflow-y: scroll
+
+        .wrapper-input
+            min-width: 240px
+            display: flex
+            gap: 5px
+
+            .custom-label
+                position: relative
+                user-select: none !important
+
+                &:before
+                    content: ""
+                    width: 15px
+                    height: 15px
+                    border: 1px solid #7551FF
+                    position: absolute
+                    left: -25px
+                    top: 50%
+                    transform: translateY(-50%)
+                    border-radius: 4px
+
+            input:checked + .custom-label
+                &:before
+                    background-color: $main-color
+
+    .wrapper-btn-submit
+        display: flex
+        justify-content: center
+        margin-top: 30px
+
+        button
+            outline: none !important
+            user-select: none !important
+
+

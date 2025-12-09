@@ -1,0 +1,82 @@
+<div class="wrapper-content">
+    <div class="wrapper-heading">
+        <h5>Récapitulatif de l'import</h5>
+
+        <div class="wrapper-cross-btn">
+            <button class="cross-btn" (click)="closeModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" id="Outline" viewBox="0 0 24 24">
+                    <path
+                        d="M18,6h0a1,1,0,0,0-1.414,0L12,10.586,7.414,6A1,1,0,0,0,6,6H6A1,1,0,0,0,6,7.414L10.586,12,6,16.586A1,1,0,0,0,6,18H6a1,1,0,0,0,1.414,0L12,13.414,16.586,18A1,1,0,0,0,18,18h0a1,1,0,0,0,0-1.414L13.414,12,18,7.414A1,1,0,0,0,18,6Z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+    <div class="contenu">
+        <div class="recap-global">
+            <div class="infos-textuelles">
+                <p>
+                    Nombre total de lignes du fichier excel : <span class="bold">{{ data.nb_initial }}</span>
+                </p>
+                <p>
+                    Nombre de prospects correctement importés : <span class="bold">{{ data.nb_saved }}
+                    <span class="pourcentage"
+                          [ngClass]="incrementPourcentage > 80 ? 'vert': incrementPourcentage > 50 ? 'orange' : 'rouge'">({{ pourcentageSuccesImport }}
+                        %)</span></span>
+
+                </p>
+                <p>
+                    Nombre de prospects identifiés comme doublons : <span class="bold">{{ data.doublon.nb }}</span>
+                </p>
+                <p>
+                    Nombre de propspects présentants des erreurs de données : <span
+                    class="bold">{{ data.erreur_validation.nb }}</span>
+                </p>
+            </div>
+            <div class="wrapper-pourcentage-success"
+                 [ngClass]="pourcentageSuccesImport > 80 ? 'vert' : pourcentageSuccesImport > 50 ? 'orange' : 'rouge'">
+
+                <div class="progress-bar">
+                    <app-progress-bar-circulaire
+                        [incrementPourcentage]="incrementPourcentage"></app-progress-bar-circulaire>
+
+                </div>
+                <!--                <span>{{ incrementPourcentage + '%' }}</span>-->
+
+            </div>
+        </div>
+
+        @if (data.doublon.ligne || data.erreur_validation.ligne) {
+            <div class="recap-erreurs">
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th>Prospect concerné</th>
+                        <th>Erreur</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                        @if (data.doublon.ligne && data.doublon.ligne.length > 0) {
+
+                            @for (d of data.doublon.ligne; track $index) {
+                                <tr>
+                                    <td>{{ d }}</td>
+                                    <td>Prospect en doublon</td>
+                                </tr>
+                            }
+                        }
+                        @if (data.erreur_validation.ligne && data.erreur_validation.ligne.length > 0) {
+                            @for (ev of data.erreur_validation.ligne; track $index) {
+                                <tr>
+                                    <td>{{ ev }}</td>
+                                    <td>Erreur de données</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+    </div>
+
+</div>

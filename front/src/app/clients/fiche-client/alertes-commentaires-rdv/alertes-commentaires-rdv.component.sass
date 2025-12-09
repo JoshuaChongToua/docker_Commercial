@@ -1,0 +1,87 @@
+@use '../../../../variables' as *
+
+.wrapper-bloc-grid
+    display: flex
+    gap: 15px
+    background-color: var(--bg-color)
+
+    &.client, &.prospect
+        padding-top: 25px
+
+    .container-filtres
+        padding: 25px
+        background-color: var(--bloc-color)
+        border-radius: 15px
+
+        .bloc-filter
+            display: flex
+            flex-direction: column
+            gap: 10px
+            margin-bottom: 40px
+
+            legend
+                font-size: 20px
+                font-weight: bold
+                margin: 0
+
+            .custom-label-checkbox, .custom-label-radio
+                position: relative
+                padding-left: 25px
+                user-select: none
+
+                &:before
+                    content: ""
+                    position: absolute
+                    left: 0px
+                    top: 50%
+                    transform: translateY(-50%)
+                    width: 14px
+                    height: 14px
+                    border-radius: 4px
+                    border: 2px solid $main-color
+
+            input:checked + .custom-label-checkbox:before,
+            input:checked + .custom-label-radio:before
+                background-color: $main-color
+
+            .custom-label-radio
+                &:before
+                    border-radius: 50px
+
+            .reset
+                display: flex
+                justify-content: center
+                align-items: center
+                gap: 10px
+                cursor: pointer
+                border: 2px solid $main-color
+                border-radius: 8px
+                padding: 6px 12px
+
+                span
+                    color: var(--text-color-main)
+
+                    svg
+                        fill: var(--text-color-main)
+                        transition: 0.3s all
+
+                &:hover
+                    svg
+                        transform: rotate(90deg)
+
+    .container-grid
+        padding: 20px
+        background-color: var(--bloc-color)
+        border-radius: 15px
+        flex-grow: 1
+
+        &.prospect_widget
+            padding: 0 !important
+
+        .wrapper-search
+            display: flex
+            padding: 15px 0
+            gap: 20px
+
+            app-search-bar
+                flex-grow: 1

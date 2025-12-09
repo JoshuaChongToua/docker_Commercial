@@ -1,0 +1,28 @@
+<div class="wrapper-onglets">
+    @for (statut of compteurStatut | async; track $index) {
+        <div class="custom-onglet" [ngClass]="ongletSelected.value == statut.id ? 'active' : ''"
+             [ngStyle]="{'z-index':7 - $index }">
+            <label for="statut-{{statut.id}}" class="statut">{{ statut.nom }}
+                <span class="indicateurs-nb statut-{{statut.id}}">
+                        {{ statut.nb }}
+                    </span>
+            </label>
+            <input id="statut-{{statut.id}}" type="radio" class="d-none" value="{{statut.id}}"
+                   [formControl]="ongletSelected">
+        </div>
+    }
+</div>
+<div class="bloc">
+    <div class="container-ag-grid">
+        <app-search-bar (searchChange)="onFilterTextBoxChanged($event)"></app-search-bar>
+        <ag-grid-angular class="ag-theme-alpine suivi-prospects" [style]="{height: '60vh',width: 'auto'}"
+                         [columnDefs]="colDefs"
+                         [defaultColDef]="defaultColDef" [rowData]="rowData" [animateRows]="true"
+                         [pagination]="true" [paginationPageSize]="paginationPageSize" (gridReady)="onGridReady($event)"
+                         [localeText]="localeTextFr" [gridOptions]="gridOptions" [suppressRowHoverHighlight]="true"
+                         (rowDoubleClicked)="onRowDoubleCLiked($event)" (firstDataRendered)="firstDataRendered($event)"
+                         [loadingOverlayComponent]="customLoadingOverlay"
+                         [loading]="isLoading()">
+        </ag-grid-angular>
+    </div>
+</div>

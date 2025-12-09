@@ -1,0 +1,135 @@
+@use '../../../../../variables' as *
+
+.card-event
+    padding: 15px
+    border-radius: 15px
+
+
+    .wrapper-line
+        display: flex
+        flex-direction: column
+        gap: 15px
+
+        .line
+            display: flex
+            width: 100%
+            justify-content: space-between
+            align-items: center
+
+            .wrapper-icon-and-societe
+                display: flex
+                align-items: center
+                gap: 20px
+
+                .wrapper-icon
+
+                    justify-content: center
+                    padding: 10px
+                    border-radius: 15px
+
+                    &.alertes
+                        background-color: $alerte-color
+
+                    &.commentaires
+                        background-color: $main-color
+
+                    &.rdv
+                        background-color: $rendez-vous-color
+
+                    svg
+                        width: 20px
+                        height: 20px
+                        fill: white
+
+                .client-societe
+                    font-weight: bold
+
+            .wrapper-cta
+                display: flex
+                gap: 10px
+
+                button
+                    display: flex
+                    align-items: center
+                    padding: 8px 8px
+                    justify-content: center
+                    border-radius: 12px
+                    font-weight: 700
+                    font-size: 12px
+                    outline: none !important
+                    border: 1px solid
+
+                    &.a-traiter
+                        color: #EA4335 !important
+                        border: 1px solid #EA4335
+                        background-color: rgba(234, 67, 53, 0.05)
+
+                    &.reporter
+                        background-color: rgba(255, 131, 0, 0.05)
+                        border: 1px solid rgb(255, 131, 0)
+                        color: rgb(255, 131, 0)
+
+                .menu-dots
+                    display: flex
+                    align-items: center
+                    justify-content: center
+                    background-color: var(--bg-color)
+                    border-radius: 30%
+                    padding: 8px 8px
+                    border: none
+                    cursor: pointer
+
+        .line.second
+            display: flex
+            justify-content: space-between
+            gap: 20px
+
+            .sujet
+                font-weight: bold
+
+        .line.third
+            .commentaire
+                overflow: auto
+                scrollbar-color: lighten($main-color, 25%) transparent
+                scrollbar-width: thin
+
+                p
+                    color: var(--text-color-third)
+
+
+        .line.fourth
+            .first-col
+                .span-day-left
+                    color: $alerte-color
+
+                .indication-report
+                    background-color: $alerte-color
+                    border-radius: 15px
+                    color: #ffffff !important
+                    margin-left: 10px
+                    padding: 5px 10px
+                    font-weight: normal !important
+
+
+            .second-col
+                display: flex
+                gap: 15px
+
+                .plateforme_client,
+                .cat,
+                .created_at,
+                .created_by
+                    background-color: var(--bg-color)
+                    font-weight: bold
+                    padding: 8px 16px
+                    border-radius: 8px
+
+                .plateforme_client.NOTA
+                    color: #ffffff
+                    background-color: var(--not-main)
+
+//.plateforme_client.EP
+//
+//.plateforme_client.NR
+
+

@@ -1,0 +1,54 @@
+<div class="container-gestion-client">
+    <div class="wrapper-blocs">
+        <div class="line-bloc">
+            @if (!aDejaEffectueUnAchat) {
+                <div class="bloc custom-shadow bloc-periode-essai-erp">
+                    <app-periode-essai-erp [client]="client"></app-periode-essai-erp>
+                </div>
+            }
+            <div class="bloc custom-shadow bloc-periode-essai-erp">
+                <app-periode-essai-urba [client]="client"></app-periode-essai-urba>
+            </div>
+        </div>
+
+        <div class="line-bloc">
+            <div class="bloc custom-shadow bloc-creation-abonnement">
+                <app-creation-abonnement [client]="client"></app-creation-abonnement>
+            </div>
+            <div class="bloc custom-shadow bloc-jauge-credits">
+                <app-credits [client]="client"></app-credits>
+            </div>
+        </div>
+
+        <div class="line-bloc">
+            <div class="bloc custom-shadow bloc-creation-abonnement">
+                <app-contrat-urbanisme [client]="client"></app-contrat-urbanisme>
+            </div>
+        </div>
+
+        <div class="line-bloc">
+            <app-generation-achat-pack [client]="client"></app-generation-achat-pack>
+        </div>
+        <div class="line-bloc">
+            <div class="bloc custom-shadow bloc-offrir-credits">
+                <app-offrir-credits id="offrir-credits" [client]="client"></app-offrir-credits>
+            </div>
+            <div class="bloc custom-shadow bloc-histo-credits-ajoutes">
+                <app-historique-credits-ajoutes [client]="client"></app-historique-credits-ajoutes>
+            </div>
+        </div>
+        <div class="line-bloc">
+            <div class="bloc custom-shadow bloc-offre-personnalisee">
+                <app-offre-personnalisee [client]="client"></app-offre-personnalisee>
+            </div>
+            <div class="bloc custom-shadow bloc-offre-en-cours">
+                <app-offre-en-cours [client]="client"></app-offre-en-cours>
+            </div>
+        </div>
+        <div class="line-bloc">
+        <div class="bloc custom-shadow bloc-liaison-genapi">
+                <app-liaison-genapi [client]="client"></app-liaison-genapi>
+            </div>
+        </div>
+    </div>
+</div>

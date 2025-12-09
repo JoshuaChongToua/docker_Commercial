@@ -1,0 +1,37 @@
+<div class="wrapper-offrir-credits">
+    <div class="header-bloc">
+        <h5>Offrir des crédits</h5>
+    </div>
+    <div class="content-bloc" [formGroup]="offrirCreditsForm">
+        <div class="wrapper-input">
+            <mat-form-field appearance="outline">
+                <mat-label>Type d'offre</mat-label>
+                <mat-select formControlName="type_offre">
+                    <mat-option [value]="'periode_essai'">Période d'essai</mat-option>
+                    <mat-option [value]="'geste_commercial'">Geste commercial</mat-option>
+                </mat-select>
+                <mat-error>{{ getFormControlErrorText(offrirCreditsForm.get('type_offre')!) }}</mat-error>
+            </mat-form-field>
+        </div>
+        <div class="wrapper-input">
+            <mat-form-field appearance="outline">
+                <mat-label>Quantité des crédits</mat-label>
+                <input matInput type="text" formControlName="quantite_credits">
+                <mat-error>{{ getFormControlErrorText(offrirCreditsForm.get('quantite_credits')!) }}</mat-error>
+            </mat-form-field>
+        </div>
+    </div>
+    @if (offrirCreditsForm.valid) {
+        @if (!loading()) {
+            <div class="wrapper-btn">
+                <button class="btn-main-outline" (click)="sendOffrirCreditsForm()">Offrir des crédits</button>
+            </div>
+        } @else {
+            <app-loader-logo [height]="30" [width]="30"></app-loader-logo>
+        }
+    } @else {
+        <div class="wrapper-btn">
+            <button class="btn-main-outline disabled">Offrir des crédits</button>
+        </div>
+    }
+</div>

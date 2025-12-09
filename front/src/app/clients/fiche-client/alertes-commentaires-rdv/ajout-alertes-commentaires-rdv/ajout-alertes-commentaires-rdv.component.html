@@ -1,0 +1,171 @@
+<div [ngClass]="onPageClient ? 'pop-up-window page-client d-flex' : 'pop-up-window d-flex'" id="row-bloc-second">
+    @if (!onPageClient) {
+        <div class="wrapper-heading">
+            <h5 class="title">
+                <span>Alertes et commentaires</span>
+            </h5>
+        </div>
+        <div class="wrapper-cross-btn">
+            <button class="cross-btn" (click)="closeDialog()">
+                <svg xmlns="http://www.w3.org/2000/svg" id="Outline" viewBox="0 0 24 24">
+                    <path
+                        d="M18,6h0a1,1,0,0,0-1.414,0L12,10.586,7.414,6A1,1,0,0,0,6,6H6A1,1,0,0,0,6,7.414L10.586,12,6,16.586A1,1,0,0,0,6,18H6a1,1,0,0,0,1.414,0L12,13.414,16.586,18A1,1,0,0,0,18,18h0a1,1,0,0,0,0-1.414L13.414,12,18,7.414A1,1,0,0,0,18,6Z"/>
+                </svg>
+            </button>
+        </div>
+    }
+    <div class="custom-bloc-ajout form">
+        <div class="wrapper-line">
+            <div [ngClass]="onPageClient? 'wrapper-btn switch page-client' : 'wrapper-btn switch'">
+                <button id="btn-commentaire"
+                        [ngClass]="typeSelected == 'commentaires' ? 'btn-main btn-commentaire' : 'btn-main btn-commentaire transparent'"
+                        (click)="showForm(false, 'commentaires')">Commentaire
+                </button>
+                <button id="btn-alerte"
+                        [ngClass]="typeSelected == 'alertes' ? 'btn-main btn-alerte' : 'btn-main btn-alerte transparent'"
+                        (click)="showForm(true, 'alertes')">Alerte
+                </button>
+                <button id="btn-rdv"
+                        [ngClass]="typeSelected == 'rdv' ? 'btn-main btn-rdv' : 'btn-main btn-rdv transparent'"
+                        (click)="showForm(true, 'rdv', prospect)">RDV
+                </button>
+            </div>
+        </div>
+        <div class="wrapper-line form" [formGroup]="activeForm" id="wrapper-infos">
+            <div class="line input d-flex">
+                <mat-form-field appearance="outline">
+                    <mat-label class="nom-info">Sujet</mat-label>
+                    <input matInput formControlName="sujet"/>
+                    <mat-error>{{ getFormControlErrorText(activeForm.get('sujet')!) }}</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="line input d-flex">
+                <mat-form-field appearance="outline">
+                    <mat-label class="nom-info">Commentaire</mat-label>
+                    <textarea
+                        matInput
+                        formControlName="commentaire"
+                        maxlength="255"
+                    ></textarea>
+                    <mat-error>{{ getFormControlErrorText(activeForm.get('commentaire')!) }}</mat-error>
+                </mat-form-field>
+            </div>
+            @if (showDate) {
+                <div class="line d-flex date-input" [ngClass]="typeSelected == 'alertes' ? 'alertes' : 'rdv'">
+                    <div class="input d-flex" [formGroup]="dateForm">
+                        <mat-form-field appearance="outline">
+                            <mat-label
+                                class="nom-info">{{ typeSelected == "alertes" ? "Date de l'alerte" : "Date et heure debut du rendez-vous" }}
+                            </mat-label>
+                            <input id="date_debut" matInput formControlName="debut"
+                                   [type]="typeSelected === 'alertes' ? 'date' : 'datetime-local'"
+                                   [step]="typeSelected === 'alertes' ? null : 900"
+                                   [min]="typeSelected === 'alertes' ? todayDate : todayDateTime"
+                            />
+                            <mat-icon matSuffix (click)="openCalendar('debut')" *ngIf="!isFirefox">calendar_today
+                            </mat-icon>
+                        </mat-form-field>
+                    </div>
+                    <div class="input d-flex" [ngClass]="typeSelected == 'alertes' ? 'd-none': 'rdv-date-fin'"
+                         [formGroup]="dateForm">
+                        <mat-form-field appearance="outline">
+                            <mat-label
+                                class="nom-info">{{ typeSelected == "alertes" ? "Date et heure fin de l'alerte" : "Date et heure fin du rendez-vous" }}
+                            </mat-label>
+                            <input id="date_fin" matInput formControlName="fin" type="datetime-local" [step]="900"
+                                   [min]="todayDateTime"/>
+                            <mat-icon matSuffix (click)="openCalendar('fin')" *ngIf="!isFirefox">calendar_today
+                            </mat-icon>
+                        </mat-form-field>
+                    </div>
+                </div>
+            }
+            @if (typeSelected == 'rdv') {
+                @if (contextChargement === 'prospect_widget' || contextChargement === 'prospect') {
+                    <div class="line input d-flex">
+                        <mat-form-field appearance="outline">
+                            <mat-label class="nom-info">Utilisateurs à notifier</mat-label>
+                            <input readonly matInput formControlName="emailClient"/>
+                        </mat-form-field>
+                    </div>
+                } @else {
+                    <div class="line input d-flex">
+                        <mat-form-field appearance="outline">
+                            <mat-label class="nom-info">Utilisateurs à notifier</mat-label>
+                            <mat-select formControlName="emailClient" multiple>
+                                <mat-select-trigger>
+                                <span *ngIf="activeForm.get('emailClient')?.value">
+                                    {{ activeForm.get('emailClient')?.value[0] }}
+                                </span>
+                                    @if ((activeForm.get('emailClient')?.value || []).length > 1) {
+                                        <span class="plus-email">
+                                        +{{ (activeForm.get("emailClient")?.value || []).length - 1 }}
+                                    </span>
+                                    }
+                                </mat-select-trigger>
+                                @for (client of clientList; track $index) {
+                                    <mat-option [value]="client.email">{{ client.email }}</mat-option>
+                                }
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                }
+                <div class="line input d-flex">
+                    <mat-form-field appearance="outline">
+                        <mat-label class="nom-info">Attribuer à</mat-label>
+                        <mat-select formControlName="attribue_a">
+                            @for (commercial of commerciaux; track $index) {
+                                <mat-option [value]="commercial.username">{{ commercial.username }}</mat-option>
+                            }
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            }
+            @if (showDateError$ | async) {
+                <mat-error>{{ getFormControlErrorText(dateForm)! }}</mat-error>
+            }
+            <div class="services-title">
+                <span>Services</span>
+            </div>
+            <div class="services-choice">
+                <input class="d-none" type="radio" formControlName="categorie" value="commercial"
+                       id="commercial-form-ajout">
+                <label for="commercial-form-ajout">Commercial</label>
+                <input class="d-none" type="radio" formControlName="categorie" value="assistance"
+                       id="assistance-form-ajout">
+                <label for="assistance-form-ajout">Assistance</label>
+                <input class="d-none" type="radio" formControlName="categorie" value="comptabilite"
+                       id="comptabilite-form-ajout">
+                <label for="comptabilite-form-ajout">Comptabilité</label>
+            </div>
+            @if (!alerteCreateLoader()) {
+                <div class="btn-bottom">
+                    @if (!onPageClient) {
+                        <div class="wrapper-btn">
+                            <button class="btn-main-outline retour" (click)="closeDialog()">Retour</button>
+                        </div>
+                    }
+                    @if (activeForm.valid) {
+                        <div [ngClass]="onPageClient ? 'wrapper-btn client' : 'wrapper-btn'">
+                            <button class="btn-main-outline ajouter" (click)="createEvent()">
+                                Ajouter
+                            </button>
+                        </div>
+                    } @else {
+                        <div [ngClass]="onPageClient ? 'wrapper-btn client' : 'wrapper-btn'">
+                            <button class="btn-main-outline disabled">
+                                Ajouter
+                            </button>
+                        </div>
+                    }
+                </div>
+            } @else {
+                <div class="loader-center">
+                    <app-loader-logo [width]="35" [height]="35"></app-loader-logo>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+

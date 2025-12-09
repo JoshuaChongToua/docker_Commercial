@@ -1,0 +1,85 @@
+<div class="wrapper-comptabilite">
+    <h5>Factures en attente de paiements</h5>
+    <div class="actions-bar">
+        <div class="input-actions">
+            <mat-form-field appearance="outline" class="mat-btn-action">
+                <mat-label>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M13.3333 9.00012V12.3335C13.3333 14.3548 11.688 16.0001 9.66667 16.0001H3.66667C1.64533 16.0001 0 14.3548 0 12.3335V3.66679C0 1.64479 1.64533 0.00012284 3.66667 0.00012284H9C9.552 0.00012284 10 0.447456 10 1.00012C10 1.55279 9.552 2.00012 9 2.00012H3.66667C2.74733 2.00012 2 2.74812 2 3.66679V12.3335C2 13.2528 2.74733 14.0001 3.66667 14.0001H9.66667C10.586 14.0001 11.3333 13.2528 11.3333 12.3335V9.00012C11.3333 8.44746 11.7813 8.00012 12.3333 8.00012C12.8853 8.00012 13.3333 8.44746 13.3333 9.00012ZM15.6747 0.566123C15.0913 -0.147211 14.0373 -0.186544 13.402 0.448789L9.53 4.32079C8.988 4.86279 8.684 5.59746 8.684 6.36346V7.00012C8.684 7.18412 8.83333 7.33346 9.01733 7.33346H9.654C10.42 7.33346 11.1553 7.02879 11.6967 6.48746L15.5067 2.67746C16.0733 2.11079 16.182 1.18679 15.6747 0.566123ZM5.66933 9.63946L4.82733 10.4588L4.67933 10.3221C4.274 9.94679 3.64067 9.97079 3.266 10.3761C2.89067 10.7808 2.91467 11.4141 3.32 11.7895L3.81133 12.2435C4.084 12.5168 4.44733 12.6675 4.83333 12.6675C5.21933 12.6675 5.58267 12.5168 5.83933 12.2595L7.05333 11.0841C7.452 10.7028 7.466 10.0695 7.084 9.67079C6.70133 9.27146 6.06933 9.25812 5.67 9.64012L5.66933 9.63946ZM7.08333 5.67012C6.70067 5.27079 6.06867 5.25746 5.66933 5.63946L4.82733 6.45879L4.67933 6.32212C4.274 5.94679 3.64067 5.97079 3.266 6.37612C2.89067 6.78079 2.91467 7.41412 3.32 7.78946L3.81133 8.24346C4.084 8.51679 4.44733 8.66746 4.83333 8.66746C5.21933 8.66746 5.58267 8.51679 5.83933 8.25946L7.05333 7.08412C7.452 6.70279 7.466 6.06946 7.084 5.67079L7.08333 5.67012ZM9 12.6675C9.552 12.6675 10 12.2201 10 11.6675C10 11.1148 9.552 10.6675 9 10.6675H8.94467C8.392 10.6675 7.97267 11.1148 7.97267 11.6675C7.97267 12.2201 8.448 12.6675 9.00067 12.6675H9Z"
+                            fill="#7551FF"/>
+                    </svg>
+                    <span class="btn-action-groupe">Action groupées</span>
+                </mat-label>
+                <mat-select [(ngModel)]="selectedAction">
+
+                    @for (action of actionsDisponibles$ | async; track $index) {
+                        <mat-option [value]="action">
+                            {{ action.label }}
+                        </mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <div class="wrapper-btn-submit ">
+            @if(loadingAppliquer()){
+                <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+            } @else {
+                <button class="btn-main"
+                    [class.disabled]="selectedKeys.length === 0 || !selectedAction"
+                    [disabled]="selectedKeys.length === 0 || !selectedAction"
+                    (click)="appliquer()"
+                >
+                    <span class="btn-appliquer">Appliquer</span>
+                </button>
+            }
+        </div>
+        @if (this.selectedKeys.length > 0) {
+            <div class="factures-selectionnees">
+                <span class="factures-selectionnee {{ selectedKeys.length >=1 ? 'color-selection' :''}}">
+                    {{ selectedKeys.length }} sélectionnée{{ selectedKeys.length > 1 ? 's' : '' }}
+                </span>
+            </div>
+        }
+        <div class="exporter-bloc">
+            @if(loadingBtnExport()){
+                <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+            }@else {
+                <button class="exporter" (click)="exporter()">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
+                         class="ng-star-inserted">
+                        <path
+                            d="M16 15C16 15.5533 15.5533 16 15 16H1C0.446667 16 0 15.5533 0 15C0 14.4467 0.446667 14 1 14H15C15.5533 14 16 14.4467 16 15ZM1.99333 7.82667C1.35333 7.18667 1.16 6.22667 1.50667 5.38667C1.85333 4.54667 2.66667 4 3.57333 4H4.66667V2.33333C4.66667 1.04667 5.71333 0 7 0H9C10.2867 0 11.3333 1.04667 11.3333 2.33333V4H12.4267C13.34 4 14.1467 4.55333 14.4933 5.38667C14.84 6.22667 14.6467 7.18667 14.0067 7.82667L10.0267 11.82C9.46667 12.38 8.73333 12.6533 8 12.6533C7.26667 12.6533 6.53333 12.3733 5.97333 11.82L1.99333 7.82667ZM3.40667 6.41333L7.39333 10.4133C7.72667 10.7467 8.27333 10.7467 8.61333 10.4133L12.5933 6.41333C12.6733 6.33333 12.6867 6.24667 12.6467 6.14667C12.6067 6.04667 12.5333 5.99333 12.42 5.99333H10.3333C9.78 5.99333 9.33333 5.54667 9.33333 4.99333V2.33333C9.33333 2.15333 9.18 2 9 2H7C6.81333 2 6.66667 2.14667 6.66667 2.33333V5C6.66667 5.55333 6.22 6 5.66667 6H3.57333C3.46667 6 3.39333 6.05333 3.35333 6.15333C3.31333 6.25333 3.32667 6.34 3.40667 6.42V6.41333Z">
+
+                        </path>
+                    </svg>
+                    <span>Exporter</span>
+                </button>
+            }
+        </div>
+        <div class="search-bar">
+            <app-search-bar class="search-bar" (searchChange)="onFilterTextBoxChanged($event)"></app-search-bar>
+        </div>
+    </div>
+    @if (loading()) {
+        <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+    } @else {
+        <div class="checkbox-ag-grid">
+            <ag-grid-angular class="ag-theme-alpine" style="height:45vh;width: auto;" [columnDefs]="colDefsFactures"
+                             [defaultColDef]="defaultColDef" [rowData]="rowData" [rowHeight]="50"
+                             [animateRows]="true"
+                             [pagination]="true" [paginationPageSize]="paginationPageSize"
+                             (gridReady)="onGridReady($event)" [localeText]="localeTextFr"
+                             [gridOptions]="gridOptions"
+                             [autoSizeStrategy]="autoSizeStrategy"
+                             [suppressRowHoverHighlight]="true"
+                             (firstDataRendered)="firstDataRendered($event)"
+                             [context]="context"
+                             (selectionChanged)="onSelectionChanged()"
+            >
+            </ag-grid-angular>
+        </div>
+    }
+</div>

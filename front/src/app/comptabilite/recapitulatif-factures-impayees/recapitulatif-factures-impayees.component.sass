@@ -1,0 +1,111 @@
+@use '../../../variables' as *
+
+.wrapper-blocs
+    display: flex
+    flex-direction: column
+    gap: 20px
+
+    .bloc
+        padding: 40px
+        border-radius: 20px
+        background-color: var(--bloc-color)
+
+        .search-container
+            display: flex
+            align-items: center
+            gap: 30px
+            margin-top: 30px
+
+            .wrapper-plateforme
+                display: flex
+                justify-content: space-between
+                gap: 20px
+                background-color: var(--bg-color)
+                border-radius: 50px
+                padding: 8px
+                width: max-content
+
+                .input-label
+                    min-width: 125px
+
+                .custom-label
+
+                    border-radius: 50px
+                    padding: 10px 20px
+                    cursor: pointer
+                    font-weight: bold
+                    text-align: center
+                    width: 100%
+                    user-select: none !important
+
+                    &.nota
+                        color: $not-dore
+
+                    &.ep
+                        color: $ep-vert
+
+                    &.nr
+                        color: $nr-orange
+
+                input:checked + .custom-label
+                    background-color: $main-color
+                    color: #fff
+
+                    &.nota
+                        background-color: var(--not-main)
+                        color: #fff
+
+                    &.ep
+                        background-color: $ep-vert
+                        color: #fff
+
+                    &.nr
+                        background-color: $nr-orange
+                        color: #fff
+
+
+            .wrapper-btn-search
+                .btn-main
+                    display: flex
+                    align-items: center
+                    gap: 10px
+
+                    .search-icon
+                        display: block
+                        background-image: url('/assets/svg/search.svg')
+                        background-size: cover
+                        width: 20px
+                        height: 20px
+
+        &.client-concerne
+            display: flex
+
+            .container-infos-client
+                display: flex
+                align-items: center
+                justify-content: space-between
+                width: 100%
+                gap: 30px
+
+                .wrapper-libelle-data
+                    display: flex
+                    flex-direction: column
+
+                    .libelle
+                        color: var(--text-color-third)
+
+                    .data
+                        font-weight: bold
+
+                .wrapper-sending-recap
+                    display: flex
+                    gap: 30px
+                    align-items: center
+
+    .wrapper-search-and-refresh
+        align-items: center
+        margin: 30px 0
+        gap: 30px
+
+        app-search-bar
+            flex-grow: 1

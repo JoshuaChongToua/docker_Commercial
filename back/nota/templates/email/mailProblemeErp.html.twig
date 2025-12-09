@@ -1,0 +1,28 @@
+{% extends "emailBase.html.twig" %}
+
+
+{% block body %}
+
+    <!-- Corps du message -->
+    <tr>
+        <td colspan="2">
+            <p>Bonjour,</p>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            <p>Nous rencontrons des difficultés avec la commande suivante:</p>
+            <p>Numéro de dossier: {{ erp.referenceDossier }}</p>
+            <p>{{ erp.adresse }} - {{ erp.cp }} {{ erp.ville }}</p>
+            <p>{{ motif }}</p>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            <p>Merci de prendre contact avec nos services au 01.75.43.80.00 afin que nous puissions traiter votre commande avec succès.</p>
+            <p>Nous nous tenons bien entendu à votre disposition pour toute question et vous remercions pour votre confiance.</p>
+        </td>
+    </tr>
+
+
+{% endblock %}

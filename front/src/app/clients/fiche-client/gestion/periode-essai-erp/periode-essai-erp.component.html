@@ -1,0 +1,65 @@
+<div class="wrapper-periode-essai-erp">
+    <mat-expansion-panel>
+        <mat-expansion-panel-header>
+
+            <div class="periode-essai-erp">
+                <div class="header-bloc">
+                    <h5>Période d'essai ERP</h5>
+                </div>
+                <ng-container *ngIf="isPeriodeEssaiErp; else expiredBlock">
+                    <span class="endDay">
+                        <span class="svg-clock">
+                        <img src="/assets/svg/clock.svg" alt="">
+                    </span>
+                        {{
+                            jourRestantsPeriodeEssaiErp === "aujourd'hui"
+                                ? 'termine aujourd\'hui'
+                                : 'termine dans ' + jourRestantsPeriodeEssaiErp + ' jour(s)'
+                        }}
+                    </span>
+                </ng-container>
+
+                <ng-template #expiredBlock>
+                    <span class="endDay red">
+                        <span class="svg-clock">
+                        <img src="/assets/svg/clock-red.svg" alt="">
+                    </span>
+                        terminé le {{ dateFinPeriodeEssaiErp | date }}
+                    </span>
+                </ng-template>
+            </div>
+        </mat-expansion-panel-header>
+
+        <div class="wrapper-input-date-prolongation">
+            <mat-form-field appearance="outline">
+                <mat-label>Date d'expiration de la période d'essai</mat-label>
+                <input
+                    matInput
+                    readonly
+                    [min]="minDate"
+                    [max]="maxDate"
+                    (click)="picker.open()"
+                    [matDatepicker]="picker"
+                    [formControl]="newDateExpiratonPeriodeEssaiErp">
+                <mat-hint>jj/mm/aaaa</mat-hint>
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker disabled="false"></mat-datepicker>
+            </mat-form-field>
+        </div>
+        <div class="wrapper-btn-submit">
+            @if (loadingNouvelleDateExpirationErp()) {
+                <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+            } @else {
+                @if (newDateExpiratonPeriodeEssaiErp.valid) {
+                    <button (click)="sendNouvelleDateExpirationErp()" class="btn-main-outline"> Prolonger la periode
+                        d'essai
+                    </button>
+                } @else {
+                    <button class="btn-main-outline disabled"> Prolonger la periode d'essai
+                    </button>
+                }
+            }
+        </div>
+    </mat-expansion-panel>
+</div>
+

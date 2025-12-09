@@ -1,0 +1,42 @@
+<div class="content-preview">
+    <div class="wrapper-heading">
+        <h5>Visualisation de l'import</h5>
+    </div>
+
+    <div class="contenu">
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Société</th>
+                <th>Nom dirigeant</th>
+                <th>Prénom dirigeant</th>
+                <th>Adresse</th>
+                <th>Code postal</th>
+                <th>Ville</th>
+                <th>Téléphone</th>
+                <th>Email</th>
+                <th>Activité</th>
+            </tr>
+            </thead>
+            <tbody>
+                @for (prospect of data; track $index) {
+                    <tr>
+                        <td>{{ prospect.societe }}</td>
+                        <td>{{ prospect.nom_dirigeant }}</td>
+                        <td>{{ prospect.prenom_dirigeant }}</td>
+                        <td>{{ prospect.adresse }}</td>
+                        <td>{{ prospect.cp }}</td>
+                        <td>{{ prospect.ville }}</td>
+                        <td>{{ prospect.telephone }}</td>
+                        <td>{{ prospect.email }}</td>
+                        <td>{{ prospect.activite }}</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="wrapper-cta">
+        <button class="btn-main-outline cancel" (click)="cancel()">Annuler</button>
+        <button class="btn-main-outline cancel" (click)="confirm()">Importer</button>
+    </div>
+</div>

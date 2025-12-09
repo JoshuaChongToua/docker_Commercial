@@ -1,0 +1,56 @@
+svg.loading
+    animation: superRotation infinite 1.5s ease-in-out
+    transform-origin: 38% 50%
+    overflow: visible
+
+    .forme_1
+        animation: translateForme_1 infinite 1.5s ease-in-out
+
+
+    .forme_2
+        animation: translateForme_2 infinite 1.5s ease-in-out
+
+
+    .forme_3
+        animation: translateForme_3 infinite 1.5s ease-in-out
+
+
+@keyframes superRotation
+    0%
+        transform: rotate(0deg)
+    50%
+        transform: rotate(180deg)
+    100%
+        transform: rotate(360deg)
+
+@keyframes translateForme_1
+    0%
+        transform: translateY(0)
+    50%
+        transform: translateY(10%)
+    100%
+        transform: translateY(0)
+
+@keyframes translateForme_2
+    0%
+        transform: translateX(0)
+    50%
+        transform: translateX(20%)
+    100%
+        transform: translateX(0)
+
+@keyframes translateForme_3
+    0%
+        transform: translateY(0)
+    50%
+        transform: translateY(-10%)
+    100%
+        transform: translateY(0)
+
+@keyframes borderLeftBottomDisappear
+    from
+        border-bottom-left-radius: 250px
+    30%
+        border-bottom-left-radius: 0
+    to
+        border-bottom-left-radius: 0

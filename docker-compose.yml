@@ -1,0 +1,81 @@
+services:
+  angular:
+    build: ./front
+    volumes:
+      - ./front:/app
+      - /app/node_modules
+    ports:
+      - "4200:4200"
+    command: ["npm", "start"]            
+    depends_on:
+      - commercial
+      - nota
+    networks:
+      - app-network
+
+  commercial:
+    build:
+      context: ./back/commercial
+    volumes:
+      - ./back/commercial:/var/www/html
+      - /var/www/html/vendor
+      - /var/www/html/var
+      - ./back/commercial/src/DataFixtures:/var/www/html/src/DataFixtures
+      - ./back/commercial/config/jwt:/var/www/html/config/jwt
+      - ./back/commercial/docker/php.ini:/usr/local/etc/php/conf.d/memory-limit.ini
+
+    ports:
+      - "8001:8000"   # accès depuis l'hôte http://localhost:8001
+    networks:
+      - app-network
+
+  nota:
+    build:
+      context: ./back/nota
+    volumes:
+      - ./back/nota/src:/var/www/html/src
+      - ./back/nota/public:/var/www/html/public
+      - ./back/nota/config:/var/www/html/config
+      - ./back/nota/src/DataFixtures:/var/www/html/src/DataFixtures
+      - ./back/nota/config/jwt:/var/www/html/config/jwt
+      - ./back/nota/docker/php.ini:/usr/local/etc/php/conf.d/memory-limit.ini
+      - nota-vendor:/var/www/html/vendor
+      - nota-var:/var/www/html/var
+
+    ports:
+      - "8002:8000"   # accès depuis l'hôte http://localhost:8002
+    networks:
+      - app-network
+
+  db:
+    image: mariadb:10.11
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: joshuachongtoua
+      MYSQL_PASSWORD: 0000
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./docker/db-init:/docker-entrypoint-initdb.d  # scripts d'initialisation SQL
+    ports:
+      - "3306:3306"
+    networks:          
+      - app-network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    ports:
+      - "8080:80"
+    networks:
+      - app-network
+
+volumes:
+  db-data:
+  nota-vendor:
+  nota-var:
+
+networks:
+  app-network:
+    driver: bridge

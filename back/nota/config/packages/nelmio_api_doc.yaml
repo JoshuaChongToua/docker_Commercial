@@ -1,0 +1,20 @@
+nelmio_api_doc:
+  documentation:
+    info:
+      title: 'API passerelle'
+      description: 'Documentation Swagger de  la passerelle'
+      version: 1.0.0
+#    servers:
+#      - url: http://api-nota-risques/
+#        description: passerelle local
+#    components:
+#      securitySchemes:
+#        Basic:
+#          type: http
+#          scheme: basic
+#          bearerFormat: JWT
+#    security:
+#      - Basic: [ ]
+  areas:
+    default:
+      path_patterns: [ '^/passerelle' ] # uniquement les routes commençant par /passerelle

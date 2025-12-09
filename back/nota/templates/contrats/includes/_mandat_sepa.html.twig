@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+	<head>
+		<meta charset="UTF-8" content="width=device-width, initial-scale=1">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&display=swap" rel="stylesheet">
+	</head>
+
+	<body>
+
+
+		<style type="text/css">
+
+			.d-table {
+				display: table;
+			}
+
+			.d-table-row {
+				display: table-row;
+				width: 100%;
+			}
+
+			.d-table-cell {
+				display: table-cell;
+			}
+
+			.wrapper-sepa .wrapper-title {
+				background-color: #175979;
+				vertical-align: middle;
+				margin: 10px 0;
+
+			}
+
+			.wrapper-title-svg {
+				width: 100%;
+				position: relative;
+				margin: 0;
+			}
+
+			.title-svg {
+				width: 100%;
+				height: 100px;
+
+			}
+
+			.title-contrat-sepa {
+				position: absolute;
+				top: 45px;
+				left: 30%;
+				color: white;
+				margin: 0;
+				font-weight: bold;
+
+			}
+
+			.coord-client,
+			.compte-debiteur,
+			.type-paiement {
+				text-align: center;
+				color: white;
+				border-radius: 5px;
+			}
+
+			.coord-client h5,
+			.compte-debiteur h5,
+			.type-paiement h5 {
+				padding: 5px;
+				margin: 5px;
+				font-weight: bold;
+				font-size: 14px;
+			}
+
+			.span-lib {
+				font-weight: bold;
+			}
+
+			.wrapper-coord-client,
+			.wrapper-rib {
+				width: 100%;
+				margin: auto;
+			}
+
+			.wrapper-coord-client .raison-sociale,
+			.wrapper-coord-client .num-compte {
+				width: 50%;
+			}
+
+			.wrapper-sepa {
+				width: 100%;
+			}
+			.wrapper-sepa p {
+				margin: 3px;
+			}
+
+			.wrapper-paragraphe-trois {
+				margin: 5px;
+
+			}
+
+			.wrapper-paragraphe-trois p {
+				margin: 0;
+			}
+
+			.titulaire {
+				font-size: 16px;
+			}
+
+			.wrapper-iban,
+			.wrapper-bic {
+				font-size: 17px;
+				margin: 10px 0;
+			}
+
+			.wrapper-iban .span-iban,
+			.wrapper-bic .span-bic {
+				border: #175979 solid 2px;
+				padding: 5px;
+				font-weight: bold;
+			}
+
+			.wrapper-iban small,
+			.wrapper-bic small {
+				font-size: 9px;
+			}
+
+			.wrapper-creancier {
+				border: solid 2px #eaf0f6;
+				text-align: center;
+				margin-top: 10px;
+				width: 100%;
+				border-radius: 5px;
+			}
+
+			.wrapper-creancier .coord-creancier-title {
+				background-color: #eaf0f6;
+				margin-top: 0;
+				padding: 5px;
+				font-weight: bold;
+
+			}
+
+			.wrapper-signature-mandat {
+				width: 100%;
+
+				overflow: hidden;
+				margin: 1px;
+			}
+
+
+			.wrapper-lieu-date-sepa,
+			.wrapper-champ-signature-sepa {
+				float: left;
+				width: 48%;
+				margin: 0 1%;
+				height: 90px;
+			}
+
+			.wrapper-lieu-date-sepa p,
+			.wrapper-champ-signature-sepa h4 {
+				margin: 0;
+			}
+
+			.wrapper-lieu-date-sepa p:last-child {
+				margin: 25px 0;
+			}
+
+			.wrapper-champ-signature-sepa {
+				background-color: #eaf0f6;
+				border-radius: 5px;
+
+			}
+
+			.wrapper-champ-signature-sepa h4 {
+				margin: 0;
+				padding: 15px;
+			}
+		</style>
+
+		<div class="wrapper-main-content d-table">
+			<div class="wrapper-sepa">
+				<div class="wrapper-title-svg">
+					<div class="title-svg">
+						{{ source('@images/header-contrat.svg') }}
+					</div>
+					<h2 class="title-contrat-sepa">MANDAT DE PRÉLÈVEMENT SEPA N°{{abo.id}}</h2>
+				</div>
+				<div class="wrapper-paragraphe-trois ">
+					<p>En signant ce formulaire de mandat, vous autorisez MEDIA IMMO à envoyer des instructions à votre banque pour débiter votre compte, et votre banque à débiter votre compte conformément aux instructions de MEDIA IMMO. Vous bénéficiez du droit d’être remboursé par votre banque selon les conditions décrites dans la convention que vous avez passé avec elle. Une demande de remboursement doit être présentée dans les 8 semaines suivant la date de débit de votre compte pour un prélèvement autorisé. Vous serez prélevé du montant de votre commande au plus tôt le même jour suivant la validation de cette dernière. Vos droits concernant le présent mandat sont expliqués dans un document que vous pouvez obtenir auprès de votre banque.</p>
+
+				</div>
+				<div class="wrapper-title coord-client">
+					<h5>COORDONNÉES CLIENT</h5>
+				</div>
+				<div class="wrapper-coord-client">
+					<div class="d-table-row">
+						<div class="num-compte d-table-cell">
+							<p>
+								<span class="span-lib">N° Compte client :
+								</span>
+								{{responsable.id}}
+							</p>
+						</div>
+						<div class="raison-sociale d-table-cell">
+							<p>
+								<span class="span-lib">Nom / Raison sociale :
+								</span>
+								{{abo.etude.societe}}
+							</p>
+						</div>
+					</div>
+					<div class="">
+						<div class="adresse d-table-cell">
+							<p>
+								<span class="span-lib">Adresse :
+								</span>
+								{{abo.etude.adresse}}
+								{{abo.etude.cp}}
+								-
+								{{abo.etude.ville}}
+							</p>
+						</div>
+
+					</div>
+				</div>
+				<div class="wrapper-title compte-debiteur">
+					<h5>COMPTE À DÉBITER
+					</h5>
+				</div>
+				<div class="wrapper-rib">
+					<div class="d-table-row">
+						<div class="titulaire d-table-cell">
+							<p>
+								<span class="span-lib">Titulaire du compte :
+								</span>
+								{{abo.titulaire_compte}}
+							</p>
+						</div>
+					</div>
+					<div class="d-table-row">
+						<div class="wrapper-iban ">
+							<p>
+								<span class="span-lib">IBAN :
+								</span>
+								{% for val in iban %}
+									<span class="span-iban">{{val}}</span>
+								{% endfor %}
+							</p>
+							<small>Numéro d'identification international du compte bancaire - IBAN (International Bank Account Number)</small>
+						</div>
+					</div>
+					<div class="d-table-row">
+						<div class="wrapper-bic ">
+							<p>
+								<span class="span-lib">BIC :
+								</span>
+								{% for val in bic %}
+									<span class="span-bic">{{val}}</span>
+								{% endfor %}
+							</p>
+							<small>Code d'identification de la banque - BIC (Bank Identifier Code)</small>
+						</div>
+					</div>
+					<div class="d-table-row">
+						<p>
+							<span class="span-lib">Référence Unique du Mandat (Zone réservée à MEDIA IMMO) :
+							</span>
+							{{abo.id}}
+						</p>
+					</div>
+					<div class="class wrapper-creancier">
+						<h4 class="coord-creancier-title">COORDONNÉES DU CRÉANCIER</h4>
+						<p class="adresse-creancier">MEDIA IMMO - 124 Rue Louis Baudoin 91100 Corbeil-Essonnes</p>
+						<p class="identifiant-creancier">Identifiant créancier SEPA : FR 57 ZZZ 616971
+						</p>
+					</div>
+					<div class="wrapper-title type-paiement">
+						<h5>TYPE DE PAIEMENT : RÉCURRENT</h5>
+					</div>
+					<div class="wrapper-signature-mandat">
+						<div class="wrapper-lieu-date-sepa">
+							<p>Fait à :
+							</p>
+							<p>Le :
+							</p>
+						</div>
+						<div class="wrapper-champ-signature-sepa">
+							<h4>Signature (obligatoire):
+							</h4>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+
+	</body>
+</html>

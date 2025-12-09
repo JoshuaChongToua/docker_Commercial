@@ -1,0 +1,31 @@
+<div class="wrapper-liaison-genapi">
+    <div class="header-bloc">
+        <h5>Intégration Genapi</h5>
+    </div>
+    <div class="content-bloc" [formGroup]="liaisonGenapiForm">
+        <div class="line">
+            <div class="wrapper-input">
+                <mat-form-field appearance="outline">
+                    <mat-label>ID Génapi</mat-label>
+                    <input matInput type="text" formControlName="tenant_id">
+                    <mat-error>{{ getFormControlErrorText(liaisonGenapiForm.get('tenant_id')!) }}</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="wrapper-btn">
+                @if (loadingSendingLiaisonGenapiForm()) {
+                    <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+                } @else {
+                    @if (liaisonGenapiForm.valid) {
+                        <button class="btn-main-outline" (click)="sendLiaisonGenapi()">
+                            Valider la liaison
+                        </button>
+                    } @else {
+                        <button class="btn-main-outline disabled">
+                            Valider la liaison
+                        </button>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>

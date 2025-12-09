@@ -1,0 +1,33 @@
+@if ((historiqueResultatsRecherches$ | async).length > 0) {
+    <div class="custom-bloc mt-4">
+        <div class="wrapper-onglet-fiches d-flex custom-shadow">
+            @for ((d of historiqueResultatsRecherches$ | async); track $index) {
+                @if (d.type == 'client') {
+                    <div class="histo-onglet-custom d-flex gap-2 align-items-center"
+                         [ngClass]="(selectedFiche$ | async).type == 'client' && (selectedFiche$ | async).etude.id == d.etude.id ? 'active' : ''"
+                         (click)="changeFiche($index, 'client')">
+                        {{ d.plateforme }} {{ d.etude.crpcen }}
+                        @if ((selectedFiche$ | async).type == 'client' && (selectedFiche$ | async).etude.id == d.etude.id) {
+                            <span class="d-flex align-items-center">
+                                <img src="/assets/svg/cross-btn.svg" alt=""
+                                     (click)="closeFiche($event, $index, 'client')">
+                            </span>
+                        }
+                    </div>
+                } @else {
+                    <div class="histo-onglet-custom d-flex gap-2 align-items-center"
+                         [ngClass]="(selectedFiche$ | async).type == 'prospect' && (selectedFiche$ | async).id == d.id ? 'active': ''"
+                         (click)="changeFiche($index, 'prospect')">
+                        PR {{ d.plateforme }} {{ d.id }}
+                        @if ((selectedFiche$ | async).type == 'prospect' && (selectedFiche$ | async).id == d.id) {
+                            <span class="d-flex align-items-center">
+                                <img src="/assets/svg/cross-btn.svg" alt=""
+                                     (click)="closeFiche($event, $index, 'prospect')">
+                            </span>
+                        }
+                    </div>
+                }
+            }
+        </div>
+    </div>
+}

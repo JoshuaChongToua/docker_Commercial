@@ -1,0 +1,49 @@
+@use '../../../../../variables' as *
+
+.container-tranfert-prospect-to-client
+
+    .wrapper-heading
+        display: flex
+        justify-content: space-between
+
+        .cta-switch-edit-infos
+            background-color: var(--bg-color)
+            border-radius: 12px
+            width: 35px
+            height: 35px
+            display: flex
+            justify-content: center
+            align-items: center
+            cursor: pointer
+
+            svg
+                fill: $main-color
+
+    .content
+        &.unavailable
+            position: relative
+
+            &:before
+                content: 'Disponible uniquement pour prospects Nota risques'
+                display: flex
+                justify-content: center
+                align-items: center
+                font-weight: bold
+                text-align: center
+                width: calc(100% + 4px)
+                height: calc(100% + 4px)
+                position: absolute
+                border-radius: 15px
+                left: -2px
+                top: -2px
+                background-color: var(--bg-color)
+
+        .text-explicatif
+            margin: 20px 0
+
+        .wrapper-cta
+            display: flex
+            gap: 20px
+
+            button
+                width: 100%

@@ -1,0 +1,80 @@
+@use '../../../../../variables' as *
+
+.bloc-header
+    display: flex
+    justify-content: space-between
+
+    .wrapper-cta-alerte
+        background-color: var(--bg-color)
+        border-radius: 12px
+        width: 35px
+        height: 35px
+        display: flex
+        justify-content: center
+        align-items: center
+        cursor: pointer
+
+        svg
+            fill: $main-color !important
+
+
+.content
+    .month-line
+        display: flex
+        border-radius: 12px
+        padding: 8px 8px
+        margin-top: 10px
+        align-items: center
+        justify-content: space-around
+        background-color: var(--bg-color)
+
+    .month
+        display: flex
+        flex-direction: column
+        width: 33%
+        .month
+            display: flex
+            align-items: center
+            width: 100%
+            font-weight: 700
+        span
+            display: flex
+            justify-content: center
+
+    .event
+        display: flex
+        gap: 5px
+        width: 33%
+
+        .event-number
+            display: flex
+            justify-content: center
+            color: $main-color-dark
+            padding: 5px 12px
+            border-radius: 12px
+
+            &.alerte
+                background-color: $alerte-color
+
+            &.rendez-vous
+                background-color: $main-color
+
+            &.vide
+                background-color: $opacity-color
+
+        .event-title
+            display: flex
+            align-items: center
+
+            &.alerte
+                color: $alerte-color
+
+            &.rendez-vous
+                color: $main-color
+
+            &.vide
+                color: $opacity-color
+
+
+
+

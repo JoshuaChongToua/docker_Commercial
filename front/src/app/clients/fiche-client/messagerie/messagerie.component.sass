@@ -1,0 +1,143 @@
+@use '../../../../variables' as *
+
+app-messagerie
+
+    .wrapper-blocs
+        display: flex
+        justify-content: center
+        padding-top: 40px
+        gap: 20px
+
+        .bloc
+            background-color: var(--bloc-color)
+            border-radius: 15px
+            padding: 20px
+
+            &.liste-conversations-bloc
+                flex-grow: 1
+
+                .read
+                    .ag-cell-value
+                        color: var(--text-color-second)
+
+                        *
+                            color: var(--text-color-second) !important
+
+                .unread
+                    .ag-cell-value
+                        font-weight: bold
+
+    .ag-cell-value
+
+        .libelle-service
+            display: flex
+            align-items: center
+            gap: 10px
+
+            .pastille
+                height: 16px
+                width: 16px
+                border-radius: 6px
+                display: block
+
+        &.vert
+            .pastille
+                background-color: $messagerie-indicateur-vert
+
+        &.jaune
+            .pastille
+                background-color: $messagerie-indicateur-jaune
+
+        &.rouge
+            .pastille
+                background-color: $messagerie-indicateur-rouge
+
+        &.violet
+            .pastille
+                background-color: $messagerie-indicateur-violet
+        &.bleu
+            .pastille
+                background-color: $messagerie-indicateur-bleu
+
+    .wrapper-search-and-refresh
+        align-items: center
+        justify-content: space-between
+        margin-bottom: 20px
+
+        app-search-bar
+            width: 50%
+
+        .wrapper-new-msg-refresh
+            gap: 20px
+
+
+.filter-messagerie
+    list-style: none !important
+
+    li
+        padding: 5px 0
+
+    label
+        position: relative
+        cursor: pointer
+        color: var(--text-color-second)
+        font-size: 14px
+
+        &::before
+            content: ''
+            width: 15px
+            height: 15px
+            border: 2px solid
+            position: absolute
+            left: -30px
+            top: 50%
+            transform: translateY(-50%)
+            border-radius: 4px
+
+    .service_commercial
+        &::before
+            border-color: $messagerie-indicateur-vert
+
+    .assistance
+        &::before
+            border-color: $messagerie-indicateur-jaune
+
+    .service_urbanisme
+        &::before
+            border-color: $messagerie-indicateur-violet
+
+    .service_comptabilite
+        &::before
+            border-color: $messagerie-indicateur-rouge
+    .service_erp
+        &::before
+            border-color: $messagerie-indicateur-bleu
+
+    input:checked + label
+        color: var(--text-color-main)
+
+    input:checked + label.service_commercial:before
+        background: $messagerie-indicateur-vert
+
+    input:checked + label.assistance:before
+        background: $messagerie-indicateur-jaune
+
+    input:checked + label.service_urbanisme:before
+        background: $messagerie-indicateur-violet
+
+    input:checked + label.service_comptabilite:before
+        background: $messagerie-indicateur-rouge
+
+    input:checked + label.service_erp:before
+        background: $messagerie-indicateur-bleu
+
+
+    label.read-unread
+        &::before
+            border-color: $main-color
+
+    input:checked + label.read-unread:before
+        background: $main-color
+
+
+

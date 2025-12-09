@@ -1,0 +1,42 @@
+@use '../../../../variables' as *
+
+.bloc
+    padding: 20px
+    background-color: var(--bloc-color)
+
+    .heading
+        margin-bottom: 30px
+
+        .wrapper-cross-btn
+            .cross-btn
+                background-color: var(--bg-color)
+
+        .wrapper-title-picto
+            display: flex
+            align-items: center
+            gap: 10px
+
+            .picto
+                background-color: $main-color
+                border-radius: 12px
+                padding: 10px 12px
+
+            h5
+                margin: 0
+
+    .content
+        .form
+            margin-top: 30px
+
+            .line
+                display: flex
+                gap: 20px
+
+                mat-form-field
+                    width: 50%
+
+                .wrapper-sumbmit-btn
+                    width: 100%
+                    display: flex
+                    justify-content: center
+                    margin-top: 20px

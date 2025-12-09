@@ -1,0 +1,20 @@
+<div class="content-histo-etat-prospect">
+    <div class="wrapper-heading">
+        <h5>
+            Histo statut prospect
+        </h5>
+    </div>
+    <div class="container-histo">
+        @for (statut of suiviStatutProspect(); track $index) {
+            <div class="frise-chrono">
+                <span class="indicateur-couleur" [ngClass]="'statut-'+statut.statut_prospect.id"></span>
+                <div class="nom-statut-date">
+                    <span class="nom-statut">{{ statut.statut_prospect.nom }}</span>
+                    <span class="date">{{ statut.created_at | date : 'dd/MM/YYYY' }}
+                        - {{ statut.user.prenom }} {{ statut.user.nom }}</span>
+                </div>
+            </div>
+        }
+    </div>
+
+</div>

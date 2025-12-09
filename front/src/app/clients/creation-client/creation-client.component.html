@@ -1,0 +1,37 @@
+<div class="wrapper-blocs">
+    <div class="bloc d-flex mb-4">
+        <div class="plateforme-container w-50">
+            <div class="label-form-part">
+                <h5>Plateforme</h5>
+            </div>
+            <div class="wrapper-input-radio wrapper-plateforme">
+                <div class="input-label">
+                    <input class="d-none" type="radio" name="plateforme" [formControl]="plateformeControl" id="not"
+                           value="not">
+                    <label class="custom-label nota" for="not">Nota Risques Urba</label>
+                </div>
+                <div class="input-label">
+                    <input class="d-none" type="radio" name="plateforme" [formControl]="plateformeControl" id="ep"
+                           value="ep">
+                    <label class="custom-label ep" for="ep">Ere Pro</label>
+                </div>
+                <div class="input-label">
+                    <input class="d-none" type="radio" name="plateforme" [formControl]="plateformeControl" id="nr"
+                           value="nr">
+                    <label class="custom-label nr" for="nr">Natural Risks</label>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+@if (plateformeControl.value == 'not') {
+    <app-creation-client-not></app-creation-client-not>
+} @else if (plateformeControl.value == 'ep') {
+    <app-creation-client-ep></app-creation-client-ep>
+} @else if (plateformeControl.value == 'nr') {
+    <app-creation-client-nr></app-creation-client-nr>
+}
+
+

@@ -1,0 +1,14 @@
+{
+  "/commercial": {
+    "target": "http://commercial:8000",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": {"^/commercial": ""}
+  },
+  "/nota": {
+    "target": "http://nota-risques-urba:8000",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": {"^/nota": ""}
+  }
+}

@@ -1,0 +1,55 @@
+@use '../../../../../variables' as *
+
+.content-etat-prospect
+    .wrapper-heading
+        display: flex
+        justify-content: space-between
+
+        .cta-switch-edit-statut
+            background-color: var(--bg-color)
+            border-radius: 12px
+            width: 35px
+            height: 35px
+            display: flex
+            justify-content: center
+            align-items: center
+            cursor: pointer
+
+            svg
+                fill: $main-color
+
+    .wrapper-satut-actuel
+        display: flex
+        margin: 10px 0
+
+        .statut-actuel
+            padding: 5px 15px
+            border-radius: 8px
+            font-weight: bold
+
+            &.statut-1,
+            &.statut-6
+                background-color: var(--text-color-third)
+                color: #ffffff
+
+            &.statut-2,
+            &.statut-5
+                background-color: $btn-yellow
+                color: #ffffff
+
+            &.statut-3
+                background-color: $validation-color
+                color: #ffffff
+
+            &.statut-7
+                background-color: $main-color
+                color: #ffffff
+
+            &.statut-4
+                background-color: $rendez-vous-color
+                color: #ffffff
+
+
+    .date-statut
+        color: var(--text-color-second)
+        font-size: 14px

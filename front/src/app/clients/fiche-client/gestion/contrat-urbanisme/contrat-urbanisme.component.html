@@ -1,0 +1,99 @@
+<div class="header-bloc">
+    <h5>{{ (contratActif() && !editView()) ? 'Contrat Urbanisme' : editView() ? 'Modification du contrat d\'Urbanisme' : 'Contrat d\'Urbanisme' }}</h5>
+</div>
+@if (loaderContrat()) {
+    <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+} @else {
+    @if (contratActif() && !editView()) {
+        <div class="content-bloc">
+            <div class="line">
+                <div class="bloc moyen-paiement">
+                    <span class="entete">Titulaire</span>
+                    <span class="valeur">{{ contratActif().titulaire_compte }}</span>
+                </div>
+                <div class="bloc moyen-paiement">
+                    <span class="entete">
+                        Moyen de paiement
+                    </span>
+                    <span class="valeur">
+                        {{ contratActif().moyen_paiement | uppercase }}
+                    </span>
+                </div>
+                <div class="bloc moyen-paiement">
+                    <span class="entete">
+                        Contrat signé
+                    </span>
+                    <span class="valeur">
+                        {{ contratActif().contrat_signe ? 'Oui' : 'Non' }}
+                    </span>
+                </div>
+            </div>
+            <div class="line">
+                <div class="bloc qte-credits">
+                    <span class="entete">IBAN</span>
+                    <span class="valeur">
+                        {{ (contratActif() != null ? contratActif().iban : contratActif().iban) | customSplit }}
+                    </span>
+                </div>
+                <div class="bloc prix-unitaire-ht">
+                    <span class="entete">BIC</span>
+                    <span class="valeur">
+                        {{ contratActif() != null ? contratActif().bic : contratActif().bic }}
+                    </span>
+                </div>
+            </div>
+            <div class="wrapper-cta">
+                <div class="wrapper-switch-to-edit">
+                    <button class="btn-main-outline" (click)="switchView()">Modifier le contrat</button>
+                </div>
+            </div>
+        </div>
+    } @else if (loading) {
+        <div class="text-center">
+            <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+        </div>
+    } @else if (editView() && contratActif()) {
+        <div class="content-bloc" [formGroup]="contratForm">
+            <div class="line-input">
+                <mat-form-field appearance="outline">
+                    <mat-label>Moyen de paiement</mat-label>
+                    <mat-select formControlName="moyen_paiement">
+                        <mat-option [value]="'PRELEVEMENT'">PRELEVEMENT</mat-option>
+                        <mat-option [value]="'VIREMENT'">VIREMENT</mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Titulaire</mat-label>
+                    <input type="text" matInput formControlName="titulaire_compte">
+                    <mat-error></mat-error>
+                </mat-form-field>
+            </div>
+            <div class="line-input">
+                <mat-form-field appearance="outline" class="w-50">
+                    <mat-label>IBAN</mat-label>
+                    <input type="text" matInput formControlName="iban">
+                    <mat-error>{{ getFormControlErrorText(contratForm.get('iban')!) }}</mat-error>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="w-50">
+                    <mat-label>BIC</mat-label>
+                    <input type="text" matInput formControlName="bic">
+                    <mat-error>{{ getFormControlErrorText(contratForm.get('bic')!) }}</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="wrapper-save-btn">
+                @if (contratForm.valid && !contratForm.pristine) {
+                    <button class="btn-main-outline" (click)="sendEditContrat()">Enregistrer</button>
+                } @else {
+                    <button class="btn-main-outline disabled">Enregistrer</button>
+                }
+                <div *ngIf="editView()" class="go-back-from-edit">
+                    <button class="btn-main-outline" (click)="switchView()">retour</button>
+                </div>
+            </div>
+        </div>
+    } @else {
+        Aucun contrat d'urbanisme n'est actif pour le moment.
+    }
+}
+
+

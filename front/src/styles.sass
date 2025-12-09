@@ -1,0 +1,1206 @@
+/* You can add global styles to this file, and also import other style files */
+@use 'variables' as *
+
+
+/* Importing Bootstrap SCSS file. */
+@import 'bootstrap/scss/bootstrap'
+
+@import 'ag-grid-community/styles/ag-grid.css'
+@import 'ag-grid-community/styles/ag-theme-alpine.css'
+@import "@ng-select/ng-select/themes/material.theme.css"
+
+*
+    font-family: "DM Sans", sans-serif
+    box-sizing: border-box
+
+body
+    margin: 0
+    color: var(--text-color-main)
+
+    &.dark
+        .side-sidenav
+            mat-expansion-panel.active
+                span.header
+                    color: lighten($main-color, 15%) !important
+
+                svg
+                    fill: lighten($main-color, 15%) !important
+
+            .menu
+                .custom-nav
+                    span.active, a.active
+                        color: lighten($main-color, 15%) !important
+
+                        + svg
+                            fill: lighten($main-color, 15%) !important
+
+                    svg.active
+                        fill: lighten($main-color, 15%) !important
+
+    #root
+        display: block
+        min-height: 100%
+
+    h1, h2, h3, h4, h5, h6, legend, p, span, div, a
+        color: var(--text-color-main)
+
+    h5
+        font-weight: 600
+
+    a
+        text-decoration: none
+        cursor: pointer
+
+    .mat-pseudo-checkbox
+        border-color: var(--text-color-main)
+
+    button.btn-main
+        background-color: $main-color
+        border-radius: 50px
+        padding: 10px 20px
+        color: #ffffff !important
+        border: none
+        font-weight: 600
+
+        &:hover
+            background-color: $main-color-hover
+
+        &.disabled
+            background-color: var(--text-color-third)
+            opacity: 0.65
+            color: var(--text-color-second) !important
+            cursor: default !important
+
+        a
+            color: #ffffff !important
+
+        span
+            color: #ffffff
+
+    button.btn-main-outline
+        border: 2px solid $main-color
+        border-radius: 50px
+        padding: 10px 20px
+        background: transparent
+        color: $main-color
+        transition: 0.3s all
+        font-weight: 600
+
+        &.disabled
+            color: lighten($main-color, 20%)
+            border-color: lighten($main-color, 20%)
+            cursor: default !important
+
+            span
+                color: lighten($main-color, 20%)
+
+        &:not(.disabled):hover
+            color: #ffffff !important
+            background: $main-color
+
+
+            span
+                color: #ffffff !important
+
+    button.btn-yellow
+        background-color: $btn-yellow
+        border-radius: 10px
+        padding: 8px 8px
+        color: #ffffff !important
+        border: none
+
+    button.btn-green
+        background-color: $btn-green
+        border-radius: 10px
+        padding: 8px 8px
+        color: #ffffff !important
+        border: none
+
+    button.btn-gray
+        background-color: $opacity-color
+        border-radius: 10px
+        padding: 8px 8px
+        color: #ffffff !important
+        border: none
+
+    input
+        caret-color: var(--text-color-main) !important
+
+    table.table
+        tr, td
+            background-color: var(--bloc-color)
+            color: var(--text-color-main)
+
+
+    //&.disabled
+    //    background-color: var(--text-color-third)
+    //    opacity: 0.65
+    //    color: var(--text-color-second) !important
+
+
+    .main
+        min-height: 100vh
+
+        app-login
+            .mdc-text-field--outlined
+                --mdc-outlined-text-field-container-shape: 18px !important
+                --mdc-outlined-text-field-outline-width: 2px !important
+
+
+        .mat-drawer-container
+            min-height: 100vh
+            background-color: var(--bg-color)
+
+        .mat-drawer-side
+            height: 100%
+            border-right: unset
+            background-color: var(--bloc-color)
+
+        .mat-expansion-indicator:after
+            color: var(--text-color-second)
+
+
+        ag-grid-angular
+
+            .ag-body
+                background-color: var(--bloc-color) !important
+
+            .ag-header
+                background-color: var(--bloc-color) !important
+
+                .ag-header-cell-text
+                    font-weight: bold !important
+
+                .ag-header-viewport, .ag-header-container, .ag-header-row, .ag-header-cell
+                    background-color: var(--bloc-color) !important
+
+            .ag-header-cell
+                border-color: var(--text-color-second)
+
+                &:hover
+                    background-color: var(--bloc-color-hover) !important
+
+            .ag-row
+                border-bottom: none !important
+
+                &.ag-row-even
+                    background-color: var(--bloc-color)
+
+                &.ag-row-odd
+                    background-color: var(--bg-color)
+
+            .ag-cell
+                display: flex
+                align-items: center
+
+                &:hover
+                    background-color: unset !important
+
+            .ag-paging-panel
+                background-color: var(--bloc-color)
+
+            .ag-paging-page-size
+
+                .ag-picker-field-display
+                    color: #333
+
+            .ag-popup
+                div, span
+                    color: #333
+
+            .ag-icon
+                color: $main-color
+
+            .ag-root-wrapper.ag-layout-normal
+                border-radius: 15px
+                border: unset !important
+                background-color: var(--bloc-color)
+
+            .ag-body-vertical-scroll-viewport
+                scrollbar-color: $main-color var(--bg-color)
+
+            .ag-header-cell, .ag-header-cell-comp-wrapper
+                font-weight: 100
+
+    .mat-mdc-dialog-surface.mdc-dialog__surface
+        border-radius: 15px !important
+        background-color: var(--bloc-color) !important
+
+    .mdc-snackbar.info
+        .mdc-snackbar__surface
+            background: #000 !important
+
+    button.mdc-fab--extended
+        background-color: $main-color !important
+        color: #fff !important
+
+    .mdc-icon-button
+        color: var(--text-color-main) !important
+
+    mat-label
+        color: var(--text-color-second)
+
+
+    .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-text-field__input
+        color: var(--text-color-main)
+
+    .mat-mdc-select-panel.mdc-menu-surface
+        background-color: var(--bloc-color) !important
+        color: var(--text-color-main)
+
+    .mat-mdc-select-arrow
+        svg
+            fill: var(--text-color-second)
+
+    .mat-mdc-option.mat-mdc-option-active.mdc-list-item
+        background-color: var(--bloc-color) !important
+
+    .mat-mdc-dialog-surface
+        background-color: var(--bg-color) !important
+        border-radius: 15px
+
+    .mat-mdc-dialog-title
+        color: var(--text-color-main) !important
+
+    .mat-datepicker-content
+        background-color: var(--bg-color) !important
+
+        p, span, button, td, th
+            color: var(--text-color-main) !important
+
+        .mat-calendar-body-today
+            border-color: $main-color !important
+
+    mat-stepper
+        --mat-stepper-container-color: var(--bloc-color)
+        --mat-stepper-line-color: var(--map-color) !important
+
+        mat-step-header
+            --mat-stepper-header-height: 40px !important
+
+    mat-form-field
+        --mdc-outlined-text-field-container-shape: 16px !important
+        --mat-form-field-container-height: 50px
+        --mat-form-field-container-vertical-padding: 12px
+
+
+        .mdc-notched-outline__leading,
+        .mdc-notched-outline__notch,
+        .mdc-notched-outline__trailing
+            border-color: var(--text-color-third) !important
+
+        input
+            color: var(--text-color-main)
+
+    //&.mat-form-field-invalid
+    //    .mdc-notched-outline__leading,
+    //    .mdc-notched-outline__notch,
+    //    .mdc-notched-outline__trailing
+    //        border-color: $error-color !important
+
+    .mdc-notched-outline__notch
+        border-left: none !important
+        border-right: none !important
+
+    .mat-mdc-select-panel.mdc-menu-surface--open
+        border-radius: 15px
+
+        .fc-popover
+            background: var(--bg-color) !important
+            border-color: var(--bg-color) !important
+
+        .fc-button-primary
+            background-color: var(--text-color-second) !important
+
+    .header-bloc
+        margin-bottom: 30px !important
+
+        h5
+            font-weight: bold !important
+
+
+    .mdc-text-field--filled:not(.mdc-text-field--disabled)
+        background-color: var(--bloc-color) !important
+
+    .mat-mdc-select-arrow
+        color: var(--text-color-main)
+
+
+    app-custom-btn-ag-grid
+        width: 100%
+
+    app-custom-toggleswitch-ag-grid
+        display: flex
+        align-items: center
+
+    app-offre-en-cours
+        .ag-row.bordered
+            background: $main-color !important
+
+            .ag-cell
+                color: #ffffff !important
+
+                span
+                    color: #ffffff !important
+
+                .wrapper-btn.annuler
+                    .fake-btn
+                        color: #ffffff !important
+
+                        svg
+                            fill: #ffffff !important
+
+    button.mat-calendar-body-disabled
+        cursor: default !important
+
+        span
+            color: #f0f !important
+
+    .notif-copied
+        padding: 5px
+        border-radius: 5px
+        color: #ffffff !important
+        font-size: 12px
+
+    mat-paginator
+        background-color: var(--bg-color) !important
+
+        .mat-mdc-paginator-navigation-next,
+        .mat-mdc-paginator-navigation-previous
+            svg
+                fill: var(--text-color-main)
+
+
+//    ng select
+.ng-select-multiple
+    background-color: var(--bloc-color) !important
+
+    .ng-value-container
+        padding-bottom: 13px !important
+
+    .ng-dropdown-panel
+        margin-top: 15px !important
+        border-radius: 10px !important
+        //border: solid 1px black
+        box-shadow: none !important
+
+        .ng-dropdown-footer
+            border-color: var(--main-color) !important
+
+        .scroll-host
+            &::-webkit-scrollbar
+                width: 12px !important
+
+
+            &::-webkit-scrollbar-thumb
+                background: var(--main-color) !important
+                border-radius: 10px
+                height: 50px !important
+
+
+            &::-webkit-scrollbar-track
+                background: var(--bg-color) !important
+                border-radius: 10px
+                margin: 2px !important
+
+        .ng-dropdown-footer
+            display: flex
+            justify-content: space-between
+
+
+    .ng-select-container
+        &::after
+            border-color: var(--text-color-second) !important
+
+        .ng-value-container
+
+            .ng-placeholder
+                background-color: var(--bloc-color) !important
+                color: var(--text-color-second)
+
+            input
+                color: var(--text-color-second)
+
+        .ng-arrow-wrapper
+            margin: 5px
+
+            .ng-arrow
+                color: var(--text-color-main) !important
+
+    .ng-option
+        color: var(--text-color-second) !important
+
+    .ng-option-selected
+        display: flex !important
+        flex-wrap: wrap !important
+        justify-content: space-between
+        align-items: center
+
+        .ng-option-label
+            color: #4318ff !important
+
+        &:after
+            content: ""
+            display: inline-block
+            background-image: url('/assets/svg/option-check.svg')
+            background-size: contain
+            background-repeat: no-repeat
+            width: 15px
+            height: 15px
+
+.center-cell
+    justify-content: center !important
+
+.test-svg
+    g
+        path
+            fill: red !important
+            stroke: red !important
+
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out,
+.leaflet-popup-close-button
+    span
+        color: var(--text-color-second) !important
+
+.leaflet-popup-content
+    color: black !important
+
+
+.checkbox-recherche-avancee
+    .mdc-checkbox__background
+        border-color: var(--main-color) !important
+
+
+.custom-shadow
+    box-shadow: var(--box-shadow-bloc) !important
+
+mat-snack-bar-container
+
+    span.mdc-button__label
+        color: #fff
+
+    &.success .mdc-snackbar__surface
+        background: $validation-color
+
+    &.error .mdc-snackbar__surface
+        background: $error-color
+
+app-generation-achat-pack
+    .mat-mdc-form-field-subscript-wrapper
+        display: none !important
+
+.offrir-credits-widget-pop-up
+    .mat-mdc-dialog-surface
+        padding: 20px
+
+        .wrapper-btn
+            display: flex
+            justify-content: center
+
+.avant
+    color: $error-color !important
+
+.apres
+    color: $validation-color !important
+
+
+.services-choice
+    display: flex
+    justify-content: space-between
+    padding: 10px 30px
+
+    label
+        position: relative
+        cursor: pointer
+        color: var(--text-color-main)
+        font-size: 14px
+
+        &::before
+            content: ''
+            width: 15px
+            height: 15px
+            border: 1px solid $main-color
+            position: absolute
+            left: -25px
+            top: 50%
+            transform: translateY(-50%)
+            border-radius: 4px
+
+    input:checked + label:before
+        background: $main-color
+
+.cross-btn
+    background-color: var(--bloc-color)
+    color: #155979
+    font-weight: bold
+    padding: 10px
+    border-radius: 8px
+    cursor: pointer
+    transition: 0.3s all
+    border: none
+    display: flex
+    justify-content: center
+    align-items: center
+    position: absolute
+    top: 20px
+    right: 20px
+
+    &:focus
+        outline: none !important
+
+    svg
+        fill: $main-color
+        width: 25px
+        height: 25px
+        transition: 0.3s all
+
+    &:hover
+        & svg
+            fill: $error-color
+
+.ag-cell-value
+    .ag-grid-pastille-alerte
+        position: relative
+        padding-left: 25px
+
+        &:before
+            content: ""
+            width: 14px
+            height: 14px
+            position: absolute
+            left: 0
+            bottom: 50%
+            transform: translateY(50%)
+            border-radius: 5px
+
+        &.nota
+            &:before
+                background-color: $not-dore
+
+        &.nr
+            &:before
+                background-color: $nr-orange
+
+        &.ep
+            &:before
+                background-color: $ep-vert
+
+app-recapitulatif-factures-impayees
+    .mat-mdc-form-field-subscript-wrapper
+        display: none !important
+
+app-report-alerte
+    mat-form-field
+        .mat-mdc-form-field-subscript-wrapper
+            display: none !important
+
+
+.ag-row-selected::before
+    --ag-selected-row-background-color: #dcd1ff
+
+
+.ag-checked::after
+    --ag-checkbox-checked-color: #7551FF
+
+
+body.dark
+    .ag-row-selected::before
+        --ag-selected-row-background-color: #762aff
+
+.active-link
+    color: #7551FF
+
+.status-success
+    padding: 5px 20px
+    border-radius: 10px
+    background: #05CD99
+    color: white
+
+.status-cancel
+    padding: 5px 20px
+    border-radius: 10px
+    background: #EA4335
+    color: white
+
+.status-warning
+    padding: 5px 20px
+    border-radius: 10px
+    background: $not-dore
+    color: white
+
+app-client
+    full-calendar
+
+        button
+            border: none !important
+
+            &.fc-button-active
+                background-color: $main-color !important
+
+        .fc-button-group
+            gap: 5px
+
+        .fc-header-toolbar
+            display: flex
+            flex-wrap: wrap
+            font-size: 14px
+
+            .fc-toolbar-chunk:first-of-type,
+            .fc-toolbar-chunk:nth-of-type(2)
+                width: 50%
+
+            .fc-toolbar-chunk:nth-of-type(2)
+                display: flex
+                justify-content: end
+
+            .fc-toolbar-chunk:last-of-type
+                width: 100%
+                text-align: center
+
+
+            h2.fc-toolbar-title
+                font-size: 20px
+                margin-top: 10px
+
+        table, td, th, tr
+            border: none !important
+            text-align: center
+
+        td
+            background-color: transparent !important
+
+    .fc-dayGridMonth-view
+        .fc-day-today
+
+            .fc-daygrid-day-frame
+
+                display: flex
+                align-items: center
+                justify-content: center
+
+                .fc-daygrid-day-top
+                    background-color: $main-color !important
+                    border-radius: 50px
+                    width: 38px
+                    height: 38px
+
+                    a
+                        color: #ffffff !important
+
+        .fc-daygrid-day-frame
+            display: flex
+            align-items: center
+            justify-content: center
+
+        .fc-daygrid-day-top
+
+            border-radius: 50px
+            width: 38px
+            height: 38px
+            justify-content: center
+            align-items: center
+
+            a
+                padding: 0
+
+
+        .fc-daygrid-day-bottom
+            position: absolute
+            top: -30px
+            right: 0
+
+            .fc-daygrid-more-link.fc-more-link
+                display: flex
+                align-items: center
+                justify-content: center
+                background-color: $error-color !important
+                border-radius: 50px
+                font-size: 12px
+                width: 22px
+                height: 22px
+                color: #ffffff !important
+
+        .fc-daygrid-day-events
+            .fc-daygrid-event
+                background-color: $error-color !important
+                border-radius: 50px
+                padding: 5px
+                font-size: 12px
+                display: inline-block
+                width: 22px
+                height: 22px
+
+.cursor
+    cursor: pointer
+
+.dark-text, .mat-mdc-menu-item-text
+    color: black !important
+
+app-nouveau-prospect,
+app-recherche-prospects
+    .wrapper-plateforme
+        display: flex
+        justify-content: space-between
+        gap: 20px
+        background-color: var(--bg-color)
+        border-radius: 50px
+        padding: 8px
+        width: max-content
+        margin-bottom: 30px
+
+        .input-label
+            min-width: 125px
+
+        .custom-label
+
+            border-radius: 50px
+            padding: 10px 20px
+            cursor: pointer
+            font-weight: bold
+            text-align: center
+            width: 100%
+            user-select: none !important
+
+            &.nota
+                color: $not-dore
+
+            &.ep
+                color: $ep-vert
+
+            &.nr
+                color: $nr-orange
+
+        input:checked + .custom-label
+            background-color: $main-color
+            color: #fff
+
+            &.nota
+                background-color: var(--not-main)
+                color: #fff
+
+            &.ep
+                background-color: $ep-vert
+                color: #fff
+
+            &.nr
+                background-color: $nr-orange
+                color: #fff
+
+app-dashboard,
+app-prospects,
+app-admin
+    .wrapper-onglets
+        display: flex
+        gap: 10px
+        margin-bottom: 20px
+
+        .onglet
+            display: flex
+            align-items: center
+            justify-content: center
+
+            background-color: var(--bloc-color)
+            border-radius: 20px
+            padding: 10px
+            gap: 10px
+            cursor: pointer
+            user-select: none
+
+            .wrapper-picto
+                background-color: var(--bg-color)
+                border-radius: 50px
+                width: 45px
+                height: 45px
+                display: flex
+                align-items: center
+                justify-content: center
+
+                svg
+                    width: 20px
+                    height: 20px
+
+            &.active
+                background-color: $main-color
+
+                span
+                    color: #ffffff
+
+app-recherche-prospects,
+app-suivi-prospects
+    .container-ag-grid
+        .ag-cell-value
+            .pastille-prospect
+                position: relative
+                padding-left: 25px
+
+                &:before
+                    content: ""
+                    width: 14px
+                    height: 14px
+                    position: absolute
+                    left: 0
+                    bottom: 50%
+                    transform: translateY(50%)
+                    border-radius: 5px
+
+            &.ep .pastille-prospect:before
+                background-color: $ep-vert
+
+            &.nota .pastille-prospect:before
+                background-color: $not-dore
+
+            &.nr .pastille-prospect:before
+                background-color: $nr-orange
+
+            &.ns .pastille-prospect:before
+                background-color: var(--text-color-third)
+
+
+#mat-select-0-panel
+    text-align: center
+
+    .filter-dep
+        width: 95%
+        height: 35px
+        border-radius: 50px
+        outline: none !important
+        border: 1px solid var(--text-color-second)
+        padding: 0 20px
+
+mat-stepper
+
+    .mat-step-header,
+    .mat-step-header.mat-active,
+    .mat-step-header.cdk-focused,
+    .mat-step-header-ripple,
+    .mat-step-header:focus,
+    .mat-step-header:hover
+        background-color: transparent !important
+        box-shadow: none !important
+
+    .mat-step-icon
+        .mat-step-icon-content
+            span
+                color: #ffffff
+
+            mat-icon
+                fill: #ffffff !important
+                color: #ffffff !important
+
+
+app-card-alerte-rdv-commentaire-ag-grid
+    border: none !important
+
+app-login, app-reset-password
+    .container-login
+        height: 100vh
+        width: 100%
+        background-color: var(--bg-color)
+        display: flex
+        overflow: hidden
+
+        .wrapper-card
+            min-width: 450px
+            width: 50%
+            display: flex
+            justify-content: center
+            align-items: center
+            transition: 0.6s all ease-in-out
+
+            &.loading
+                transform: translateX(-100%)
+
+            .card-login
+                display: flex
+                flex-direction: column
+                justify-content: center
+                align-items: center
+                border-radius: 15px
+
+                padding: 40px
+                width: 50%
+
+                .head-form
+                    margin-bottom: 30px
+
+                    span
+                        color: var(--text-color-second)
+
+                .wrapper-form
+                    width: 100%
+
+                    mat-form-field
+                        width: 100%
+
+                    mat-label
+                        color: var(--text-color-main)
+
+                        span.champs-obligatoire
+                            color: $main-color
+
+                    .error
+                        color: $error-color
+
+                .wrapper-btn-submit
+                    display: flex
+                    justify-content: center
+                    position: relative
+                    margin-top: 20px
+
+                    button
+                        width: 100%
+                        border-radius: 18px
+                        padding: 16px
+
+        .wrapper-right-side
+            height: 100%
+            width: 50%
+            display: flex
+            align-items: center
+            justify-content: center
+            border-bottom-left-radius: 250px
+            overflow: hidden
+            background-image: url("/assets/png/background/background-login.png")
+            background-repeat: no-repeat
+            transition: 0.6s all ease-in-out
+            position: relative
+
+
+            &.loading
+                position: absolute
+                top: 0
+                right: 0
+                width: 100vw
+                background-size: cover
+                // animation: borderLeftBottomDisappear 1.5s infinite ease-in-out
+                transition: all 1s ease-in-out
+                border-bottom-left-radius: 0
+
+
+            .container-titre-logo
+                display: flex
+                align-items: center
+
+                h1
+                    font-weight: bold
+                    font-size: 64px
+                    margin-bottom: 0
+                    color: #ffffff !important
+
+                .container-svg
+                    position: relative
+                    //border: 2px solid red
+                    margin-right: 40px
+
+                //&:before
+                //    content: ""
+                //    width: 4px
+                //    height: 4px
+                //    background-color: red
+                //    position: absolute
+                //    left: 50%
+                //    top: 50%
+                //    transform: translate(-50%, -50%)
+                //    z-index: 1000
+
+                svg.loading
+                    animation: superRotation infinite 1.5s ease-in-out
+                    transform-origin: 38% 50%
+                    overflow: visible
+
+                    .forme_1
+                        animation: translateForme_1 infinite 1.5s ease-in-out
+
+
+                    .forme_2
+                        animation: translateForme_2 infinite 1.5s ease-in-out
+
+
+                    .forme_3
+                        animation: translateForme_3 infinite 1.5s ease-in-out
+
+            .wrapper-btn-switch-mode
+
+                position: absolute
+                right: 40px
+                bottom: 40px
+
+                .round-container
+                    background: linear-gradient(135deg, #868CFF 0%, #4318FF 100%)
+                    padding: 20px
+                    border-radius: 500%
+                    cursor: pointer
+
+                    svg
+                        height: 22px
+                        width: 22px
+
+                    &:hover
+                        .sun
+                            *
+                                fill: darkgoldenrod !important
+
+                        .moon
+                            *
+                                fill: darkblue !important
+
+
+    @keyframes superRotation
+        0%
+            transform: rotate(0deg)
+        50%
+            transform: rotate(180deg)
+        100%
+            transform: rotate(360deg)
+
+    @keyframes translateForme_1
+        0%
+            transform: translateY(0)
+        50%
+            transform: translateY(10%)
+        100%
+            transform: translateY(0)
+
+    @keyframes translateForme_2
+        0%
+            transform: translateX(0)
+        50%
+            transform: translateX(20%)
+        100%
+            transform: translateX(0)
+
+    @keyframes translateForme_3
+        0%
+            transform: translateY(0)
+        50%
+            transform: translateY(-10%)
+        100%
+            transform: translateY(0)
+
+
+.wrapper-content-indicateur-top-bar
+    .wrapper-bloc
+        background-color: var(--bloc-color)
+        border-radius: 15px
+        padding: 15px
+        margin-top: 30px
+
+        .header-bloc
+            h5
+                display: flex
+
+            .stat-label
+                color: $main-color
+                display: flex
+                align-items: center
+                gap: 10px
+
+                svg
+                    cursor: pointer
+                    fill: $main-color
+
+        .container-plateforme-cta
+            display: flex
+            gap: 15px
+            align-items: center
+            margin-bottom: 30px
+
+            .wrapper-plateforme
+                display: flex
+                background-color: var(--bg-color)
+                padding: 8px
+                gap: 8px
+                width: max-content
+                border-radius: 50px
+
+                .custom-label
+                    border-radius: 50px
+                    padding: 8px 18px
+                    cursor: pointer
+                    font-weight: bold
+                    text-align: center
+
+                    &.nota
+                        color: var(--not-main)
+
+                    &.ep
+                        color: $ep-vert
+
+                    &.nr
+                        color: $nr-orange
+
+                input:checked + .custom-label
+                    &.nota
+                        background-color: var(--not-main)
+                        color: #fff
+
+                    &.ep
+                        background-color: $ep-vert
+                        color: #fff
+
+                    &.nr
+                        background-color: $nr-orange
+                        color: #fff
+
+                i
+                    margin-left: 80px
+
+                .btn-nouveaux-clients
+                    justify-self: center
+                    margin-top: 5px
+
+        .content-bloc.ag-grid-search
+            .wrapper-ag-grid
+                .loader-center
+                    display: flex
+                    justify-content: center
+                    margin-bottom: 15px
+
+
+.checkbox-ag-grid
+    .ag-checkbox-input-wrapper
+        position: relative
+        //width: 18px
+        //height: 18px
+        cursor: pointer
+
+        input[type="checkbox"]
+            position: absolute
+            opacity: 0
+            width: 18px
+            height: 18px
+            margin: 0
+            z-index: 2
+            cursor: pointer
+            appearance: none
+            -webkit-appearance: none
+            -moz-appearance: none
+            outline: none
+            box-shadow: none
+
+
+        &::before
+            content: ''
+            position: absolute
+            top: -1px
+            left: -1px
+            width: 18px
+            height: 18px
+            border: 1px solid #7551FF
+            border-radius: 30%
+            background-color: #fff
+            transition: background-color 0.2s ease, border-color 0.2s ease
+            z-index: 1
+
+
+        &.ag-checked::before
+            background-color: #7551FF
+            border-color: #7551FF
+
+
+        &.ag-checked::after
+            content: none !important
+            display: none !important
+

@@ -1,0 +1,61 @@
+{% extends "emailBase.html.twig" %}
+{% block body %}
+
+		<tr>
+			<td colspan="2">
+				<p>
+					Bonjour,</p>
+			</td>
+
+		</tr>
+		<tr>
+			<td colspan="2">
+				<p>
+					Nous vous confirmons la prise en compte de votre rendez-vous avec <strong>Nota Risques Urba</strong>.
+				</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2">
+				<p><strong>Détails du rendez-vous :</strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2">
+				<p>
+					<strong>Date</strong> : {{ rendezVous.date }}
+				</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2">
+				<p>
+					<strong>Heure</strong> : {{ rendezVous.heure }}
+				</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2">
+				<p>
+					<strong>Objet</strong> : {{ rendezVous.sujet }}
+				</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2">
+				<p>
+					Si vous avez besoin de modifier ou d’annuler ce rendez-vous, n’hésitez pas à nous contacter à l’adresse <strong>information@nota-risques-urba.fr</strong> ou par téléphone au <strong>01 75 43 80 00</strong>.
+				</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2">
+				<p>Nous vous remercions pour votre confiance et restons à votre disposition pour toute question.
+					Bien cordialement,
+					L’équipe Nota Risques Urba
+				</p>
+
+			</td>
+		</tr>
+
+{% endblock %}

@@ -1,0 +1,262 @@
+@if ((view$ | async) == 'recherche') {
+
+    <div class="page">
+        <div class="search-tab">
+            <div class="container-recherche-avancee">
+                <div class="custom-bloc custom-shadow">
+                    <form [formGroup]="recherche_avancee_group" action="">
+                        <div class="wrapper-header">
+                            <h5>Recherche avancée</h5>
+                        </div>
+                        <div class="selector">
+                            <div class="wrapper-input wrapper-plateforme d-flex">
+                                <div class="input-label">
+                                    <input class="d-none" type="radio" formControlName="plateforme" id="not"
+                                           value="NOTA-RISQUES-URBA">
+                                    <label class="custom-label not" for="not">Nota Risques Urba</label>
+                                </div>
+                                <div class="input-label">
+                                    <input class="d-none" type="radio" formControlName="plateforme" id="ep"
+                                           value="ERE-PRO">
+                                    <label class="custom-label ep" for="ep">Ere Pro</label>
+                                </div>
+                                <div class="input-label">
+                                    <input class="d-none" type="radio" formControlName="plateforme" id="nr"
+                                           value="NATURALS-RISKS">
+                                    <label class="custom-label nr" for="nr">Natural Risks</label>
+                                </div>
+                            </div>
+                            <div class="client-etude">
+                                <div class="wrapper-input d-flex">
+                                    <div class="input-label w-50">
+                                        <input class="d-none" type="radio" formControlName="etudeOrUser" id="etude"
+                                               value="etude">
+                                        <label class="custom-label etude"
+                                               for="etude">{{ plateformeControl.value === "NOTA-RISQUES-URBA" ? 'Etude' : 'Client' }}</label>
+                                    </div>
+                                    <div class="input-label w-50">
+                                        <input class="d-none" type="radio" formControlName="etudeOrUser"
+                                               id="utilisateur" value="utilisateur">
+                                        <label class="custom-label utilisateur" for="utilisateur">Utilisateur</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="container-fields">
+                            @if (searchEtudeOrUser.value === "etude") {
+                                <div class="container-input">
+                                    @if (plateformeControl.value === "NOTA-RISQUES-URBA") {
+                                        <div class="wrapper-input">
+                                            <mat-form-field appearance="outline">
+                                                <mat-label>CRPCEN</mat-label>
+                                                <input matInput formControlName="crpcen">
+                                            </mat-form-field>
+                                        </div>
+                                    }
+                                    <div class="wrapper-input ">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>{{ plateformeControl.value === "NOTA-RISQUES-URBA" ? 'Nom de l\'étude' : 'Entreprise' }}</mat-label>
+                                            <input matInput formControlName="entreprise">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="wrapper-input ">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>Nom du dirigeant</mat-label>
+                                            <input matInput formControlName="nom_dirigeant">
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                                <div [ngClass]="'container-select ' + plateformeControl.value">
+                                    <div class="wrapper-select">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>Type de client</mat-label>
+                                            <mat-select
+                                                multiple
+                                                formControlName="type_client"
+                                                placeholder="Type de client"
+                                            >
+                                                @for (type of liste_type_client; track $index) {
+                                                    <mat-option [value]="type.nom">
+                                                        {{ type.nom }}
+                                                    </mat-option>
+                                                }
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                    @if (plateformeControl.value === "ERE-PRO") {
+                                        <div class="wrapper-select">
+                                            <mat-form-field appearance="outline">
+                                                <mat-label>Activités</mat-label>
+                                                <mat-select
+                                                    multiple
+                                                    formControlName="activite"
+                                                    placeholder="Activités"
+                                                >
+                                                    @for (activite of liste_activites; track activite.id) {
+                                                        <mat-option [value]="activite.nom">
+                                                            {{ activite.nom }}
+                                                        </mat-option>
+                                                    }
+                                                </mat-select>
+                                            </mat-form-field>
+                                        </div>
+                                    }
+                                    @if (plateformeControl.value !== "NOTA-RISQUES-URBA") {
+                                        <div class="wrapper-select">
+                                            <mat-form-field appearance="outline">
+                                                <mat-label>Enseignes</mat-label>
+                                                <mat-select
+                                                    multiple
+                                                    formControlName="activite"
+                                                    placeholder="Activités"
+                                                >
+                                                </mat-select>
+                                            </mat-form-field>
+                                        </div>
+                                    }
+                                </div>
+                                <div class="wrapper-select">
+                                    <mat-form-field appearance="outline" style="width: 100%;">
+                                        <mat-label>Départements</mat-label>
+                                        <mat-chip-grid #chipGrid aria-label="Departement selection">
+                                            @for (departement of selectedDepartements(); track $index) {
+                                                <mat-chip-row>
+                                                    <button mat-button (click)="remove(departement)">
+                                                        <span>{{ departement.nom }} ({{ departement.code }})</span>
+                                                        <mat-icon>cancel</mat-icon>
+                                                    </button>
+                                                </mat-chip-row>
+                                            }
+                                        </mat-chip-grid>
+                                        <input
+                                            class="input-departement"
+                                            name="currentDepartement"
+                                            placeholder="Recherche"
+                                            #departementInput
+                                            [value]="search()"
+                                            (input)="search.set($any($event.target).value)"
+                                            [matChipInputFor]="chipGrid"
+                                            [matAutocomplete]="auto"
+                                            (focus)="focusInput()"
+                                        />
+
+                                        <mat-autocomplete class="autocomplete" #auto="matAutocomplete"
+                                                          (optionSelected)="selected($event); departementInput.value = ''">
+                                            @for (dep of filteredDepartementsComputed(); track dep.id) {
+                                                <mat-option [value]="dep.code" class="mat-option">
+                                                    <span
+                                                        [ngClass]="selectedDepartements().includes(dep) ? 'dep-selected' : 'dep'">{{ dep.nom }}
+                                                        ({{ dep.code }})</span>
+                                                </mat-option>
+                                            }
+                                        </mat-autocomplete>
+
+                                    </mat-form-field>
+                                </div>
+                            } @else {
+                                <div class="container-input">
+                                    <div class="wrapper-input ">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>Nom</mat-label>
+                                            <input matInput formControlName="nom_utilisateur">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="wrapper-input ">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>Prenom</mat-label>
+                                            <input matInput formControlName="prenom_utilisateur">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="wrapper-input ">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>Adresse e-mail</mat-label>
+                                            <input matInput formControlName="adresse_email_utilisateur">
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                            }
+                            <div class="container-actions">
+                                @if (loading()) {
+                                    <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+                                } @else {
+                                    <button class="btn-main" (click)="submitForm()"
+                                            [ngClass]="!hasAtLeastOneValue() ? 'disabled' : ''"
+                                            [disabled]="!hasAtLeastOneValue()">
+                                        Rechercher
+                                    </button>
+                                }
+
+                                <button class="btn-effacer"
+                                        [ngClass]="formEmpty() ? 'btn-main disabled' : 'btn-effacer' "
+                                        (click)="clearForm(searchEtudeOrUser.value)"
+                                        [disabled]="formEmpty()">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                         version="1.1" id="Capa_1" x="0px" y="0px" viewBox="0 0 513.806 513.806"
+                                         width="12" height="12">
+                                        <g>
+                                            <path
+                                                d="M66.074,228.731C81.577,123.379,179.549,50.542,284.901,66.045c35.944,5.289,69.662,20.626,97.27,44.244l-24.853,24.853   c-8.33,8.332-8.328,21.84,0.005,30.17c3.999,3.998,9.423,6.245,15.078,6.246h97.835c11.782,0,21.333-9.551,21.333-21.333V52.39   c-0.003-11.782-9.556-21.331-21.338-21.329c-5.655,0.001-11.079,2.248-15.078,6.246L427.418,65.04   C321.658-29.235,159.497-19.925,65.222,85.835c-33.399,37.467-55.073,83.909-62.337,133.573   c-2.864,17.607,9.087,34.202,26.693,37.066c1.586,0.258,3.188,0.397,4.795,0.417C50.481,256.717,64.002,244.706,66.074,228.731z"/>
+                                            <path
+                                                d="M479.429,256.891c-16.108,0.174-29.629,12.185-31.701,28.16C432.225,390.403,334.253,463.24,228.901,447.738   c-35.944-5.289-69.662-20.626-97.27-44.244l24.853-24.853c8.33-8.332,8.328-21.84-0.005-30.17   c-3.999-3.998-9.423-6.245-15.078-6.246H43.568c-11.782,0-21.333,9.551-21.333,21.333v97.835   c0.003,11.782,9.556,21.331,21.338,21.329c5.655-0.001,11.079-2.248,15.078-6.246l27.733-27.733   c105.735,94.285,267.884,85.004,362.17-20.732c33.417-37.475,55.101-83.933,62.363-133.615   c2.876-17.605-9.064-34.208-26.668-37.084C482.655,257.051,481.044,256.91,479.429,256.891z"/>
+                                        </g>
+                                    </svg>
+                                    Effacer
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="container-recherche-avancee mt-5 custom-shadow">
+                @if (showMap) {
+                    <app-leaflet-map [coordAdresses]="coordMap"></app-leaflet-map>
+                } @else if (!loading() && searchLoaded()) {
+                    <div class="custom-bloc">
+                        <h5>{{ numberOfResults() }} {{ numberOfResults() > 1 ? 'résultats' : 'résultat' }}</h5>
+                        <ag-grid-angular class="ag-theme-alpine" style="height:55vh;width: auto;" [columnDefs]="colDefs"
+                                         [defaultColDef]="defaultColDef" [rowData]="rowData" [rowHeight]="50"
+                                         [animateRows]="true"
+                                         [pagination]="true" [paginationPageSize]="20"
+                                         (gridReady)="onGridReady($event)" [localeText]="localeTextFr"
+                                         [gridOptions]="gridOptions"
+                                         [suppressRowHoverHighlight]="true"
+                                         (cellDoubleClicked)="showFicheClient($event)"
+                        >
+                        </ag-grid-angular>
+                    </div>
+                } @else if (!loading() && searchUserLoaded()) {
+                    <div class="custom-bloc">
+                        <h5>{{ numberOfResults() }} {{ numberOfResults() > 1 ? 'résultats' : 'résultat' }}</h5>
+                        <ag-grid-angular class="ag-theme-alpine" style="height:55vh;width: auto;"
+                                         [columnDefs]="colUserDefs"
+                                         [defaultColDef]="defaultColDef" [rowData]="rowData" [rowHeight]="50"
+                                         [animateRows]="true"
+                                         [pagination]="true" [paginationPageSize]="20"
+                                         (gridReady)="onGridReady($event)" [localeText]="localeTextFr"
+                                         [gridOptions]="gridOptions"
+                                         [suppressRowHoverHighlight]="true"
+                                         (cellDoubleClicked)="showFicheClient($event)"
+                        >
+                        </ag-grid-angular>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="box">
+            <div class="recherche-rapide custom-shadow">
+                <h5>Recherche Rapide</h5>
+                <button class="btn-main-outline" (click)="navigateSwitchView('rapide')">Nouvelle recherche</button>
+            </div>
+            <div class="ouverture-compte-client custom-shadow">
+                <h5>Ouverture compte client</h5>
+                <button class="btn-main-outline" (click)="this.indicateur.set('ouverture-compte'); goToIndicateur()">
+                    Nouveau client
+                </button>
+
+            </div>
+        </div>
+    </div>
+} @else {
+    <app-fiche-client></app-fiche-client>
+}

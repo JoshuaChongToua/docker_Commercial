@@ -1,0 +1,61 @@
+<div class="wrapper-content">
+    <div class="wrapper-heading">
+        <h5>
+            Modification du commentaire
+        </h5>
+        <div class="wrapper-cross-btn">
+            <button class="cross-btn" (click)="closeModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" id="Outline" viewBox="0 0 24 24">
+                    <path
+                        d="M18,6h0a1,1,0,0,0-1.414,0L12,10.586,7.414,6A1,1,0,0,0,6,6H6A1,1,0,0,0,6,7.414L10.586,12,6,16.586A1,1,0,0,0,6,18H6a1,1,0,0,0,1.414,0L12,13.414,16.586,18A1,1,0,0,0,18,18h0a1,1,0,0,0,0-1.414L13.414,12,18,7.414A1,1,0,0,0,18,6Z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+    <div class="content">
+        <div class="form" [formGroup]="editCommentaireForm">
+            <div class="line">
+                <mat-form-field appearance="outline">
+                    <mat-label>Sujet</mat-label>
+                    <input matInput type="text" formControlName="sujet">
+                </mat-form-field>
+            </div>
+            <div class="line">
+                <mat-form-field appearance="outline">
+                    <mat-label>Commentaire</mat-label>
+                    <input matInput type="text" formControlName="commentaire">
+                </mat-form-field>
+            </div>
+            <div class="line">
+                <div class="services-choice">
+                    <input class="d-none" type="radio" formControlName="categorie" value="commercial"
+                           id="edit-commentaire-commercial">
+                    <label for="edit-commentaire-commercial">Commercial</label>
+                    <input class="d-none" type="radio" formControlName="categorie" value="assistance"
+                           id="edit-commentaire-assistance">
+                    <label for="edit-commentaire-assistance">Assistance</label>
+                    <input class="d-none" type="radio" formControlName="categorie" value="comptabilite"
+                           id="edit-commentaire-comptabilite">
+                    <label for="edit-commentaire-comptabilite">Comptabilité</label>
+                </div>
+            </div>
+
+            <div class="wrapper-send-btn">
+                @if (!loadingSendingModifCommentaire()) {
+                    @if (editCommentaireForm.valid && !editCommentaireForm.pristine) {
+                        <button class="btn-main-outline" (click)="sendModificationsCommentaire()">
+                            Enregistrer
+                        </button>
+                    } @else {
+                        <button class="btn-main-outline disabled">
+                            Enregistrer
+                        </button>
+                    }
+                } @else {
+                    <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+                }
+            </div>
+        </div>
+    </div>
+
+</div>

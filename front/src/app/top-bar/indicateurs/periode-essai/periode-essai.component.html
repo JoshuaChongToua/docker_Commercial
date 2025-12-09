@@ -1,0 +1,82 @@
+<app-statistiques [type]="type"></app-statistiques>
+
+<div class="wrapper-content-indicateur-top-bar">
+    <div class="wrapper-bloc custom-shadow">
+        <div class="header-bloc">
+            <h5>Clients en période d'essai
+                <span class="stat-label" *ngIf="label()">
+                        : {{ label() }}
+                    <svg (click)="clickOnCloseStats()" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M2.34315 13.6569C5.46573 16.7794 10.5343 16.7794 13.6569 13.6569C16.7794 10.5343 16.7794 5.46574 13.6569 2.34316C10.5343 -0.779426 5.46573 -0.779426 2.34315 2.34316C-0.779438 5.46574 -0.779438 10.5343 2.34315 13.6569ZM5.73726 4.6059L8 6.86864L10.2627 4.6059L11.3941 5.73727L9.13137 8.00001L11.3941 10.2628L10.2627 11.3941L8 9.13138L5.73726 11.3941L4.60589 10.2628L6.86863 8.00001L4.60589 5.73727L5.73726 4.6059Z"
+                            />
+                        </svg>
+                    </span>
+            </h5>
+        </div>
+        <div class="container-plateforme-cta">
+            <div class="wrapper-plateforme d-flex">
+                <div class="input-label">
+                    <input class="d-none" type="checkbox" id="not" (change)="togglePlateformeSelection('NOT')"
+                           [checked]="selectedPlateformes.includes('NOT')">
+                    <label class="custom-label nota" for="not">Nota Risques Urba</label>
+                </div>
+                <div class="input-label">
+                    <input class="d-none" type="checkbox" id="ep" (change)="togglePlateformeSelection('EP')"
+                           [checked]="selectedPlateformes.includes('EP')">
+                    <label class="custom-label ep" for="ep">Ere Pro</label>
+                </div>
+                <div class="input-label">
+                    <input class="d-none" type="checkbox" id="nr" (change)="togglePlateformeSelection('NR')"
+                           [checked]="selectedPlateformes.includes('NR')">
+                    <label class="custom-label nr" for="nr">Natural Risks</label>
+                </div>
+            </div>
+            @if (this.selectedPlateformes.length > 0) {
+                <div class="btn-nouveaux-clients">
+                    <button class="btn-main-outline" (click)="loadClients()">Charger les clients</button>
+                </div>
+            } @else {
+                <i>Veuillez choisir au moins une plateforme</i>
+                <div class="btn-nouveaux-clients">
+                    <button class="btn-main disabled">Charger les clients</button>
+                </div>
+            }
+        </div>
+
+
+        <div class="wrapper-bloc-grid">
+            <div class="content-bloc ag-grid-search ">
+                <div class="wrapper-ag-grid">
+                    <div class="wrapper-search-and-refresh">
+                        <app-search-bar (searchChange)="onFilterTextBoxChanged($event)"></app-search-bar>
+                    </div>
+                    @if (!this.clientsLoader()) {
+                        <ag-grid-angular class="ag-theme-alpine" style="height: 55vh;width: auto;"
+                                         [columnDefs]="colDefs"
+                                         [defaultColDef]="defaultColDef" [rowData]="rowData" [rowHeight]="50"
+                                         [animateRows]="true"
+                                         [pagination]="true" [paginationPageSize]="paginationPageSize"
+                                         (gridReady)="onGridReady($event)"
+                                         [localeText]="localeTextFr" [gridOptions]="gridOptions"
+                                         [suppressRowHoverHighlight]="true"
+                                         (firstDataRendered)="firstDataRendered($event)" [context]="context"
+                        >
+                        </ag-grid-angular>
+                    } @else if ((this.selectedPlateformes.length > 0) && this.loadClientClicked()) {
+                        <div class="loader-center">
+                            <app-loader-logo [width]="35" [height]="35"></app-loader-logo>
+                        </div>
+                    }
+                </div>
+            </div>
+            @if (displayCopiedNotif()) {
+                <div class="notif-copied"
+                     [ngStyle]="{position:'absolute',left:notifCopiedX+'px' , top:notifCopiedY+'px', backgroundColor:'#333', transform: 'translate(50%, -50%)'}">
+                    Copied
+                </div>
+            }
+        </div>
+    </div>
+</div>

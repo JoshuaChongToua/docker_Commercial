@@ -1,0 +1,31 @@
+@if (isResponsable()) {
+    <div class="select-commercial">
+        <app-select-commercial></app-select-commercial>
+    </div>
+}
+<div class="bloc">
+    @if (display) {
+        <full-calendar #calendar [options]='calendarOptions()'>
+            <ng-template #eventContent let-arg>
+                <div class="wrapper-event">
+                    <div class="time-title">
+                        <!--                        <b>{{ arg.timeText }}</b>-->
+                        <b>{{ arg.event.title }}</b>
+                    </div>
+                    @if (currentCalendarView == 'listWeek') {
+                        <div class="content">
+                            <!--                            {{ arg.event.extendedProps.root_data | log }}-->
+                            <div class="commercial-concerne">
+                                {{ arg.event.extendedProps.root_data.attribue_a.prenom + ' ' + arg.event.extendedProps.root_data.attribue_a.nom }}
+                            </div>
+                            <div class="statut-alerte"
+                                 [ngClass]="arg.event.extendedProps.root_data.etat == 0 ? 'a-traiter' : 'traitee'">
+                                {{ arg.event.extendedProps.root_data.etat == 0 ? 'à traiter' : 'traitée' }}
+                            </div>
+                        </div>
+                    }
+                </div>
+            </ng-template>
+        </full-calendar>
+    }
+</div>

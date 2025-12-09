@@ -1,0 +1,150 @@
+@use '../../../../../variables' as *
+
+app-new-conversation
+    .mat-mdc-dialog-container .mdc-dialog__surface
+        border-radius: 15px
+        min-width: 554px
+
+    .wrapper-new-message
+        padding: 40px
+
+        .wrapper-title-and-close-btn
+            align-items: center
+
+            .cross-btn
+                background-color: rgba(21, 89, 121, 0.13)
+                color: #155979
+                font-weight: bold
+                padding: 10px
+                border-radius: 8px
+                cursor: pointer
+                transition: 0.3s all
+                border: none
+                display: flex
+                justify-content: center
+                align-items: center
+
+                svg
+                    fill: var(--text-color-second)
+                    width: 25px
+                    height: 25px
+                    transition: 0.3s all
+
+                &:hover
+                    svg
+                        fill: $error-color
+
+        h3
+            font-size: 20px
+            font-weight: bold
+
+        .new-message-champs-obligatoire
+            color: var(--text-color-second)
+
+        .new-message-form
+            gap: 25px
+            align-items: center
+
+            .asterisque
+                color: $error-color
+
+            legend
+                font-size: 18px
+                margin: 0
+                font-weight: bold
+
+            .services-group
+                padding-left: 30px
+                row-gap: 15px
+
+            label
+                position: relative
+                cursor: pointer
+
+                &::before
+                    content: ''
+                    width: 15px
+                    height: 15px
+                    border: 2px solid
+                    position: absolute
+                    left: -30px
+                    top: 50%
+                    transform: translateY(-50%)
+                    border-radius: 4px
+
+            .service_commercial
+                &::before
+                    border-color: $messagerie-indicateur-vert
+
+            .assistance
+                &::before
+                    border-color: $messagerie-indicateur-jaune
+
+            .service_urbanisme
+                &::before
+                    border-color: $messagerie-indicateur-violet
+
+            .service_comptabilite
+                &::before
+                    border-color: $messagerie-indicateur-rouge
+            .service_erp
+                &::before
+                    border-color: $messagerie-indicateur-bleu
+
+            input:checked + label.service_commercial:before
+                background: $messagerie-indicateur-vert
+
+            input:checked + label.assistance:before
+                background: $messagerie-indicateur-jaune
+
+            input:checked + label.service_urbanisme:before
+                background: $messagerie-indicateur-violet
+
+            input:checked + label.service_comptabilite:before
+                background: $messagerie-indicateur-rouge
+            
+            input:checked + label.service_erp:before
+                background: $messagerie-indicateur-bleu
+
+            .mat-mdc-form-field-subscript-wrapper
+                display: none
+
+            .input-group
+                gap: 15px
+
+            .container-file-input
+                background: var(--bloc-color)
+                border: 2px dashed #dfdfdf
+                border-radius: 15px
+                align-items: center
+                justify-content: center
+                padding: 10px
+                gap: 15px
+
+                span
+                    color: var(--text-color-second)
+
+                svg
+                    width: 85px
+                    fill: var(--text-color-second)
+
+                &:hover, &.hover
+                    border-color: $main-color
+                    cursor: pointer
+
+            .custom-btn
+                min-width: 130px !important
+                font-size: 14px !important
+
+        .files-group
+            .table
+                tr, td, th
+                    background-color: var(--bg-color)
+                    color: var(--text-color-main)
+
+                td.remove
+                    cursor: pointer
+
+                    svg
+                        cursor: pointer
+

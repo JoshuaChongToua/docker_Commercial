@@ -1,0 +1,36 @@
+<div class="container-historique-urba">
+
+    <div class="bloc custom-shadow">
+
+        @if (loadingUrbaListe()) {
+            <div style="display: flex; justify-content: center; align-items: center; height: 100%;">
+                <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+            </div>
+        } @else {
+            <div class="wrapper-historique-urba d-flex flex-column">
+                <div class="title-historique-urba">Historique Urbanisme</div>
+                <div class="wrapper-search-and-refresh d-flex">
+                    <app-search-bar (searchChange)="onFilterTextBoxChanged($event)"></app-search-bar>
+                    <app-refresh-component (refresh)="refreshListUrba()"></app-refresh-component>
+                </div>
+
+                <div class="container-historique-tab">
+                    <ag-grid-angular class="ag-theme-alpine" style="height:45vh;width: auto;" [columnDefs]="colDefs"
+                                     [defaultColDef]="defaultColDef" [rowData]="rowData" [rowHeight]="50"
+                                     [animateRows]="true"
+                                     [pagination]="true" [paginationPageSize]="paginationPageSize"
+                                     (gridReady)="onGridReady($event)" [localeText]="localeTextFr"
+                                     [gridOptions]="gridOptions"
+                                     [suppressRowHoverHighlight]="true"
+                                     (firstDataRendered)="firstDataRendered($event)"
+                                     [context]="context"
+                    >
+                    </ag-grid-angular>
+                </div>
+            </div>
+
+        }
+    </div>
+
+</div>
+

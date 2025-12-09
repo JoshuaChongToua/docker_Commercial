@@ -1,0 +1,254 @@
+@use '../../../variables' as *
+
+.select-commercial
+    display: flex
+    justify-content: flex-end
+    background-color: var(--bloc-color)
+    padding: 15px
+    border-radius: 15px
+    align-items: center
+    margin-bottom: 20px
+
+.bloc
+    background-color: var(--bloc-color)
+    padding: 25px
+    border-radius: 15px
+
+    .fc table
+        border-spacing: unset !important
+
+    full-calendar.fc-theme-standard
+        .fc-header-toolbar
+            .fc-button-group
+                gap: 10px
+
+                button
+                    border-radius: 10px
+                    border: none !important
+                    color: $main-color
+                    border-width: 2px
+                    padding: 8px 16px
+                    background-color: var(--bg-color)
+                    font-weight: bold
+
+                    span
+                        color: $main-color
+
+                    &:focus
+                        box-shadow: none !important
+
+                    &.fc-button-active
+                        background-color: $main-color
+                        color: #ffffff !important
+
+            .fc-today-button, .fc-addRdv-button
+                border-radius: 10px
+                border: none !important
+                background: $main-color
+                padding: 8px 16px
+
+                &:focus
+                    box-shadow: none !important
+
+                &:disabled
+                    background: lighten($main-color, 15%)
+
+        .fc-dayGridMonth-view,
+        .fc-timeGridWeek-view,
+        .fc-timeGridDay-view
+            table.fc-scrollgrid
+                border-radius: 15px
+                border: unset !important
+                border-bottom: unset !important
+                position: relative
+
+                &:before
+                    content: ''
+                    width: calc(100% + 10px)
+                    height: calc(100% + 10px)
+                    background-color: var(--bloc-color)
+                    position: absolute
+                    top: -5px
+                    left: -5px
+                    border-radius: 15px
+                    border: 1px solid var(--fc-border-color)
+
+                tr.fc-scrollgrid-section-header
+                    th[role="presentation"]
+                        border: unset !important
+
+                .fc-timegrid-cols
+                    .fc-day
+                        border: 1px dotted var(--fc-border-color) !important
+
+                td.fc-timegrid-slot
+                    height: 20px
+
+                table[role="presentation"]
+                    thead, tbody
+                        tr
+                            td
+                                border: unset !important
+
+                            .fc-event
+                                border-radius: 15px
+                                padding: 5px
+                                box-shadow: none !important
+                                border: none !important
+                                color: #ffffff !important
+
+                                &.nota
+                                    background-color: $not-dore
+
+                                &.ere
+                                    background-color: $ep-vert
+
+                                &.nr
+                                    background-color: $nr-orange
+
+
+                                .fc-event-main
+                                    display: flex
+                                    justify-content: center
+                                    flex-direction: column
+                                    align-items: center
+                                    color: #ffffff !important
+
+                                .time-title
+                                    color: #ffffff !important
+                                    display: flex
+                                    gap: 8px
+                                    position: relative
+
+                            th
+                                height: 40px
+                                vertical-align: middle
+
+                    tr:last-of-type
+                        border: unset !important
+
+                    thead
+                        tr
+                            th
+                                border: 1px dotted var(--fc-border-color) !important
+                                border-top: none !important
+
+        .fc-listWeek-view
+            border-radius: 15px !important
+            overflow: hidden !important
+
+    thead
+        tr
+            th
+                background: var(--bloc-color) !important
+
+    td.fc-day-today
+        background: lighten($main-color, 30%) !important
+
+    .fc-listWeek-view
+        .fc-event
+            .fc-list-event-dot
+                display: none
+
+    .fc .fc-timegrid-now-indicator-line
+        border-color: $main-color
+        border-width: 2px 0 0
+
+    .fc-timegrid-now-indicator-arrow
+        border-left-color: $main-color !important
+
+    .fc-list-day-cushion
+        background-color: var(--bg-color)
+
+    .fc-listWeek-view
+
+        .fc-event
+            .fc-list-event-time
+                padding-left: 40px
+                position: relative
+                vertical-align: middle
+
+                &:before
+                    content: ''
+                    width: 15px
+                    height: 15px
+                    border-radius: 5px
+                    position: absolute
+                    left: 15px
+                    top: 50%
+                    transform: translateY(-50%)
+
+            &.nota
+                .fc-list-event-time
+                    &:before
+                        background-color: $not-dore
+
+            &.ere
+                .fc-list-event-time
+                    &:before
+                        background-color: $ep-vert
+
+            &.nat
+                .fc-list-event-time
+                    &:before
+                        background-color: $nr-orange
+
+    .wrapper-event
+        display: flex
+        justify-content: space-between
+
+
+        .time-title
+            display: flex
+            align-items: center
+
+        .content
+            display: flex
+            justify-content: space-between
+            gap: 50px
+
+            .commercial-concerne
+                background-color: var(--bg-color)
+                padding: 8px 16px
+                color: $main-color
+                border-radius: 10px
+                font-weight: bold
+
+            .statut-alerte
+                padding: 8px 16px
+                color: $main-color
+                border-radius: 10px
+                font-weight: bold
+                min-width: 95px
+                text-align: center
+
+                &.a-traiter
+                    background-color: $light-red
+                    color: $error-color
+
+                &.traitee
+                    background-color: $light-green
+                    color: $validation-color
+
+
+.bloc full-calendar.fc-theme-standard .fc-dayGridMonth-view table.fc-scrollgrid table[role=presentation] tbody tr td
+    border: 1px solid var(--fc-border-color) !important
+
+body.dark
+    --fc-border-color: #7f7676
+
+    .bloc full-calendar.fc-theme-standard table.fc-scrollgrid table[role=presentation] tbody tr td.fc-day-today
+        background: #443a6f !important
+
+    .fc-button-group
+        button
+            color: var(--text-color-main) !important
+
+            span
+                color: var(--text-color-main) !important
+
+    .fc-timegrid-now-indicator-arrow
+        border-left-color: $error-color !important
+
+    .fc .fc-timegrid-now-indicator-line
+        border-color: $error-color !important

@@ -1,0 +1,34 @@
+<div class="bloc custom-shadow bloc-generation-achat-pack">
+    <div class="header-bloc">
+        <h5>Génération d'achat Pack</h5>
+    </div>
+    <div class="contenu-bloc">
+        <mat-form-field class="select-pack" appearance="outline">
+            <mat-label>Pack de crédit</mat-label>
+            <mat-select [formControl]="choixPack">
+                @for (pack of listeDesPacks; track $index) {
+                    <mat-option [value]="pack.id">{{ pack.libelle }}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label>Tarif unitaire HT</mat-label>
+            <input matInput readonly type="text" [formControl]="tarifUnitaire">
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label>Total</mat-label>
+            <input matInput readonly type="text" [formControl]="prixTotal">
+        </mat-form-field>
+        <div class="wrapper-button">
+            @if (!sendingGenerePackLoading()) {
+                <button [ngClass]="choixPack.valid ? '' : 'disabled'" [disabled]="!(choixPack.valid)"
+                        class="btn-main-outline"
+                        (click)="sendGenerationAchatPack()">Générer
+                    l'achat (facture client)
+                </button>
+            } @else {
+                <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+            }
+        </div>
+    </div>
+</div>

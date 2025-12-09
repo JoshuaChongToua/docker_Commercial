@@ -1,0 +1,53 @@
+{% extends "emailBase.html.twig" %}
+{% block body %}
+
+		<tr>
+			<td colspan="2">
+				<p>
+					Bonjour,</p>
+			</td>
+
+		</tr>
+		<tr>
+			<td colspan="2">
+				<p>
+					{{ sujet }}
+				</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2">
+				<p>{{ demande.adresse }}</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2">
+				<p>
+					{{ demande.cp }}
+					-
+					{{ demande.ville }}
+				</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2">
+				<p>Nous vous invitons à vous connecter à votre espace personnel pour consulter les détails et suivre
+					                l'évolution de votre dossier .
+				</p>
+			</td>
+		</tr>
+		<tr>
+			<td class="action-btn-container" colspan="2">
+				<a class="action-btn" href="https://www.nota-risques-urba.fr"><span class="btn-text">Tableau de bord</span>
+				</a>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2">
+				<p>Nous nous tenons bien entendu à votre disposition pour toute question et vous remercions pour votre
+					                confiance.</p>
+
+			</td>
+		</tr>
+
+{% endblock %}

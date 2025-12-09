@@ -1,0 +1,66 @@
+@use '../../../../variables' as *
+
+.container-historique-erp
+    padding-top: 40px
+
+    .bloc
+        background-color: var(--bloc-color)
+        border-radius: 15px
+        padding: 20px
+
+    .wrapper-search-and-refresh
+        align-items: center
+        justify-content: space-between
+        margin: 20px 0 10px
+
+        app-search-bar
+            width: 50%
+
+::ng-deep .ag-cell
+    // .status
+    //     display: flex
+    //     justify-content: start
+    //     gap: 10px
+    //     align-items: center
+
+    //     span.pastille
+    //         width: 15px
+    //         height: 15px
+    //         border-radius: 50px
+    //         z-index: 10
+
+    &.violet
+        .libelle-status
+            padding: 5px 15px
+            border-radius: 15px
+            color: #fff
+            text-align: center
+            background-color: $violet-color
+
+    &.rouge
+        .libelle-status
+            padding: 5px 15px
+            border-radius: 15px
+            color: #fff
+            text-align: center
+            background-color: $error-color
+
+    &.orange
+        .libelle-status
+            padding: 5px 15px
+            border-radius: 15px
+            color: #fff
+            text-align: center
+            background-color: $warning-color
+
+    &.vert
+        .libelle-status
+            padding: 5px 15px
+            border-radius: 15px
+            color: #fff
+            text-align: center
+            background-color: $validation-color
+
+.title-historique-erp
+    font-weight: 700
+    font-size: 24px

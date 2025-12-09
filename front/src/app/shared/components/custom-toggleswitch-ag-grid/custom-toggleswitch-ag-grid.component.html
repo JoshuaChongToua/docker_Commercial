@@ -1,0 +1,31 @@
+@if(action == 'bloquer-debloquer'){
+            <label class="switch">
+            <input type="checkbox" [formControl]="switchControl">
+            <span class="slider"></span>
+        </label>
+        <div class="etat">
+
+
+
+    <span>
+        @if (switchControl.value) {
+            Bloqué
+            }
+        @else {
+            Actif
+        }
+    </span>
+          </div>
+    }@else if(action == 'isMasque'){
+         <label class="switch">
+            <input type="checkbox" [formControl]="switchControl">
+            <span class="slider"></span>
+        </label>
+         <div class="etat">
+    <span>
+        @if (etat) {
+        Rétablir
+        } @else {
+        Masquer
+        }</span>
+  </div>}

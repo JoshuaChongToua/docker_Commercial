@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<style type="text/css">
+			* {
+				box-sizing: border-box;
+				font-family: "DM Sans", sans-serif;
+				font-style: normal;
+				font-weight: normal;
+			}
+
+			html {
+				margin: 0;
+				padding: 0;
+			}
+
+			body {
+				margin: 0;
+			}
+
+			.wrapper-header-pdf {
+				display: table;
+				width: 100%;
+				height: 100px;
+				margin: 0;
+			}
+
+			.wrapper-content {
+				display: table-row;
+			}
+
+			.cell-logo {
+				display: table-cell;
+				vertical-align: middle;
+			}
+
+			.wrapper-svg {
+				max-width: 200px;
+			}
+
+			.wrapper-svg svg {
+				/* width: 45%; */
+				height: 80px;
+			}
+
+			.cell-client-date {
+				display: table-cell;
+				width: 30%;
+				vertical-align: middle;
+			}
+
+			.wrapper-client-date {
+
+				background-color: #eaf0f6;
+				color: black;
+				font-size: 14px;
+				padding: 15px 25px;
+				border-radius: 15px;
+				font-weight: bold;
+				text-align: start;
+
+			}
+
+			@media print {
+				body {
+					margin: 0;
+				}
+
+				.table {
+					border-collapse: collapse;
+					width: 100%;
+				}
+
+				.table th,
+				.table td {
+					border: 1px solid black;
+					padding: 5mm;
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="wrapper-header-pdf">
+			<div class="wrapper-content">
+				<div class="cell-logo">
+					<div class="wrapper-svg">
+						{{ source('@images/email-img/logo-nru.svg') }}
+					</div>
+				</div>
+				<div class="cell-client-date">
+					<div class="wrapper-client-date">
+						<div class="client-id">
+							Compte Client N°
+							{{ userId }}
+						</div>
+						<div class="date-fact">
+							Date :
+							{{ dateGen | date("d/m/Y") }}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+
+</html>

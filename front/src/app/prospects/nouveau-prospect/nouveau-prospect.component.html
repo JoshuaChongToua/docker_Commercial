@@ -1,0 +1,104 @@
+<div class="bloc custom-shadow">
+    <div class="wrapper-heading">
+        <h5>Nouveau prospect</h5>
+    </div>
+    <div class="container-form-add-prospect" [formGroup]="newProspectForm">
+        <div class="line">
+            <div class="wrapper-input wrapper-plateforme d-flex">
+                <div class="input-label">
+                    <input class="d-none" type="radio" [formControl]="plateformeControl" id="not" value="1">
+                    <label class="custom-label nota" for="not">Nota Risques Urba</label>
+                </div>
+                <div class="input-label">
+                    <input class="d-none" type="radio" [formControl]="plateformeControl" id="ep" value="3">
+                    <label class="custom-label ep" for="ep">Ere Pro</label>
+                </div>
+                <div class="input-label">
+                    <input class="d-none" type="radio" [formControl]="plateformeControl" id="nr" value="2">
+                    <label class="custom-label nr" for="nr">Natural Risks</label>
+                </div>
+                <div class="input-label">
+                    <input class="d-none" type="radio" [formControl]="plateformeControl" id="pr" value="4">
+                    <label class="custom-label" for="pr">Non spécifié</label>
+                </div>
+            </div>
+        </div>
+        <div class="line">
+            <mat-form-field appearance="outline" *ngIf="plateformeControl.value == '1'">
+                <mat-label>CRPCEN</mat-label>
+                <input matInput type="text" formControlName="crpcen">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Société</mat-label>
+                <input matInput type="text" formControlName="societe">
+            </mat-form-field>
+        </div>
+        <div class="line">
+            <mat-form-field appearance="outline">
+                <mat-label>Adresse e-mail</mat-label>
+                <input matInput type="text" formControlName="email">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Téléphone</mat-label>
+                <input matInput type="text" formControlName="telephone">
+            </mat-form-field>
+        </div>
+        <div class="line">
+            <mat-form-field appearance="outline">
+                <mat-label>Nom</mat-label>
+                <input matInput type="text" formControlName="nom">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Prénom</mat-label>
+                <input matInput type="text" formControlName="prenom">
+            </mat-form-field>
+        </div>
+        <div class="line">
+            <mat-form-field appearance="outline">
+                <mat-label>Adresse</mat-label>
+                <input matInput type="text" formControlName="adresse">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Code postal</mat-label>
+                <input matInput type="text" formControlName="cp">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Ville</mat-label>
+                <input matInput type="text" formControlName="ville">
+            </mat-form-field>
+        </div>
+        <div class="line">
+            <mat-form-field appearance="outline">
+                <mat-label>Activités</mat-label>
+                <mat-select formControlName="activite">
+                    @for (activite of listeActivites(); track $index) {
+                        <mat-option value="{{activite.id}}">{{ activite.nom }}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Statut</mat-label>
+                <mat-select formControlName="statut">
+                    @for (statut of listeStatuts(); track $index) {
+                        <mat-option value="{{statut.id}}">{{ statut.nom }}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </div>
+    </div>
+    <div class="wrapper-btn">
+        @if (!loading()) {
+            @if (newProspectForm.valid) {
+                <button class="btn-main" (click)="sendNewProspectForm()">
+                    Ajouter
+                </button>
+            } @else {
+                <button class="btn-main disabled">
+                    Ajouter
+                </button>
+            }
+        } @else {
+            <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+        }
+    </div>
+</div>

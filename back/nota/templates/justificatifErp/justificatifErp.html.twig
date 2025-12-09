@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+
+<style>
+
+    * {
+        box-sizing: border-box;
+        font-family: "DMSans", sans-serif;
+        font-style: normal;
+        font-weight: normal;
+    }
+
+    html {
+        margin: 0;
+        padding: 0;
+        font-size: 14px;
+    }
+
+    .wrapper-main-content {
+        margin-top: 20px;
+        width: 100%;
+        border-collapse: collapse;
+
+    }
+
+    .wrapper-title-svg {
+        width: 100%;
+        position: relative;
+        margin: 0;
+    }
+
+    .title-svg {
+        width: 100%;
+        height: 100px;
+
+    }
+
+    .title-contrat {
+        position: absolute;
+        top: 45px;
+        right: 30%;
+        color: white;
+        margin: 0;
+        font-weight: bold;
+    }
+
+    .wrapper-adresses {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .infos-dossier-genapi {
+        background-color: #eaf0f6;
+        padding: 5px 10px;
+
+        border-radius: 15px;
+        display: table-cell;
+
+    }
+    .infos-dossier-genapi p {
+
+        margin:2px;
+    }
+
+
+    .wrapper-adresses .infos-mi {
+        display: table-cell;
+        text-align: start;
+
+    }
+
+    .wrapper-adresses .infos-mi h3,
+    .wrapper-adresses .infos-client h3 {
+        font-weight: 600;
+        font-size: 18px;
+    }
+
+    table, td, th {
+        width: 100%;
+        border: solid black 1px;
+        border-collapse: collapse;
+        font-size: 12px;
+
+    }
+
+    td {
+        padding: 15px;
+        text-align: center;
+    }
+
+    th {
+        padding: 5px;
+        text-align: center;
+        background-color: #175979;
+        color: white;
+        font-weight: bold;
+    }
+
+    .wrapper-dossier th,
+    .wrapper-dossier td {
+        padding: 5px;
+        min-width: 120px;
+    }
+
+    .wrapper-donneur-ordre, .wrapper-dossier {
+        margin: 50px auto;
+    }
+
+    .bold {
+        font-weight: bold;
+    }
+    .wrapper-total{
+        width: 100%;
+        margin-top: 50px;
+        position: relative;
+    }
+    .container-recap-montant {
+        background-color: #eaf0f6;
+        border-radius: 5px;
+        padding: 20px;
+        width: 40%;
+        position: absolute;
+        right: 0;
+        bottom: -100px;
+
+    }
+
+    .container-recap-montant p {
+        margin: 0 0 5px;
+        position: relative;
+        font-size: 14px;
+    }
+
+    .container-recap-montant p span {
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+
+    .container-recap-montant .ttc {
+        font-weight: 600;
+        margin-top: 15px;
+    }
+
+    .container-recap-montant .ttc span {
+        font-weight: 600;
+    }
+    .parcelles{
+        font-size: 10px;
+    }
+
+</style>
+
+<div class="wrapper-main-content">
+    <div class="wrapper-title-svg">
+        <div class="title-svg">
+            {{ source('@images/header-contrat.svg') }}
+        </div>
+        <h2 class="title-contrat">JUSTIFICATIF DE PAIEMENT</h2>
+    </div>
+    <div class="wrapper-adresses">
+        <div class="infos-mi">
+            <h3>MEDIA IMMO</h3>
+            <p>124 rue Louis Baudoin
+                <br>
+                91100 Corbeil-Essonnes
+            </p>
+        </div>
+        {% if erp.commandeGenapi != null %}
+        <div class="infos-dossier-genapi">
+            <p>
+                <span class="bold">N° de compte primaire :</span> {{ erp.commandeGenapi.comptePrimaire ?? "Non Renseigné" }}
+            </p>
+            <p>
+                <span class="bold">N° de compte secondaire :</span> {{ erp.commandeGenapi.compteSecondaire ?? "Non Renseigné" }}
+            </p>
+            <p><span class="bold">N° de dossier Génapi/Septéo :</span> {{ erp.commandeGenapi.dossier }}</p>
+            <p><span class="bold">Nom du dossier :</span> {{ erp.commandeGenapi.nomDossier }}</p>
+        </div>
+        {% endif %}
+
+    </div>
+    <div class="wrapper-donneur-ordre">
+        <table>
+            <thead>
+            <tr>
+                <th>{{ "donneur d'ordre" | upper }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    {{ erp.etude.societe }} - {{ erp.etude.adresse }} - {{ erp.etude.siren }}
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="wrapper-vendeur-acquereur">
+        <table>
+            <thead>
+            <tr>
+                <th>{{ "référence du dossier :" | upper }} {{ erp.referenceDossier }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    {{ nomBeneficiare }} - {{ erp.adresse }} {{ erp.cp }} {{ erp.ville }} <br> <u>Parcelle(s) cadastrale(s)</u>
+                    : <span class="parcelles">{{ parcelles['PARCELLES'] }}</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="wrapper-dossier">
+        <table>
+            <thead>
+            <tr>
+                <th>Désignation du produit</th>
+                <th>Quantité</th>
+                <th>Prix Unitaire HT</th>
+                <th>Prix Total HT</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    <p>
+                        Etat des Risques et Pollutions   <span class="bold">{{ erp.type == 2 ? 'Réalisé sur commande' : 'Réalisé en ligne' }}</span>
+                    </p>
+                </td>
+                <td>
+                    1
+                </td>
+                <td>
+                    {{ (prixUnitaire * erp.type) |number_format(2, '.', ' ') }} €
+                </td>
+                <td>
+                    {{ (prixUnitaire * erp.type) |number_format(2, '.', ' ') }} €
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="wrapper-total">
+        <div class="container-recap-montant">
+
+            <p class="ht">Montant HT
+                <span>{{(prixUnitaire * erp.type)|number_format(2, '.', ' ') }}
+						€</span>
+            </p>
+
+            <p class="tva">
+                TVA ({{ tva }} %)<span>{{ ((prixUnitaire * erp.type) * (tva/100))|number_format(2, '.', ' ') }} €</span>
+            </p>
+
+            <p class="ttc">Montant Total TTC<span>{{ ((prixUnitaire * erp.type) + (prixUnitaire * erp.type *(tva/100)))|number_format(2, '.', ' ') }}
+							€</span>
+            </p>
+        </div>
+    </div>
+
+</div>
+</body>
+
+</html>

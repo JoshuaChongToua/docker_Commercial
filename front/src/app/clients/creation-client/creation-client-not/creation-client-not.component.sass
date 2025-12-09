@@ -1,0 +1,163 @@
+@use '../../../../variables' as *
+
+.container-global
+    .line-blocs
+        margin-bottom: 20px
+
+        .bloc
+            background-color: var(--bloc-color)
+            border-radius: 15px
+            padding: 20px
+
+            .label-form-part
+                padding-bottom: 10px
+
+
+            .line
+                &.search-crpcen
+                    align-items: baseline
+
+                .icon-check
+                    color: $btn-green
+
+                .icon-x
+                    color: $error-color
+
+            ::-webkit-scrollbar
+                width: 7px
+                height: 8px
+
+            ::-webkit-scrollbar-track
+                background: var(--bg-color)
+                border-radius: 21px
+
+            ::-webkit-scrollbar-thumb
+                background: $main-color
+                border-radius : 21px
+
+            ::-webkit-scrollbar-thumb:hover
+                background: $main-color-hover
+
+            @supports not selector(::-webkit-scrollbar)
+                scrollbar-color: $main-color var(--bg-color)
+                scrollbar-width: thin
+
+            .results
+                display: flex
+                flex-direction: column
+                overflow-y: auto
+                max-height: 200px
+
+
+                ul
+                    list-style-type: none
+                    padding: 0
+                    margin: 0
+                    width: 98%
+
+                    li
+                        border: 1px solid $border-input
+                        padding: 10px
+                        border-radius: 5px
+
+                        &:hover
+                            border-color: $main-color
+
+
+            .wrapper-input-radio
+                background-color: var(--bg-color)
+                display: flex
+                padding: 10px
+                border-radius: 50px
+                max-width: fit-content
+
+                label
+                    padding: 8px 16px
+                    text-align: center
+                    border-radius: 50px
+                    user-select: none
+                    cursor: pointer
+                    color: var(--text-color-main)
+
+                input:checked + label
+                    color: #fff !important
+                    background-color: $main-color
+
+        &.forms
+            gap: 20px
+
+            .bloc.container-form-utilisateur,
+            .bloc.container-form-etude
+                flex-grow: 1
+
+                .line
+                    display: flex
+                    gap: 20px
+                    .mdc-text-field--outlined
+                        --mdc-outlined-text-field-container-shape: 16px
+
+                    .mdc-notched-outline__leading,
+                    .mdc-notched-outline__notch,
+                    .mdc-notched-outline__trailing
+                        border-color: $border-input !important
+
+                    mat-form-field
+                        flex-grow: 1
+
+    .btn-validation
+        width: 10%
+
+
+
+.etude-existante-container
+        input:checked + .custom-label
+            background-color: $main-color
+
+.switch
+    position: relative
+    display: inline-block
+    width: 42px
+    height: 22px
+
+    input
+        opacity: 0
+        width: 0
+        height: 0
+
+    .slider
+        position: absolute
+        cursor: pointer
+        top: 0
+        left: 0
+        right: 0
+        bottom: 0
+        background-color: $error-color
+        -webkit-transition: .4s
+        transition: .4s
+        border-radius: 34px
+
+        &:before
+            position: absolute
+            content: ""
+            height: 14px
+            width: 14px
+            left: 4px
+            bottom: 4px
+            -webkit-transition: .4s
+            transition: .4s
+            border-radius: 50%
+            background-color: var(--bg-color)
+
+
+    input:checked + .slider
+        background-color: $validation-color
+
+
+    input:focus + .slider
+        box-shadow: 0 0 1px #2196F3
+
+    input:checked + .slider:before
+        -webkit-transform: translateX(20px)
+        -ms-transform: translateX(20px)
+        transform: translateX(20px)
+

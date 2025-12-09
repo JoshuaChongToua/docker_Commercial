@@ -1,0 +1,271 @@
+<div class="container-global">
+    <div class="line-blocs">
+        <div class="bloc">
+            <div class="etude-existante-container w-50 d-flex flex-column">
+                <div class="label-form-part">
+                    <h5>Création ou liaison du nouvel utilisateur à une étude</h5>
+                </div>
+                <div class="wrapper-input-radio">
+                    <div class="input-label">
+                        <input class="d-none" type="radio" name="creation_liaison"
+                               [formControl]="liaison_ou_creation_etude"
+                               id="creation"
+                               value="creation"
+                               (click)="applyRole()"
+                        >
+                        <label class="custom-label creation" for="creation">Créer une étude</label>
+                    </div>
+                    <div class="input-label">
+                        <input class="d-none" type="radio" name="creation_liaison"
+                               [formControl]="liaison_ou_creation_etude"
+                               id="liaison"
+                               value="liaison"
+                               (click)="resetRole()"
+                        >
+                        <label class="custom-label liaison" for="liaison">Lier à une étude</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="line-blocs d-flex forms">
+        <div class="bloc container-form-etude">
+            <div class="label-form-part">
+                <h5>Etude</h5>
+            </div>
+            @if (liaison_ou_creation_etude.value == 'liaison') {
+                <form>
+                    <div class="line search-crpcen">
+                        <mat-form-field appearance="outline">
+                            <mat-label>CRPCEN</mat-label>
+                            <input matInput type="text" [formControl]="search_etude_by_crpcen" (click)="searchbar()">
+                            @if (!loadingSearch() && findCrpCen()) {
+                                <mat-icon class="icon-check" matSuffix>done</mat-icon>
+                            } @else if (!loadingSearch() && search_etude_by_crpcen.value.length == 0) {
+                                <mat-icon matSuffix>search</mat-icon>
+                            } @else if (!loadingSearch() && !findCrpCen()) {
+                                <mat-icon matSuffix class="icon-x" (click)="resetCrpcen()">close</mat-icon>
+                            }
+                            @if (gestionErreurSearchBar() && search_etude_by_crpcen.hasError('required')) {
+                                <mat-error>Ce champ est requis</mat-error>
+                            } @else if (gestionErreurSearchBar() && search_etude_by_crpcen.hasError('minlength')) {
+                                <mat-error>Le CRPCEN doit contenir au moins 5 chiffres.</mat-error>
+                            } @else if (gestionErreurSearchBar() && search_etude_by_crpcen.hasError('crpcenNotExist')) {
+                                <mat-error>Erreur, ce CRPCEN n'existe pas.</mat-error>
+                            }
+                        </mat-form-field>
+
+                        <div class="wrapper-btn-search">
+                            @if (!loadingSearch()) {
+                                <button class="btn-main search" type="submit" (click)="searchEtudeByCrpcen()">
+                                    Rechercher
+                                </button>
+                            } @else {
+                                <app-loader-logo [width]="35" [height]="35"></app-loader-logo>
+                            }
+                        </div>
+                    </div>
+                </form>
+                @if (filteredEtudes.length > 0) {
+                    <div class="results">
+                        <ul>
+                            @for (etude of filteredEtudes; track $index) {
+                                <li (click)="selectEtude(etude)">
+                                    {{ etude.crpcen }} - {{ etude.societe }}
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                }
+            } @else if (liaison_ou_creation_etude.value == 'creation') {
+                <div class="form" [formGroup]="creationEtudeForm">
+                    <div class="line">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Societe</mat-label>
+                            <input matInput type="text" formControlName="societe">
+                            <mat-error>{{ errors.societe }}</mat-error>
+                        </mat-form-field>
+                        <mat-form-field appearance="outline">
+                            <mat-label>Forme Juridique</mat-label>
+                            <mat-select formControlName="forme_juridique">
+                                @for (fj of listeFormesJuridiques$ | async; track $index) {
+                                    <mat-option [value]="fj.id">{{ fj.libelle }}</mat-option>
+                                }
+                            </mat-select>
+                            <mat-error>{{ errors.forme_juridique }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="line">
+                        <mat-form-field appearance="outline">
+                            <mat-label>CRPCEN</mat-label>
+                            <input matInput type="text" formControlName="crpcen">
+                            @if (creationEtudeForm.get('crpcen')?.hasError('crpcenExist')) {
+                                <mat-error>{{ errors.crpcen }}</mat-error>
+                            } @else {
+                                <mat-error>{{ errors.crpcen }}</mat-error>
+                            }
+                        </mat-form-field>
+                        <mat-form-field appearance="outline">
+                            <mat-label>SIREN</mat-label>
+                            <input matInput type="text" formControlName="siren">
+                            @if (creationEtudeForm.get('siren')?.hasError('sirenExist')) {
+                                <mat-error>{{ errors.siren }}</mat-error>
+                            } @else {
+                                <mat-error>{{ errors.siren }}</mat-error>
+                            }
+                        </mat-form-field>
+                    </div>
+                    <div class="line">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Téléphone</mat-label>
+                            <input matInput type="text" formControlName="telephone">
+                            <mat-error>{{ errors.telephone }}</mat-error>
+                        </mat-form-field>
+                        <mat-form-field appearance="outline">
+                            <mat-label>Adresse</mat-label>
+                            <input matInput type="text" formControlName="adresse">
+                            <mat-error>{{ errors.adresse }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="line">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Code Postal</mat-label>
+                            <input matInput type="text" formControlName="cp" (input)="rechercheVille('cp','ville')">
+                            <mat-error>{{ errors.cp }}</mat-error>
+                        </mat-form-field>
+                        <mat-form-field appearance="outline">
+                            <mat-label>Ville</mat-label>
+                            @if (listeVilles.length == 1) {
+                                <input readonly="readonly" matInput formControlName="ville">
+                            } @else if (listeVilles.length > 0) {
+                                <mat-select formControlName="ville">
+                                    @for (ville of listeVilles; track $index) {
+                                        <mat-option value="{{ville.nom}}">{{ ville.nom }}</mat-option>
+                                    }
+                                </mat-select>
+                            } @else {
+                                <input matInput readonly="readonly" formControlName="ville">
+                            }
+                            <mat-error>{{ errors.ville }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="line mb-3 mt-3">
+                        Adresse de factuation différente ?
+                        <label class="switch">
+                            <input type="checkbox" [formControl]="adresse_facturation_differente"
+                                   (click)="resetFacturationDifferente()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    @if (adresse_facturation_differente.value) {
+                        <div class="line">
+                            <mat-form-field appearance="outline">
+                                <mat-label>Adresse Facturation</mat-label>
+                                <input matInput type="text" formControlName="adresse_facturation">
+                                <mat-error>{{ errors.adresse_facturation }}</mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div class="line">
+                            <mat-form-field appearance="outline">
+                                <mat-label>Code Postal</mat-label>
+                                <input matInput type="text" formControlName="cp_facturation"
+                                       (input)="rechercheVille('cp_facturation', 'ville_facturation')">
+                                <mat-error>{{ errors.cp_facturation }}</mat-error>
+                            </mat-form-field>
+                            <mat-form-field appearance="outline">
+                                <mat-label>Ville</mat-label>
+                                <input matInput readonly="readonly" formControlName="ville_facturation">
+                                <mat-error>{{ errors.ville_facturation }}</mat-error>
+                            </mat-form-field>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+    <div class="line-blocs d-flex forms">
+        <div class="bloc container-form-utilisateur">
+            <div class="label-form-part">
+                <h5>Utilisateur</h5>
+            </div>
+            <div class="form" [formGroup]="creationUserForm">
+                <div class="line">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Nom</mat-label>
+                        <input matInput type="text" formControlName="nom">
+                        <mat-error>{{ errors.nom }}</mat-error>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Prénom</mat-label>
+                        <input matInput type="text" formControlName="prenom">
+                        <mat-error>{{ errors.prenom }}</mat-error>
+                    </mat-form-field>
+                </div>
+                <div class="line">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Civilité</mat-label>
+                        <mat-select formControlName="civilite">
+                            <mat-option [value]="1">Monsieur</mat-option>
+                            <mat-option [value]="2">Madame</mat-option>
+                        </mat-select>
+                        <mat-error>{{ errors.civilite }}</mat-error>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Email</mat-label>
+                        <input matInput type="text" formControlName="email">
+                        @if (creationUserForm.get('email')?.hasError('emailExist')) {
+                            <mat-error>
+                                {{ errors.email }}
+                            </mat-error>
+                        } @else {
+                            <mat-error>{{ errors.email }}</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+                <div class="line">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Role</mat-label>
+                        @if (liaison_ou_creation_etude.value == 'creation') {
+                            <input matInput type="text" [readonly]="true" formControlName="roles">
+                        } @else {
+                            <mat-select formControlName="roles">
+                                <mat-option [value]='["ROLE_ADMIN"]'>Role Admin</mat-option>
+                                <mat-option [value]='["ROLE_COMPTABLE"]'>Role Comptable</mat-option>
+                                <mat-option [value]='["ROLE_USER"]'>Role Utilisateur</mat-option>
+                            </mat-select>
+                        }
+                        <mat-error>{{ errors.roles }}</mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="btn-validation">
+        @if (!createLoader()) {
+            @if (liaison_ou_creation_etude.value == "liaison") {
+                @if (findCrpCen() && creationUserForm.valid && search_etude_by_crpcen.valid) {
+                    <button class="btn-main" (click)="sendDataToCreateUser()">
+                        Valider
+                    </button>
+                } @else {
+                    <button class="btn-main disabled" [disabled]="true">
+                        Valider
+                    </button>
+                }
+            } @else {
+                @if (creationEtudeForm.valid && creationUserForm.valid) {
+                    <button class="btn-main" (click)="sendDataToCreateEtudeAndUser()">
+                        Valider
+                    </button>
+                } @else {
+                    <button class="btn-main disabled" [disabled]="true">
+                        Valider
+                    </button>
+                }
+            }
+        } @else {
+            <app-loader-logo [width]="35" [height]="35"></app-loader-logo>
+        }
+    </div>
+</div>
+

@@ -1,0 +1,59 @@
+@use '../../../../variables' as *
+
+.container-gestion-client
+    padding-top: 40px
+
+    .wrapper-blocs
+        display: flex
+        gap: 20px
+        flex-direction: column
+
+        .line-bloc
+            display: flex
+            gap: 20px
+            width: 100%
+
+            & > app-generation-achat-pack,
+            & app-offrir-credits,
+            & app-historique-credits-ajoutes,
+            & app-offre-personnalisee,
+            & app-liaison-genapi,
+            & app-offre-en-cours,
+            & .bloc-creation-abonnement
+                flex-grow: 1
+
+            & .bloc-jauge-credits
+                min-width: 25%
+
+            & .bloc-periode-essai-erp,
+            & .bloc-periode-essai-urba,
+            & .bloc-offrir-credits,
+            & .bloc-histo-credits-ajoutes,
+            & .bloc-offre-personnalisee,
+            & .bloc-liaison-genapi,
+            & .bloc-offre-en-cours
+                width: 50%
+                display: flex
+                //align-items: start
+                flex-grow: 1
+
+            app-periode-essai-erp,
+            app-periode-essai-urba
+                width: 100%
+
+        .bloc
+            background-color: var(--bloc-color)
+            border-radius: 15px
+            padding: 20px
+
+            .content-bloc
+                margin-top: 20px
+
+            .line-input
+                display: flex
+                gap: 20px
+
+                &.qte-prix-moyen-paiement
+                    mat-form-field
+                        width: 33%
+

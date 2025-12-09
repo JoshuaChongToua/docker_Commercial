@@ -1,0 +1,19 @@
+<div class="wrapper-comptabilite">
+    <h5>Avoirs</h5>
+
+    @if (loading()) {
+        <app-loader-logo [height]="40"></app-loader-logo>
+    } @else {
+        <ag-grid-angular class="ag-theme-alpine" style="height:45vh;width: auto;" [columnDefs]="colDefsAvoirs"
+                         [defaultColDef]="defaultColDef" [rowData]="rowData" [rowHeight]="50"
+                         [animateRows]="true"
+                         [pagination]="true" [paginationPageSize]="paginationPageSize"
+                         (gridReady)="onGridReady($event)" [localeText]="localeTextFr"
+                         [gridOptions]="gridOptions"
+                         [suppressRowHoverHighlight]="true"
+                         (firstDataRendered)="firstDataRendered($event)"
+                         [context]="context"
+        >
+        </ag-grid-angular>
+    }
+</div>

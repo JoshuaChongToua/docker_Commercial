@@ -1,0 +1,68 @@
+@use '../../../../../variables' as *
+.wrapper-factures-erp
+
+    margin-top: 20px
+
+    .wrapper-bloc
+        display: flex
+        gap: 20px
+        flex-direction: column
+        background-color: var(--bloc-color)
+        border-radius: 15px
+
+
+        .bloc
+            padding: 20px
+            .content-bloc
+                margin-top: 20px
+
+
+                .wrapper-search-and-refresh
+                    display: flex
+                    justify-content: space-between
+                    gap: 20px
+                    align-items: center
+                    button.btn-main-outline
+                         &:hover
+                            svg
+                                fill:#fff
+                    .btn-main-outline.download-contrat-urba
+                        width: 270px
+                        height: 45px
+                        cursor: pointer
+                        svg
+                            vertical-align: text-top
+                            fill:$main-color
+
+
+
+                .wrapper-loader
+                    display: flex
+                    justify-content: center
+
+
+            .ag-cell
+                display: block
+                &.facture-erp-payee
+
+                    span
+                        padding: 5px 15px
+                        border-radius: 15px
+                        background-color: $validation-color
+                        color: #fff
+
+
+                        text-align: center
+
+                &.facture-erp-non-payee
+
+
+                    span
+                        text-align: center
+                        padding: 5px 15px
+                        border-radius: 15px
+                        background-color: $error-color
+                        color: #fff
+
+
+

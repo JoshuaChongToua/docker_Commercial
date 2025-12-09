@@ -1,0 +1,51 @@
+<div class="wrapper-bloc d-flex">
+    <div class="line-blocs first d-flex">
+        <div class="column-bloc first d-flex" [ngStyle]="editInfosProspect() ? {'flex-grow': 2} : {'flex-grow': 0}">
+            <div class="custom-bloc custom-shadow infos">
+                @if (!editInfosProspect()) {
+                    <app-infos-prospect [prospect]="prospect" (switchMode)="switchMode()"></app-infos-prospect>
+                } @else {
+                    <app-edit-infos-prospect [prospect]="prospect"
+                                             (switchMode)="switchMode()"></app-edit-infos-prospect>
+                }
+            </div>
+        </div>
+        @if (!editInfosProspect()) {
+            <div class="column-bloc second d-flex">
+                <div class="custom-bloc custom-shadow first etat">
+                    <app-etat-prospect [prospect]="prospect"></app-etat-prospect>
+                </div>
+                <div class="custom-bloc custom-shadow second histo-etat">
+                    <app-histo-etat-prospect></app-histo-etat-prospect>
+                </div>
+            </div>
+        }
+        <div class="column-bloc third d-flex">
+            <div class="custom-bloc custom-shadow first agenda">
+                <app-agenda [contextChargement]="'prospect'" [prospect]="prospect"></app-agenda>
+            </div>
+            <div class="custom-bloc custom-shadow second transfert">
+                <app-transfert-prospect-to-client></app-transfert-prospect-to-client>
+            </div>
+        </div>
+    </div>
+    <div class="line-blocs second d-flex">
+        <div class="column-bloc first">
+            <div class="custom-bloc custom-shadow first alertes-commentaires-rdv">
+                <app-alertes-commentaires-rdv [prospect]=prospect
+                                              [contextChargement]="'prospect_widget'"></app-alertes-commentaires-rdv>
+            </div>
+        </div>
+        <div class="column-bloc second">
+            <div class="custom-bloc custom-shadow first add-alertes-commentaires-rdv">
+                <app-ajout-alertes-commentaires-rdv [prospect]=prospect
+                                                    [onPageClient]=true
+                                                    [contextChargement]="'prospect_widget'">
+                </app-ajout-alertes-commentaires-rdv>
+            </div>
+            <div class="custom-bloc custom-shadow first suppression-prospect">
+                <app-suppression-prospect [prospect]=prospect></app-suppression-prospect>
+            </div>
+        </div>
+    </div>
+</div>

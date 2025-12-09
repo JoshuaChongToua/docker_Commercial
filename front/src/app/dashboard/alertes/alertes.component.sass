@@ -1,0 +1,27 @@
+@use '../../../variables' as *
+
+.bloc
+    background-color: var(--bloc-color)
+    border-radius: 15px
+    padding: 20px
+
+    .wrapper-header-bloc
+        margin-bottom: 30px
+
+    .wrapper-ag-grid
+
+        .wrapper-search-and-refresh
+            justify-content: space-between
+
+            gap: 30px
+            margin-bottom: 30px
+
+            .nota
+                background-color: $not-dore
+
+            app-search-bar
+                flex-grow: 1
+
+            app-refresh-component
+                display: flex
+                align-items: center

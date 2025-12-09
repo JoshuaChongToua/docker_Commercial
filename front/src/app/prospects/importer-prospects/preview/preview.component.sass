@@ -1,0 +1,42 @@
+@use '../../../../variables' as *
+
+.content-preview
+    padding: 25px
+
+    .wrapper-heading
+        margin-bottom: 30px
+
+    .contenu
+        max-height: 50vh
+        overflow: auto
+
+        &::-webkit-scrollbar
+            width: 7px
+            height: 8px
+
+        &::-webkit-scrollbar-track
+            background: var(--bg-color)
+            border-radius: 21px
+
+        &::-webkit-scrollbar-thumb
+            background: $main-color
+            border-radius: 21px
+
+        &::-webkit-scrollbar-thumb:hover
+            background: $main-color-hover
+
+        table
+            position: relative
+
+            th
+                background-color: var(--bloc-color)
+                color: var(--text-color-main)
+                position: sticky
+                top: 0
+
+
+    .wrapper-cta
+        display: flex
+        justify-content: center
+        gap: 15px
+        margin-top: 30px

@@ -1,0 +1,106 @@
+<div class="top-card d-flex justify-content-between">
+    <h5>Informations</h5>
+    <div class="cta-switch-edit-infos" (click)="switchToEditMode()">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="#7551FF"
+             xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M0.125 10.3674V12.5208C0.125 12.7191 0.280833 12.8749 0.479167 12.8749H2.6325C2.72458 12.8749 2.81667 12.8395 2.88042 12.7687L10.6154 5.04077L7.95917 2.38452L0.23125 10.1124C0.160417 10.1833 0.125 10.2683 0.125 10.3674ZM12.6696 2.98661C12.9458 2.71036 12.9458 2.26411 12.6696 1.98786L11.0121 0.330356C10.7358 0.0541064 10.2896 0.0541064 10.0133 0.330356L8.71708 1.62661L11.3733 4.28286L12.6696 2.98661V2.98661Z"
+                fill="#7551FF"/>
+        </svg>
+    </div>
+</div>
+@if (loadingInfosProspect()) {
+    <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+} @else {
+
+    @if (infosProspect$ | async; as infos) {
+        <div class="wrapper-infos">
+            <div class="line d-flex">
+                <div class="group-info">
+                    <span class="nom-info">Société</span>
+                    <span>{{ infos.societe }}</span>
+                </div>
+                <div class="group-info">
+                    <span class="nom-info">CRPCEN</span>
+                    <span>{{ infos.crpcen }}</span>
+                </div>
+                <div class="group-info">
+                    <span class="nom-info">SIREN</span>
+                    <span>{{ infos.siren }}</span>
+                </div>
+            </div>
+            <div class="line d-flex">
+                <div class="group-info">
+                    <span class="nom-info">Plateforme</span>
+                    <span>{{ infos.plateforme.libelle }}</span>
+                </div>
+                <div class="group-info">
+                    <span class="nom-info">Activité</span>
+                    <span>{{ infos.activite.nom }}</span>
+                </div>
+                <div class="group-info">
+                    <span class="nom-info">Logiciel</span>
+                    <span>{{ infos.logiciel ? infos.logiciel.nom : '' }}</span>
+                </div>
+            </div>
+            <div class="line d-flex">
+                <div class="group-info">
+                    <span class="nom-info">Civilité</span>
+                    <span>{{ civilites[infos.civilite] }}</span>
+                </div>
+                <div class="group-info">
+                    <span class="nom-info">Nom</span>
+                    <span>{{ infos.nom_dirigeant }}</span>
+                </div>
+                <div class="group-info">
+                    <span class="nom-info">Prénom</span>
+                    <span>{{ infos.prenom_dirigeant }}</span>
+                </div>
+            </div>
+            <div class="line d-flex">
+                <div class="group-info">
+                    <span class="nom-info">Téléphone</span>
+                    <a href="tel:{{ infos.telephone | sortieNumTel : infos.plateforme}}">{{ infos.telephone }}
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M13.7998 9.35C13.3553 8.92653 12.765 8.69032 12.1511 8.69032C11.5372 8.69032 10.9469 8.92653 10.5024 9.35L10.2298 9.61667C8.52581 8.83987 7.1616 7.47117 6.39043 5.76467L6.64976 5.502C7.07933 5.06712 7.32236 4.48186 7.32722 3.87061C7.33207 3.25936 7.09836 2.67032 6.67576 2.22867L5.24043 0.683333C4.80765 0.250734 4.22225 0.00545617 3.61035 0.000343542C2.99846 -0.00476909 2.40904 0.230693 1.9691 0.656C1.9691 0.656 1.25843 1.276 1.24176 1.292C-4.0249 6.804 9.18976 20.0253 14.7084 14.7587C14.7244 14.742 15.3444 14.0313 15.3444 14.0313C15.7716 13.5854 16.0055 12.989 15.9954 12.3716C15.9852 11.7542 15.7319 11.1657 15.2904 10.734L13.7998 9.35ZM13.9044 12.6447C13.8878 12.6607 13.2718 13.3667 13.2718 13.3667C9.76976 16.516 -0.607571 6.75067 2.6331 2.73333C2.6331 2.73333 3.3391 2.11733 3.3551 2.10067C3.41291 2.04198 3.49041 2.00677 3.57264 2.00185C3.65488 1.99692 3.73603 2.02263 3.80043 2.074L5.23576 3.616C5.26862 3.64666 5.29472 3.68384 5.31238 3.72517C5.33003 3.76649 5.33886 3.81106 5.3383 3.85599C5.33773 3.90093 5.32779 3.94526 5.3091 3.98613C5.29041 4.027 5.26338 4.06351 5.22976 4.09333L4.49043 4.844C4.35406 4.98274 4.26112 5.15824 4.22299 5.349C4.18486 5.53976 4.2032 5.7375 4.27576 5.918C4.77255 7.24794 5.54948 8.45552 6.55387 9.45887C7.55827 10.4622 8.76665 11.2379 10.0971 11.7333C10.2762 11.8018 10.4712 11.8174 10.6589 11.7781C10.8466 11.7389 11.0191 11.6465 11.1558 11.512L11.9118 10.7667C12.1051 10.624 12.2058 10.6253 12.4104 10.7933L13.9024 12.176C13.9641 12.2384 13.9987 12.3226 13.9987 12.4103C13.9987 12.4981 13.9641 12.5823 13.9024 12.6447H13.9044ZM15.9998 0.666667V3.64933C15.9997 3.78117 15.9606 3.91003 15.8874 4.01964C15.8141 4.12925 15.71 4.21467 15.5882 4.26512C15.4664 4.31557 15.3324 4.32877 15.2031 4.30306C15.0738 4.27734 14.955 4.21387 14.8618 4.12067L14.0844 3.34333L11.7051 5.70867C11.5161 5.89043 11.2632 5.99067 11.001 5.98779C10.7388 5.98492 10.4882 5.87916 10.3032 5.69329C10.1182 5.50743 10.0136 5.25634 10.012 4.99411C10.0103 4.73188 10.1118 4.4795 10.2944 4.29133L12.6704 1.92933L11.8791 1.138C11.7859 1.04477 11.7224 0.92599 11.6967 0.796688C11.671 0.667386 11.6842 0.533363 11.7346 0.411564C11.7851 0.289764 11.8705 0.185655 11.9801 0.112399C12.0897 0.0391427 12.2186 2.81495e-05 12.3504 0L15.3331 0C15.5099 0 15.6795 0.0702379 15.8045 0.195262C15.9295 0.320286 15.9998 0.489856 15.9998 0.666667Z"
+                                fill="#4318FF"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="group-info">
+                    <span class="nom-info">Forme juridique</span>
+                    <span>{{ infos.libelle_forme_juridique }}</span>
+                </div>
+                <div class="group-info">
+                    <span class="nom-info">Mail</span>
+                    <span><a class="mail"
+                             href="mailto:{{ infos.email }}">{{ infos.email }}</a></span>
+                </div>
+            </div>
+            <div class="line d-flex">
+                <div class="group-info">
+                    <span class="nom-info">Adresse</span>
+                    <span>{{ infos.adresse }}</span>
+                </div>
+                <div class="group-info">
+                    <span class="nom-info">Code Postal</span>
+                    <span>{{ infos.cp }}</span>
+                </div>
+                <div class="group-info">
+                    <span class="nom-info">Ville</span>
+                    <span>{{ infos.ville }}</span>
+                </div>
+            </div>
+            <div class="line infos-complementaire">
+                <span class="nom-informations-complementaires">Informations complementaires</span>
+                <p class="text-informations-complementaires">{{ infos.informations_complementaires | trimExtraSpaces }}</p>
+            </div>
+        </div>
+    }
+}
+
+
+
+

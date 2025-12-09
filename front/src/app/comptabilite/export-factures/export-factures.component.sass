@@ -1,0 +1,144 @@
+@use '../../../variables' as *
+
+.container-export-factures
+    padding-bottom: 40px
+    .custom-row
+        gap: 20px
+
+    mat-form-field
+        width: 100%
+
+    .custom-bloc
+        background-color: var(--bloc-color)
+        border-radius: 15px
+        padding: 40px
+
+        &.nota
+            border-color: $not-blue
+
+        &.ep
+            border-color: $ep-vert
+
+        &.nr
+            border-color: $nr-orange
+
+        .row-cta-export
+            display: flex
+            padding-top: 10px
+            gap: 10px
+
+
+    .custom-wrapper-form
+        display: flex
+        justify-content: space-between
+
+    .wrapper-plateforme, .wrapper-type
+        display: flex
+        justify-content: space-between
+        gap: 20px
+        margin: 40px 0
+        background-color: var(--bg-color)
+        border-radius: 50px
+        padding: 8px
+        width: max-content
+
+    .wrapper-interval
+        display: flex
+        justify-content: space-between
+        align-items: center
+        gap: 20px
+
+    .input-label
+        min-width: 125px
+
+    .custom-label
+
+        border-radius: 50px
+        padding: 10px 20px
+        cursor: pointer
+        font-weight: bold
+        text-align: center
+        width: 100%
+
+        &.nota
+            color: $not-dore
+
+        &.ep
+            color: $ep-vert
+
+        &.nr
+            color: $nr-orange
+
+    input:checked + .custom-label
+        background-color: $main-color
+        color: #fff
+
+        &.nota
+            background-color: var(--not-main)
+            color: #fff
+
+        &.ep
+            background-color: $ep-vert
+            color: #fff
+
+        &.nr
+            background-color: $nr-orange
+            color: #fff
+
+    .client-etude
+        margin: 40px 0
+
+        .custom-label
+            border-color: var(--not-main)
+            color: var(--text-color-main)
+            min-width: 150px
+
+        .wrapper-input
+            gap: 20px
+            background-color: var(--bg-color)
+            padding: 8px
+            border-radius: 50px
+            width: fit-content
+
+        input:checked + .custom-label
+            background-color: $main-color
+            color: #fff
+
+    .btn-main
+        display: flex
+        gap: 10px
+        align-items: center
+
+    .svg-container
+        background-image: url('/assets/svg/search.svg')
+        background-size: cover
+        width: 20px
+        height: 20px
+
+.container-factures-tab
+    width: 100%
+    height: auto
+    background-color: var(--bloc-color)
+    padding: 40px
+    border-radius: 15px
+
+    .wrapper-grid-header
+        display: flex
+        justify-content: space-between
+        margin-bottom: 20px
+
+        .wrapper-btn-export
+            display: flex
+            align-items: center
+            gap: 20px
+
+            .nb-selection
+                color: $main-color !important
+
+        .search-bar
+            width: 35%
+
+    .export-factures-grid
+        height: 45vh
+        width: auto
+

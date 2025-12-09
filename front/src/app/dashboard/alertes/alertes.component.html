@@ -1,0 +1,22 @@
+<div class="bloc custom-shadow">
+    <div class="wrapper-header-bloc">
+        <h5>Alertes à traiter</h5>
+    </div>
+    <div class="wrapper-ag-grid">
+        <div class="wrapper-search-and-refresh d-flex">
+            <app-search-bar [customCtrl]="searchCtrl" (searchChange)="onFilterTextBoxChanged($event)"></app-search-bar>
+            <app-refresh-component (refresh)="refreshListeAlertes()"></app-refresh-component>
+        </div>
+
+        <ag-grid-angular class="ag-theme-alpine" style="height: 50vh;width: auto;" [columnDefs]="colDefs"
+                         [defaultColDef]="defaultColDef" [rowData]="rowData()" [rowHeight]="50" [animateRows]="true"
+                         [pagination]="true" [paginationPageSize]="paginationPageSize"
+                         (gridReady)="onGridReady($event)"
+                         [localeText]="localeTextFr" [gridOptions]="gridOptions" [suppressRowHoverHighlight]="true"
+                         (firstDataRendered)="firstDataRendered($event)"
+                         [loadingOverlayComponent]="customLoadingOverlay"
+                         [loading]="loadingAlerte()">
+        </ag-grid-angular>
+        
+    </div>
+</div>

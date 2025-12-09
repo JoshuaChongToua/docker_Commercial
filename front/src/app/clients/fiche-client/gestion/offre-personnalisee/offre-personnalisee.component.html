@@ -1,0 +1,106 @@
+<div class="wrapper-offre-personnalisee">
+    <div class="header-bloc">
+        <h5>Offre personnalisée</h5>
+    </div>
+    <div class="content-bloc" [formGroup]="offrePersonnaliseeForm">
+        <div class="line type">
+            <div class="wrapper-input">
+                <mat-form-field appearance="outline">
+                    <mat-label>Type</mat-label>
+                    <mat-select formControlName="type">
+                        <mat-option [value]="'pack'">PACK</mat-option>
+                        <mat-option [value]="'abonnement'">ABONNEMENT</mat-option>
+                    </mat-select>
+
+                    <mat-error>{{ getFormControlErrorText(offrePersonnaliseeForm.get('type')!) }}</mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="line">
+            <div class="wrapper-input">
+                <mat-form-field appearance="outline">
+                    <mat-label>Quantité de crédits</mat-label>
+                    <input matInput type="text" formControlName="quantite_credits">
+                    <mat-error>{{ getFormControlErrorText(offrePersonnaliseeForm.get('quantite_credits')!) }}</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="wrapper-input">
+                <mat-form-field appearance="outline">
+                    <mat-label>Prix unitaire HT</mat-label>
+                    <input matInput type="text" formControlName="prix_unitaire_ht">
+                    <mat-error>{{ getFormControlErrorText(offrePersonnaliseeForm.get('prix_unitaire_ht')!) }}</mat-error>
+                </mat-form-field>
+            </div>
+
+        </div>
+        <div class="line date" [formGroup]="datesForm">
+            <div class="container-input-date">
+                <div class="wrapper-input">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Date de début d'offre</mat-label>
+                        <input matInput readonly formControlName="date_debut_offre" [matDatepicker]="picker1"
+                               [min]="today"
+                               (click)="picker1.open()">
+                        <mat-datepicker-toggle matIconSuffix [for]="picker1"></mat-datepicker-toggle>
+                        <mat-datepicker #picker1></mat-datepicker>
+
+                    </mat-form-field>
+                </div>
+                <div class="wrapper-input">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Date de fin d'offre</mat-label>
+                        <input matInput readonly formControlName="date_fin_offre" [matDatepicker]="picker2"
+                               [min]="today"
+                               (click)="picker2.open()">
+                        <mat-datepicker-toggle matIconSuffix [for]="picker2"></mat-datepicker-toggle>
+                        <mat-datepicker #picker2></mat-datepicker>
+                        
+                    </mat-form-field>
+                </div>
+            </div>
+            @if (showDateError$ | async) {
+                <mat-error>{{ getFormControlErrorText(offrePersonnaliseeForm.get('dates_debut_fin')!) }}</mat-error>
+            }
+            @if (offrePersonnaliseeForm.get('type')?.value === 'abonnement') {
+                <div class="line" [formGroup]="offrePersonnaliseeForm">
+                    <div class="wrapper-input">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Durée de l'engagement</mat-label>
+                            <mat-select formControlName="duree_engagement">
+                                <mat-option [value]="12">12 mois</mat-option>
+                                <mat-option [value]="24">24 mois</mat-option>
+                                <mat-option [value]="36">36 mois</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="wrapper-input">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Date de début d'abonnement</mat-label>
+                            <input matInput readonly formControlName="date_debut_abonnement" [matDatepicker]="picker1"
+                                   [min]="today"
+                                   (click)="picker1.open()">
+                            <mat-datepicker-toggle matIconSuffix [for]="picker1"></mat-datepicker-toggle>
+                            <mat-datepicker #picker1></mat-datepicker>
+                        </mat-form-field>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="wrapper-btn">
+            @if (loadingSendingOffrePersonnalisee()) {
+                <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+            } @else {
+                @if (offrePersonnaliseeForm.valid) {
+                    <button class="btn-main-outline" (click)="sendOffrePersonnaliseeForm()">
+                        Proposer l'offre
+                    </button>
+                } @else {
+                    <button class="btn-main-outline disabled">
+                        Proposer l'offre
+                    </button>
+                }
+            }
+        </div>
+    </div>
+</div>
+

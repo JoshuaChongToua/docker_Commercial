@@ -1,0 +1,35 @@
+{% extends "emailBase.html.twig" %}
+
+
+{% block body %}
+
+    <!-- Corps du message -->
+    <tr>
+        <td colspan="2">
+            <p>Bonjour,</p>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            <p>{{ sujet }}</p>
+        </td>
+
+    </tr>
+    <tr>
+        <td colspan="2">
+            <p>Le recapitulatif de vos factures
+            </p>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            <p>
+                Nous nous tenons bien entendu à votre disposition pour toute question et vous remercions
+                pour votre confiance.
+            </p>
+        </td>
+
+    </tr>
+
+
+{% endblock %}

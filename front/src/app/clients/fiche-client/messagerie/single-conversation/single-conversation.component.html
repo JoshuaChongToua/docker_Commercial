@@ -1,0 +1,124 @@
+<div class="wrapper-bloc">
+    <div class="bloc custom-shadow">
+        <div class="wrapper-single-conversation">
+            <div class="entete-conversation">
+                <div class="cta-go-back">
+                    <div class="go-back" (click)="goBackToAllConv()">
+                        <svg id="Layer_1" enable-background="new 0 0 128 128" height="512" viewBox="0 0 128 128"
+                             width="512"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path id="Left_Arrow_4_"
+                                  d="m84 108c-1.023 0-2.047-.391-2.828-1.172l-40-40c-1.563-1.563-1.563-4.094 0-5.656l40-40c1.563-1.563 4.094-1.563 5.656 0s1.563 4.094 0 5.656l-37.172 37.172 37.172 37.172c1.563 1.563 1.563 4.094 0 5.656-.781.781-1.805 1.172-2.828 1.172z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="sujet">
+                    Sujet : {{ singleConversation()!.titre }}
+                </div>
+                <div>
+                     <button class="btn-main-outline btn-fiche-client" (click)="getClientNOT()">
+                        Ouvrir la fiche client
+                     </button>
+                   
+                </div>
+            </div>
+            <div class="contenu-conversation">
+                @for (message of singleConversation()!.messages; track message.id) {
+
+                    <!-- @if(message.auteur === 1){
+                        <div class="miniature-img">
+                            <img src="/assets/pictos/mon-compte/utilisateur.svg" alt="">
+                        </div>
+                        } -->
+                    <div class="wrapper-ligne-msg" [ngClass]="message.auteur == 0 ? 'admin' : 'client'">
+                        <div class="contenu-msg mb-2" [innerHTML]="message.contenu">
+                            <!--                            {{ message.contenu }}-->
+                        </div>
+                        @if (message.piece_jointes.length) {
+                            <!--                    @if (!isLoadingPieceJointe[message.id]) {-->
+                            @for (pieceJointe of message.piece_jointes; track pieceJointe.id) {
+                                <div class="piece-jointe">
+                                    <a (click)="downloadPJ(message.id, singleConversation()!.id, pieceJointe.id, pieceJointe.fichier)"
+                                       download="">
+                                <span>
+                                    <svg id="Outline" viewBox="0 0 24 24" width="12" height="12"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M9.878,18.122a3,3,0,0,0,4.244,0l3.211-3.211A1,1,0,0,0,15.919,13.5l-2.926,2.927L13,1a1,1,0,0,0-1-1h0a1,1,0,0,0-1,1l-.009,15.408L8.081,13.5a1,1,0,0,0-1.414,1.415Z"
+                                            fill="#9D9D9D"/>
+                                        <path
+                                            d="M23,16h0a1,1,0,0,0-1,1v4a1,1,0,0,1-1,1H3a1,1,0,0,1-1-1V17a1,1,0,0,0-1-1H1a1,1,0,0,0-1,1v4a3,3,0,0,0,3,3H21a3,3,0,0,0,3-3V17A1,1,0,0,0,23,16Z"
+                                            fill="#9D9D9D"/>
+                                    </svg>
+                                </span>
+                                        {{ pieceJointe.nom }}
+                                    </a>
+                                </div>
+                            }
+                        }
+                        <div class="date-heure text-end">
+                            {{ message.created_at | date: 'dd MMMM YYYY' }} à {{ message.created_at | date: 'HH:mm' }}
+                        </div>
+                    </div>
+
+                }
+
+            </div>
+        </div>
+
+        <div class="action-bar">
+            <div class="container-input-new-msg">
+                <textarea [formControl]="newMessageCtrl" type="text" placeholder="Ecrivez votre message..." (keydown.enter)="sendNewMessage(singleConversation()!.id); $event.preventDefault()"></textarea>
+            </div>
+            <div class="cta-join">
+                <div class="file" (click)="fileInput.click()" (input)="addPieceJointe($event)">
+            <span>
+                <svg width=" 18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M2.58953 17.668C0.515316 15.5234 0.550472 12.1133 2.62469 10.0039L10.0075 2.44531C11.5544 0.863281 14.0856 0.863281 15.6677 2.44531C17.1794 4.02734 17.2145 6.59375 15.6677 8.17578L9.23407 14.75C8.17938 15.8047 6.45672 15.8047 5.43719 14.7148C4.41766 13.6602 4.45282 11.9727 5.47235 10.9531L10.5348 5.78516C10.7458 5.57422 11.0973 5.53906 11.3434 5.78516L12.1169 6.55859C12.363 6.76953 12.363 7.12109 12.152 7.36719L7.08953 12.5C6.91375 12.6758 6.91375 12.9922 7.05438 13.168C7.23016 13.3086 7.47625 13.3086 7.61688 13.168L14.0505 6.59375C14.7184 5.89062 14.7184 4.73047 14.0505 4.02734C13.3825 3.35938 12.2927 3.35938 11.6247 4.02734L4.24188 11.5859C3.01141 12.8164 3.01141 14.8555 4.20672 16.0859C5.40203 17.3164 7.33563 17.3164 8.53094 16.0859L14.5778 9.89844C14.7888 9.6875 15.1403 9.6875 15.3513 9.89844L16.1598 10.707C16.4059 10.918 16.4059 11.2695 16.195 11.4805L10.1481 17.668C8.03875 19.8125 4.66375 19.7773 2.58953 17.668Z"
+                        fill="#9D9D9D"/>
+                </svg>
+                <input #fileInput class="d-none" type="file" name="joindre-file" multiple id=""
+                       (change)="handleFileInputChange($event)"/>
+            </span>
+                </div>
+                <div class="display-file">
+                    @for (fichier of allFiles; track $index) {
+                        <img (click)="removeFile($index)" src="/assets/pictos/trash.svg" alt="">
+                        <span>{{ fichier.name }}</span>
+                        <br>
+                    }
+                </div>
+            </div>
+            <div class="send-wrapper">
+                @if (newMessageCtrl.value.length > 0) {
+                    <button class="btn-main btn" (click)="sendNewMessage(singleConversation()!.id)">
+                        Envoyer
+                        <span>
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M11.865 0.59375C12.2634 0.359375 12.7791 0.6875 12.6853 1.15625L10.9978 11.2812C10.9509 11.6562 10.5525 11.8672 10.2244 11.7266L7.31813 10.4844L5.81813 12.3125C5.49 12.7109 4.83375 12.5 4.83375 11.9375V10.0391L10.4588 3.17188C10.5759 3.03125 10.3884 2.86719 10.2713 2.98438L3.54469 8.91406L1.03688 7.85938C0.615002 7.69531 0.568127 7.08594 0.990002 6.85156L11.865 0.59375Z"
+                        fill="white"/>
+                </svg>
+
+            </span>
+                    </button>
+                } @else {
+                    <button class="btn-main disabled">
+                        Envoyer
+                        <span>
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M11.865 0.59375C12.2634 0.359375 12.7791 0.6875 12.6853 1.15625L10.9978 11.2812C10.9509 11.6562 10.5525 11.8672 10.2244 11.7266L7.31813 10.4844L5.81813 12.3125C5.49 12.7109 4.83375 12.5 4.83375 11.9375V10.0391L10.4588 3.17188C10.5759 3.03125 10.3884 2.86719 10.2713 2.98438L3.54469 8.91406L1.03688 7.85938C0.615002 7.69531 0.568127 7.08594 0.990002 6.85156L11.865 0.59375Z"
+                        fill="white"/>
+                </svg>
+
+            </span>
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+

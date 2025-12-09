@@ -1,0 +1,122 @@
+<div class="container-export-factures">
+    <div class="custom-bloc custom-shadow" [formGroup]="exportFacturesGroup">
+        <h5>Export</h5>
+
+        <div class="row-cta-export">
+            <div class="wrapper-btn-submit">
+                <button type="submit" class="btn-main" (click)="exportAllEtudesCSV()">
+                    Export clients
+                </button>
+            </div>
+            <div class="wrapper-btn-submit">
+                <button type="submit" class="btn-main" (click)="exportAllFacturesAndAvoirsCSV()">
+                    Export de factures
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form action="">
+    <div class="container-export-factures">
+
+        <div class="custom-bloc custom-shadow" [formGroup]="exportFacturesGroup">
+            <h5>Recherche de factures</h5>
+            <div class="custom-wrapper-form">
+
+                <div class="wrapper-input wrapper-plateforme d-flex">
+                    <div class="input-label">
+                        <input class="d-none" type="radio" [formControl]="plateformeControl" id="not" value="not">
+                        <label class="custom-label nota" for="not">Nota Risques Urba</label>
+                    </div>
+                    <div class="input-label">
+                        <input class="d-none" type="radio" [formControl]="plateformeControl" id="ep" value="ep">
+                        <label class="custom-label ep" for="ep">Ere Pro</label>
+                    </div>
+                    <div class="input-label">
+                        <input class="d-none" type="radio" [formControl]="plateformeControl" id="nat" value="nat">
+                        <label class="custom-label nr" for="nat">Natural Risks</label>
+                    </div>
+                </div>
+                <div class="wrapper-input wrapper-type d-flex">
+                    <div class="input-label">
+                        <input class="d-none" type="radio" formControlName="type" id="urba" value="urba">
+                        <label class="custom-label " for="urba">Urbanisme</label>
+                    </div>
+                    <div class="input-label">
+                        <input class="d-none" type="radio" formControlName="type" id="pu" value="pack-urba">
+                        <label class="custom-label " for="pu">Pack-Urba</label>
+                    </div>
+                    <div class="input-label">
+                        <input class="d-none" type="radio" formControlName="type" id="erp" value="erp">
+                        <label class="custom-label " for="erp">ERP</label>
+                    </div>
+                </div>
+                <div class="wrapper-interval">
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                        <mat-label class="nom-info">Du
+                        </mat-label>
+                        <input id="date_debut" matInput formControlName="debutInterval" type="datetime-local"/>
+                        <!--                        <mat-error>{{ getFormControlErrorText(activeForm.get('date')!) }}</mat-error>-->
+                        <mat-icon matSuffix (click)="openCalendar($event,'date_debut')"
+                                  *ngIf="!isFirefox">calendar_today
+                        </mat-icon>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                        <mat-label class="nom-info">Au
+                        </mat-label>
+                        <input id="date_fin" matInput formControlName="finInterval" type="datetime-local"/>
+                        <!--                        <mat-error>{{ getFormControlErrorText(activeForm.get('date')!) }}</mat-error>-->
+                        <mat-icon matSuffix (click)="openCalendar($event,'date_fin')"
+                                  *ngIf="!isFirefox">calendar_today
+                        </mat-icon>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="row-cta position-relative">
+
+                @if (!loadingSearch()) {
+                    <div class="wrapper-btn-submit">
+                        <button type="submit" class="btn-main" (click)="sendForm()"><span class="svg-container"></span>
+                            Rechercher
+                        </button>
+                    </div>
+
+                } @else {
+                    <div class="wrapper-btn-submit d-flex">
+                        <button type="submit" class="btn-main disabled"><span class="svg-container"></span>
+                            Rechercher
+                        </button>
+                        <!--                        <app-loader-logo [width]="35" [height]="35"></app-loader-logo>-->
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</form>
+
+<div class="container-factures-tab custom-bloc custom-shadow">
+    <h3>{{ rowData.length | plural:'résultat' }} </h3>
+    <div class="wrapper-grid-header">
+        <div class="wrapper-btn-export ">
+            <button class="btn-main" (click)="exportData()"><span class="svg-container"></span> Exporter</button>
+            <span class="nb-selection">{{ selectedKeys.length | plural : 'séléctionné' }} </span>
+        </div>
+        <app-search-bar class="search-bar" (searchChange)="onFilterTextBoxChanged($event)"></app-search-bar>
+    </div>
+    <div class="checkbox-ag-grid">
+        <ag-grid-angular class="ag-theme-alpine export-factures-grid"
+                         [rowData]="rowData" [columnDefs]="colDefs"
+                         [defaultColDef]="defaultColDef"
+                         [rowHeight]="50" [pagination]="true"
+                         [paginationPageSize]="paginationPageSize"
+                         [paginationPageSizeSelector]="paginationPageSizeSelector"
+                         (gridReady)="onGridReady($event)"
+                         [gridOptions]="gridOptions"
+                         (firstDataRendered)="firstDataRendered($event)"
+                         [autoSizeStrategy]="autoSizeStrategy"
+                         (selectionChanged)="onSelectionChanged()"
+        />
+    </div>
+</div>

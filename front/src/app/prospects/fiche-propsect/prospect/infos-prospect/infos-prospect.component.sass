@@ -1,0 +1,68 @@
+@use '../../../../../variables' as *
+
+.cta-switch-edit-infos
+    background-color: var(--bg-color)
+    border-radius: 12px
+    width: 35px
+    height: 35px
+    display: flex
+    justify-content: center
+    align-items: center
+    cursor: pointer
+
+    svg
+        fill: $main-color
+
+.wrapper-infos
+    margin-top: 30px
+
+    .line
+        justify-content: space-between
+        margin-bottom: 20px
+
+        &.input
+            flex-direction: column
+
+    .group-info
+        display: flex
+        flex-direction: column
+        align-items: start
+        width: 33%
+
+        .nom-info
+            color: var(--text-color-second)
+            margin-bottom: 5px
+            max-width: 100%
+
+        span
+            max-width: 100%
+            word-wrap: break-word
+
+        a
+            display: flex
+            align-items: baseline
+            gap: 5px
+            text-decoration: none
+            color: var(--text-color-main)
+            max-width: 100%
+            word-wrap: break-word
+
+            &.mail
+                display: block
+
+
+    .nom-informations-complementaires
+        color: var(--text-color-second)
+        margin-bottom: 5px
+
+    .text-informations-complementaires
+        margin-top: 5px
+        white-space: normal
+        word-wrap: break-word
+        word-break: break-word
+
+    .infos-complementaire
+        margin-bottom: 0
+
+        p
+            margin-bottom: 0

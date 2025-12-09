@@ -1,0 +1,116 @@
+@if (view() == 'recherche') {
+    <div class="wrapper-blocs">
+        <div class="bloc custom-shadow">
+            <form action="">
+                <div class="wrapper-header-bloc">
+                    <h5>Recherche prospects</h5>
+                </div>
+                <div class="search-container">
+                    <div class="wrapper-input wrapper-plateforme d-flex">
+                        <div class="input-label">
+                            <input class="d-none" type="radio" [formControl]="plateformeControl" id="not" value="1">
+                            <label class="custom-label nota" for="not">Nota Risques Urba</label>
+                        </div>
+                        <div class="input-label">
+                            <input class="d-none" type="radio" [formControl]="plateformeControl" id="ep" value="3">
+                            <label class="custom-label ep" for="ep">Ere Pro</label>
+                        </div>
+                        <div class="input-label">
+                            <input class="d-none" type="radio" [formControl]="plateformeControl" id="nr" value="2">
+                            <label class="custom-label nr" for="nr">Natural Risks</label>
+                        </div>
+                        <div class="input-label">
+                            <input class="d-none" type="radio" [formControl]="plateformeControl" id="undefined"
+                                   value="4">
+                            <label class="custom-label" for="undefined">Non spécifié</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="container-filtres-search" [formGroup]="rechercheAvanceeProspectsForm">
+                    <div class="wrapper-filter-input-search">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Departements</mat-label>
+                            <mat-select multiple class="departements-list" formControlName="departements">
+                                <input class="filter-dep" [formControl]="filterDepartementsCtrl">
+                                @for (departement of listeDepartements(); track $index) {
+                                    <mat-option class="departement-option"
+                                                [value]="departement.numero">{{ departement.numero }}
+                                        - {{ departement.nom }}
+                                    </mat-option>
+                                }
+                            </mat-select>
+                        </mat-form-field>
+                        <mat-form-field appearance="outline">
+                            <mat-label class="nom-info">Activités</mat-label>
+                            <mat-select formControlName="activites">
+                                <mat-option>-- Aucun --</mat-option>
+                                @for (activite of listeActivites(); track $index) {
+                                    <mat-option [value]="activite.id">{{ activite.nom }}
+                                    </mat-option>
+                                }
+                            </mat-select>
+                        </mat-form-field>
+                        <!--                        <mat-form-field appearance="outline">-->
+                        <!--                            <mat-label class="nom-info">Enseignes</mat-label>-->
+                        <!--                            <mat-select>-->
+                        <!--                                <mat-option>&#45;&#45; Aucun &#45;&#45;</mat-option>-->
+                        <!--                                <mat-option>option 1</mat-option>-->
+                        <!--                                <mat-option>option 2</mat-option>-->
+                        <!--                            </mat-select>-->
+                        <!--                        </mat-form-field>-->
+                        <mat-form-field appearance="outline">
+                            <mat-label class="nom-info">Status</mat-label>
+                            <mat-select formControlName="statuts">
+                                <mat-option>-- Aucun --</mat-option>
+                                @for (statut of listeStatus(); track $index) {
+                                    <mat-option [value]="statut.id">{{ statut.nom }}</mat-option>
+                                }
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="wrapper-btn">
+                        @if (!searchLoading()) {
+                            <button class="btn-main" (click)="sendForm()">
+                            <span class="loupe me-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" version="1.1"
+                                     xmlns:xlink="http://www.w3.org/1999/xlink" width="16"
+                                     height="16" x="0" y="0" viewBox="0 0 56.966 56.966"
+                                     style="enable-background:new 0 0 512 512" xml:space="preserve"
+                                     class=""><g><path d="M55.146 51.887 41.588 37.786A22.926 22.926 0 0 0 46.984 23c0-12.682-10.318-23-23-23s-23 10.318-23 23 10.318 23 23 23c4.761 0 9.298-1.436 13.177-4.162l13.661 14.208c.571.593 1.339.92 2.162.92.779 0 1.518-.297 2.079-.837a3.004 3.004 0 0 0 .083-4.242zM23.984 6c9.374 0 17 7.626 17 17s-7.626 17-17 17-17-7.626-17-17 7.626-17 17-17z" fill="#fff" opacity="1" data-original="#000000" class=""></path></g>
+                                </svg>
+                            </span>
+                                Rechercher
+                            </button>
+                        } @else {
+                            <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+                        }
+                    </div>
+                </div>
+            </form>
+        </div>
+        @if (displayTab) {
+            <div class="bloc custom-shadow">
+                <span class="nb-result">{{ rowData.length }} résultat(s)</span>
+                <div class="container-ag-grid">
+                    <app-search-bar (searchChange)="onFilterTextBoxChanged($event)"></app-search-bar>
+                    <ag-grid-angular class="ag-theme-alpine suivi-prospects" [style]="{height: '30vh',width: 'auto'}"
+                                     [columnDefs]="colDefs"
+                                     [defaultColDef]="defaultColDef" [rowData]="rowData" [animateRows]="true"
+                                     [pagination]="true" [paginationPageSize]="paginationPageSize"
+                                     (gridReady)="onGridReady($event)"
+                                     [localeText]="localeTextFr" [gridOptions]="gridOptions"
+                                     [suppressRowHoverHighlight]="true"
+                                     (rowDoubleClicked)="onRowDoubleCLiked($event)"
+                                     (firstDataRendered)="firstDataRendered($event)"
+                                     [loadingOverlayComponent]="customLoadingOverlay"
+                                     [loading]="isLoading()">
+                    </ag-grid-angular>
+                </div>
+            </div>
+        }
+    </div>
+} @else {
+    <div class="container-container-fiches">
+        <app-fiche-propsect></app-fiche-propsect>
+    </div>
+}

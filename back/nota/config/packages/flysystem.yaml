@@ -1,0 +1,35 @@
+flysystem:
+    storages:
+        s3_storage:
+            adapter: 'custom_s3_adapter'
+            options:
+                client: '@s3_client'   # Le client AWS S3
+                bucket: '%env(AWS_S3_BUCKET)%'
+                prefix: ''
+                visibility: 'public'  # ou 'private'
+
+services:
+    s3_client:
+        class: Aws\S3\S3Client
+        factory: ['Aws\S3\S3Client', 'factory']
+        arguments:
+            -
+                version: 'latest'
+                region: '%env(AWS_S3_REGION)%'
+                credentials:
+                    key: '%env(AWS_S3_KEY)%'
+                    secret: '%env(AWS_S3_SECRET)%'
+                endpoint: '%env(AWS_S3_ENDPOINT)%'
+                use_path_style_endpoint: true  # Ajout important
+                http:
+                    verify: false
+        
+    custom_s3_adapter:
+        class: League\Flysystem\AwsS3V3\AwsS3V3Adapter
+        arguments:
+            $client: '@s3_client'
+            $bucket: '%env(AWS_S3_BUCKET)%'
+            $prefix: ''
+
+
+

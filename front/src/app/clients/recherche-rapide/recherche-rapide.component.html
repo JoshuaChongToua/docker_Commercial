@@ -1,0 +1,122 @@
+@if ((view$ | async) == 'recherche') {
+    <div class="container-recherche-rapide">
+        <div class="column-bloc first-column">
+            <div class="custom-bloc custom-shadow" [formGroup]="rechercheRapidGroup"
+                 [ngClass]="plateformeControl.value ?? ''">
+                <form action="">
+                    <h5>Recherche rapide</h5>
+                    <div class="container-selection-type-search">
+                        <div class="wrapper-input wrapper-plateforme d-flex">
+                            <div class="input-label">
+                                <input class="d-none" type="radio" [formControl]="plateformeControl" id="not"
+                                       value="not">
+                                <label class="custom-label nota" for="not">Nota Risques Urba</label>
+                            </div>
+                            <div class="input-label">
+                                <input class="d-none" type="radio" [formControl]="plateformeControl" id="ep" value="ep">
+                                <label class="custom-label ep" for="ep">Ere Pro</label>
+                            </div>
+                            <div class="input-label">
+                                <input class="d-none" type="radio" [formControl]="plateformeControl" id="nr" value="nr">
+                                <label class="custom-label nr" for="nr">Natural Risks</label>
+                            </div>
+                        </div>
+                        @if (plateformeControl.value == 'not') {
+                            <div class="client-etude">
+                                <!--                            <legend>Recherche par : {{ searchClientOrEtude.value ?? '' | titlecase }}</legend>-->
+                                <div class="wrapper-input d-flex">
+                                    <div class="input-label w-50">
+                                        <input class="d-none" type="radio" formControlName="searchClientOrEtude"
+                                               id="etude"
+                                               value="etude">
+                                        <label class="custom-label etude" for="etude">Etude</label>
+                                    </div>
+                                    <div class="input-label w-50">
+                                        <input class="d-none" type="radio" formControlName="searchClientOrEtude"
+                                               id="notaire"
+                                               value="notaire">
+                                        <label class="custom-label notaire" for="notaire">Notaire</label>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    @if (plateformeControl.value == 'not') {
+                        <div class="content-form" [ngClass]="plateformeControl.value">
+                            @if (searchClientOrEtude.value == 'etude') {
+                                <div class="custom-row d-flex">
+                                    <div class="wrapper-input w-50">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>CRPCEN</mat-label>
+                                            <input matInput formControlName="crpcen">
+                                        </mat-form-field>
+                                        <mat-error></mat-error>
+                                    </div>
+                                    <div class="wrapper-input w-50">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>ID</mat-label>
+                                            <input matInput formControlName="idSociete">
+                                        </mat-form-field>
+                                        <mat-error></mat-error>
+                                    </div>
+                                </div>
+                            } @else if (searchClientOrEtude.value == 'notaire') {
+                                <div class="custom-row d-flex">
+                                    <div class="wrapper-input w-100">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>N° du client</mat-label>
+                                            <input matInput formControlName="idClient">
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                                <div class="custom-row d-flex">
+                                    <div class="wrapper-input w-50">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>Nom</mat-label>
+                                            <input matInput formControlName="nom">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="wrapper-input w-50">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>Mail</mat-label>
+                                            <input matInput formControlName="mail">
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    <div class="row-cta position-relative">
+                        @if (!loadingSearch()) {
+                            @if (rechercheRapidGroup.valid && !rechercheRapidGroup.pristine) {
+                                <div class="wrapper-btn-submit">
+                                    <button class="btn-main" (click)="sendForm()">Rechercher</button>
+                                </div>
+                            } @else {
+                                <button class="btn-main disabled">Rechercher</button>
+                            }
+                        } @else {
+                            <div class="wrapper-btn-submit d-flex">
+                                <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+                            </div>
+                        }
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="column-bloc second-column">
+            <div class="custom-bloc custom-shadow">
+                <h5>Recherche avancée</h5>
+                <button class="btn-main-outline" (click)="navigateSwitchView('avancee')">Nouvelle recherche</button>
+            </div>
+            <div class="custom-bloc custom-shadow">
+                <h5>Ouverture compte client</h5>
+                <button class="btn-main-outline" (click)="navigateTo('creation-client')">Nouveau client</button>
+            </div>
+        </div>
+    </div>
+} @else {
+    <div class="container-container-fiches">
+        <app-fiche-client></app-fiche-client>
+    </div>
+}

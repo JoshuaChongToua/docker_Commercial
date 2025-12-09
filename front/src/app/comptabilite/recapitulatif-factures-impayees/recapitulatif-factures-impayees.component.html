@@ -1,0 +1,153 @@
+<div class="wrapper-blocs">
+    <div class="bloc custom-shadow">
+        <form action="">
+            <div class="wrapper-header-bloc">
+                <h5>Recherche factures impayées</h5>
+            </div>
+            <div class="search-container">
+                <div class="wrapper-input wrapper-plateforme d-flex">
+                    <div class="input-label">
+                        <input class="d-none" type="radio" [formControl]="plateformeControl" id="not" value="not">
+                        <label class="custom-label nota" for="not">Nota Risques Urba</label>
+                    </div>
+                    <div class="input-label">
+                        <input class="d-none" type="radio" [formControl]="plateformeControl" id="ep" value="ep">
+                        <label class="custom-label ep" for="ep">Ere Pro</label>
+                    </div>
+                    <div class="input-label">
+                        <input class="d-none" type="radio" [formControl]="plateformeControl" id="nr" value="nr">
+                        <label class="custom-label nr" for="nr">Natural Risks</label>
+                    </div>
+                </div>
+
+                <div class="wrapper-input-num-compte">
+                    <mat-form-field [appearance]="'outline'">
+                        <mat-label>{{ plateformeControl.value == 'not' ? 'N° CRPCEN du compte' : 'ID du compte' }}</mat-label>
+                        <input type="text" matInput [formControl]="identifiantClientControl">
+                    </mat-form-field>
+                </div>
+                @if (!loadingSearch()) {
+                    <div class="wrapper-btn-search">
+                        @if (plateformeControl.valid && identifiantClientControl.valid) {
+                            <button class="btn-main" (click)="sendSearch()"><span class="search-icon"></span>Rechercher
+                            </button>
+
+                        } @else {
+                            <button [disabled]="true" class="btn-main disabled"><span class="search-icon"></span>Rechercher
+                            </button>
+                        }
+                    </div>
+
+                } @else {
+                    <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+                }
+            </div>
+        </form>
+    </div>
+    @if (clientConcerne()) {
+        <div class="bloc custom-shadow client-concerne">
+            <div class="container-infos-client">
+                <div class="wrapper-libelle-data societe">
+                    <div class="libelle">
+                        Société
+                    </div>
+                    <div class="data">
+                        {{ clientConcerne() ? clientConcerne().societe : '' }}
+                    </div>
+                </div>
+                <div class="wrapper-libelle-data telephone">
+                    <div class="libelle">
+                        Téléphone
+                    </div>
+                    <div class="data">
+                        <a href="tel:{{clientConcerne().telephone}}">
+                            {{ clientConcerne() ? clientConcerne().telephone : '' }}
+                            <span class="icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg"><path
+                                d="M13.8003 9.35C13.3558 8.92653 12.7655 8.69032 12.1516 8.69032C11.5377 8.69032 10.9474 8.92653 10.5029 9.35L10.2303 9.61667C8.5263 8.83987 7.16209 7.47117 6.39092 5.76467L6.65025 5.502C7.07981 5.06712 7.32285 4.48186 7.3277 3.87061C7.33256 3.25936 7.09885 2.67032 6.67625 2.22867L5.24092 0.683333C4.80814 0.250734 4.22274 0.00545617 3.61084 0.000343542C2.99895 -0.00476909 2.40953 0.230693 1.96958 0.656C1.96958 0.656 1.25892 1.276 1.24225 1.292C-4.02442 6.804 9.19025 20.0253 14.7089 14.7587C14.7249 14.742 15.3449 14.0313 15.3449 14.0313C15.772 13.5854 16.006 12.989 15.9958 12.3716C15.9857 11.7542 15.7324 11.1657 15.2909 10.734L13.8003 9.35ZM13.9049 12.6447C13.8883 12.6607 13.2723 13.3667 13.2723 13.3667C9.77025 16.516 -0.607083 6.75067 2.63358 2.73333C2.63358 2.73333 3.33958 2.11733 3.35558 2.10067C3.4134 2.04198 3.4909 2.00677 3.57313 2.00185C3.65537 1.99692 3.73651 2.02263 3.80092 2.074L5.23625 3.616C5.26911 3.64666 5.29521 3.68384 5.31286 3.72517C5.33052 3.76649 5.33935 3.81106 5.33878 3.85599C5.33822 3.90093 5.32827 3.94526 5.30958 3.98613C5.29089 4.027 5.26387 4.06351 5.23025 4.09333L4.49092 4.844C4.35455 4.98274 4.26161 5.15824 4.22348 5.349C4.18535 5.53976 4.20369 5.7375 4.27625 5.918C4.77304 7.24794 5.54997 8.45552 6.55436 9.45887C7.55875 10.4622 8.76713 11.2379 10.0976 11.7333C10.2767 11.8018 10.4717 11.8174 10.6594 11.7781C10.8471 11.7389 11.0196 11.6465 11.1562 11.512L11.9123 10.7667C12.1056 10.624 12.2063 10.6253 12.4109 10.7933L13.9029 12.176C13.9646 12.2384 13.9992 12.3226 13.9992 12.4103C13.9992 12.4981 13.9646 12.5823 13.9029 12.6447H13.9049ZM16.0003 0.666667V3.64933C16.0002 3.78117 15.9611 3.91003 15.8879 4.01964C15.8146 4.12925 15.7105 4.21467 15.5887 4.26512C15.4669 4.31557 15.3329 4.32877 15.2036 4.30306C15.0743 4.27734 14.9555 4.21387 14.8623 4.12067L14.0849 3.34333L11.7056 5.70867C11.5166 5.89043 11.2637 5.99067 11.0015 5.98779C10.7393 5.98492 10.4887 5.87916 10.3037 5.69329C10.1187 5.50743 10.0141 5.25634 10.0125 4.99411C10.0108 4.73188 10.1123 4.4795 10.2949 4.29133L12.6709 1.92933L11.8796 1.138C11.7864 1.04477 11.7229 0.92599 11.6972 0.796688C11.6715 0.667386 11.6847 0.533363 11.7351 0.411564C11.7856 0.289764 11.871 0.185655 11.9806 0.112399C12.0902 0.0391427 12.2191 2.81495e-05 12.3509 0L15.3336 0C15.5104 0 15.68 0.0702379 15.805 0.195262C15.93 0.320286 16.0003 0.489856 16.0003 0.666667Z"
+                                fill="#7551FF"/>
+                            </svg>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+                <div class="wrapper-libelle-data mail">
+                    <div class="libelle">
+                        Mail
+                    </div>
+                    <div class="data">
+                        <a href="mailto:{{ emailConcerne()}}">
+                            {{ emailConcerne() }}
+                            <span class="icon">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M15.333 0.668411C14.7817 0.109429 13.9778 -0.119757 13.2147 0.0644978L3.02414 2.20619C1.08891 2.49255 -0.247736 4.29351 0.0386292 6.2287C0.149957 6.98106 0.5005 7.67762 1.03839 8.21532L2.13089 9.30851C2.18204 9.35897 2.21063 9.42796 2.21022 9.49982V11.5155C2.21169 12.7695 3.22789 13.7857 4.48189 13.7872H6.4976C6.56956 13.7872 6.63861 13.8157 6.68957 13.8665L7.78207 14.959C8.44266 15.624 9.34107 15.9982 10.2784 15.9989C10.6653 15.9986 11.0496 15.9353 11.4162 15.8116C12.6814 15.3914 13.6007 14.2927 13.7912 12.9733L15.9329 2.81479C16.1253 2.04359 15.8974 1.22808 15.333 0.668411ZM2.08093 5.21841C2.26209 4.65871 2.75096 4.25455 3.33475 4.1819C3.35831 4.17878 3.38161 4.17478 3.40474 4.1699L12.2848 2.30352L4.20996 10.3737V9.49979C4.21143 8.89694 3.97134 8.31862 3.5434 7.89402L2.45222 6.80152C2.03193 6.39046 1.88721 5.77349 2.08093 5.21841ZM11.8275 12.596C11.8222 12.6194 11.8189 12.6427 11.8155 12.666C11.6998 13.5104 10.9215 14.101 10.0771 13.9852C9.74354 13.9395 9.43405 13.7859 9.1959 13.5479L8.10406 12.4561C7.67924 12.028 7.1007 11.7879 6.49763 11.7895H5.62376L13.6966 3.71466L11.8275 12.596Z"
+                                fill="#7551FF"/>
+                                </svg>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+                <div class="wrapper-recap-selection">
+
+                </div>
+                <div class="wrapper-sending-recap">
+                    <div class="form">
+                        <mat-form-field [appearance]="'outline'">
+                            <mat-label>Adresse mail</mat-label>
+                            <input matInput type="text" [formControl]="mailCLientControl">
+                        </mat-form-field>
+                    </div>
+                    <div class="sending-btn">
+                        @if (!loadingSendMailRecap()) {
+                            @if (mailCLientControl.valid && selectionFactures) {
+                                <button class="btn-main" (click)="sendRecapitulatifParMail()">Envoyer le récapitulatif
+                                </button>
+                            } @else {
+                                <button class="btn-main disabled">Envoyer le récapitulatif</button>
+                            }
+                        } @else {
+                            <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+                        }
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    }
+
+    <div class="bloc custom-shadow">
+        <div class="wrapper-header-bloc">
+            <h5>{{ rowData ? rowData.length : '' }} résultat(s)</h5>
+        </div>
+
+        <div class="wrapper-ag-grid">
+            <div class="wrapper-search-and-refresh d-flex">
+                <div class="wrapper-btn-download">
+                    @if (!loadingDownloadRecap()) {
+                        @if (selectionFactures) {
+                            <button class="btn-main" (click)="telechargerRecapitulatif()">Télécharger le récapitulatif
+                            </button>
+                        } @else {
+                            <button class="btn-main disabled">Télécharger le récapitulatif</button>
+                        }
+
+                    } @else {
+                        <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+                    }
+                </div>
+                <app-search-bar (searchChange)="onFilterTextBoxChanged($event)"></app-search-bar>
+            </div>
+            <ag-grid-angular class="ag-theme-alpine" style="height: 50vh;width: auto;" [columnDefs]="colDefs"
+                             [defaultColDef]="defaultColDef" [rowData]="rowData" [rowHeight]="50" [animateRows]="true"
+                             [pagination]="true" [paginationPageSize]="paginationPageSize"
+                             (gridReady)="onGridReady($event)"
+                             [localeText]="localeTextFr" [gridOptions]="gridOptions" [suppressRowHoverHighlight]="true"
+                             (firstDataRendered)="firstDataRendered($event)"
+                             [rowSelection]="rowSelection" [context]="context"
+                             (selectionChanged)="onSelectionChanged($event)">
+            </ag-grid-angular>
+        </div>
+    </div>
+</div>

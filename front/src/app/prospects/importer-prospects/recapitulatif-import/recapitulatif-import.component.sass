@@ -1,0 +1,68 @@
+@use '../../../../variables' as *
+
+.wrapper-content
+    padding: 25px
+
+    .wrapper-heading
+        margin-bottom: 30px
+
+        .wrapper-cross-btn
+            .cross-btn
+                background-color: var(--bg-color) !important
+
+    .recap-global
+        display: flex
+        justify-content: space-between
+        gap: 25px
+
+        .infos-textuelles
+            p
+                span.bold
+                    font-weight: bold
+
+                span.pourcentage
+                    &.vert
+                        color: $validation-color
+
+                    &.orange
+                        color: $warning-color
+
+                    &.rouge
+                        color: $error-color
+
+        .wrapper-pourcentage-success
+            flex-grow: 1
+
+            span
+                font-size: 32px
+                font-weight: bold
+
+
+    .recap-erreurs
+        max-height: 35vh
+        overflow: auto
+
+        &::-webkit-scrollbar
+            width: 7px
+            height: 8px
+
+        &::-webkit-scrollbar-track
+            background: var(--bg-color)
+            border-radius: 21px
+
+        &::-webkit-scrollbar-thumb
+            background: $main-color
+            border-radius: 21px
+
+        &::-webkit-scrollbar-thumb:hover
+            background: $main-color-hover
+
+        table
+            position: relative
+
+            th
+                background-color: var(--bloc-color)
+                color: var(--text-color-main)
+                position: sticky
+                top: 0
+

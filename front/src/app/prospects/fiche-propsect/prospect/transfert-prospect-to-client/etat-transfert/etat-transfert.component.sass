@@ -1,0 +1,51 @@
+@use '../../../../../../variables' as *
+
+.bloc-state-transfert
+    padding: 25px
+
+    .wrapper-heading
+        margin-bottom: 30px
+
+    .content
+
+        .wrapper-lottie
+            display: flex
+            justify-content: center
+
+            ng-lottie
+                max-width: 300px
+
+        .current-state
+            font-size: 16px
+            color: var(--text-color-second)
+            font-weight: 700
+            font-style: italic
+            text-align: center
+
+        .wrapper-progress-bar
+            height: 25px
+            width: 100%
+            border-radius: 15px
+            background-color: var(--bg-color)
+            margin-bottom: 10px
+
+            .progression
+                background-color: $validation-color
+                transition: 0.3s all ease-in-out
+                border-radius: 15px
+                height: 25px
+
+        .wrapper-svg
+            display: flex
+            justify-content: center
+            margin-bottom: 10px
+
+            svg
+                max-width: 120px !important
+                max-height: 120px !important
+
+
+    .wrapper-cta
+        display: flex
+        justify-content: center
+        margin-top: 25px

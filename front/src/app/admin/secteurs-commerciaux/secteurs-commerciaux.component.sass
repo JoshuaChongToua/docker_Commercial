@@ -1,0 +1,48 @@
+@use '../../../variables' as *
+
+.container-blocs
+    display: flex
+    gap: 20px
+
+    .bloc
+        background-color: var(--bloc-color)
+        border-radius: 20px
+        padding: 20px
+
+        &.map
+            min-width: 40%
+            height: fit-content
+
+        &.infos
+            flex-grow: 1
+            min-width: 600px
+
+            h5
+                span
+                    color: $validation-color !important
+
+            &:hover
+                fill: $main-color
+
+    table
+        td.modifier
+            color: $main-color
+            font-weight: bold
+            cursor: pointer
+
+            svg
+                fill: $main-color !important
+
+                path
+                    fill: $main-color !important
+
+        td
+            border: none !important
+
+        th
+            background-color: var(--bloc-color)
+            color: var(--text-color-main)
+
+        tr.active
+            td
+                color: $main-color

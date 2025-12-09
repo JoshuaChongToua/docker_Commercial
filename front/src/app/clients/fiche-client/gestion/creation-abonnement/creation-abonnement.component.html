@@ -1,0 +1,271 @@
+<div class="header-bloc">
+    <h5>{{ (aboActif() && !editView()) ? 'Abonnement ERP' : editView() ? 'Modification Abonnement ERP' : 'Création Abonnement ERP' }}</h5>
+</div>
+@if (loaderAbo()) {
+    <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+} @else {
+    @if (aboActif() && !editView()) {
+        <div class="content-bloc">
+            <div class="line">
+                <div class="bloc qte-credits">
+                <span class="entete">
+                    Quantité de crédits
+                </span>
+                    <span class="valeur">
+                    {{ aboActif().nb_credits }}
+                </span>
+                </div>
+                <div class="bloc prix-unitaire-ht">
+                <span class="entete">
+                    Prix unitaire HT
+                </span>
+                    <span class="valeur">
+                    {{ aboActif().prix_ht / aboActif().nb_credits | number: '1.0-2' }}
+                </span>
+                </div>
+                <div class="bloc moyen-paiement">
+                <span class="entete">
+                    Moyen de paiement
+                </span>
+                    <span class="valeur">
+                    {{ aboActif().lastAvenant != null ? aboActif().lastAvenant.moyen_paiement : aboActif().statut_paiement.moyen_paiement | uppercase }}
+                </span>
+                </div>
+            </div>
+            <div class="line">
+                <div class="bloc qte-credits">
+                <span class="entete">
+                    Durée d'engagement
+                </span>
+                    <span class="valeur">
+                    {{ aboActif().duree_engagement }}
+                </span>
+                </div>
+                <div class="bloc prix-unitaire-ht">
+                <span class="entete">
+                    Date de début d'abonnement
+                </span>
+                    <span class="valeur">
+                    {{ aboActif().date_debut | date }}
+                </span>
+                </div>
+                <div class="bloc date-cloture">
+                <span class="entete">
+                    Date Clôture
+                </span>
+                    <span class="valeur">
+                    {{ aboActif().date_cloture | date }}
+                </span>
+                </div>
+            </div>
+            <div class="line">
+                <div class="bloc moyen-paiement">
+                <span class="entete">
+                    Titulaire
+                </span>
+                    <span class="valeur">
+                    {{ aboActif().statut_paiement.titulaire_compte }}
+                </span>
+                </div>
+                <div class="bloc qte-credits">
+                <span class="entete">
+                    IBAN
+                </span>
+                    <span class="valeur">
+                    {{ (aboActif().lastAvenant != null ? aboActif().lastAvenant.iban : aboActif().statut_paiement.iban) | customSplit }}
+                </span>
+                </div>
+                <div class="bloc prix-unitaire-ht">
+                <span class="entete">
+                    BIC
+                </span>
+                    <span class="valeur">
+                    {{ aboActif().lastAvenant != null ? aboActif().lastAvenant.bic : aboActif().statut_paiement.bic }}
+                </span>
+                </div>
+            </div>
+            <div class="wrapper-cta">
+                <div class="wrapper-switch-to-edit">
+                    <button class="btn-main-outline" (click)="switchView()">Modifier l'abonnement</button>
+                </div>
+                @if (!showInputDateCloture) {
+                    <div class="wrapper-cloture-abonnement">
+                        <button class="btn-main-outline" (click)="toggleInputDateCloture()">Clôturer l'abonnement
+                        </button>
+                    </div>
+                } @else {
+                    <div class="wrapper-annulation">
+                        <button class="btn-main-outline" (click)="toggleInputDateCloture()">Annuler</button>
+                    </div>
+                }
+                @if (showInputDateCloture) {
+                    <div class="wrapper-input-date">
+                        <mat-form-field appearance="outline">
+                            <input matInput readonly [formControl]="date_cloture" [matDatepicker]="picker1"
+                                   [min]="today"
+                                   (click)="picker1.open()">
+                            <mat-datepicker-toggle matIconSuffix [for]="picker1"></mat-datepicker-toggle>
+                            <mat-datepicker #picker1></mat-datepicker>
+                        </mat-form-field>
+                    </div>
+                    @if (date_cloture.valid) {
+                        <div class="wrapper-submit-cloture">
+                            <button class="btn-main-outline" (click)="cloturerAbonnement()">Valider la cloture</button>
+                        </div>
+                    } @else {
+                        <div class="wrapper-submit-cloture">
+                            <button class="btn-main-outline disabled">Valider la cloture</button>
+                        </div>
+                    }
+                }
+            </div>
+
+        </div>
+    } @else if (loading) {
+        <div class="text-center">
+            <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+        </div>
+    } @else if (editView() && aboActif()) {
+        <div class="content-bloc" [formGroup]="creationAbonnementForm">
+            <div class="line-input qte-prix-moyen-paiement">
+                <mat-form-field appearance="outline">
+                    <mat-label>Quantité de crédits</mat-label>
+                    <input type="text" matInput formControlName="quantite">
+                    <mat-error>{{ getFormControlErrorText(creationAbonnementForm.get('quantite')!) }}</mat-error>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Prix unitaire HT</mat-label>
+                    <input type="text" matInput formControlName="prix_unitaire_ht">
+                    <mat-error>{{ getFormControlErrorText(creationAbonnementForm.get('prix_unitaire_ht')!) }}</mat-error>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Moyen de paiement</mat-label>
+                    <mat-select formControlName="moyenPaiement">
+                        <mat-option [value]="'PRELEVEMENT'">PRELEVEMENT</mat-option>
+                        <mat-option [value]="'VIREMENT'">VIREMENT</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div class="line-input duree-date-titulaire">
+                <mat-form-field appearance="outline">
+                    <mat-select formControlName="engagement">
+                        <mat-option [value]="12">12 mois</mat-option>
+                        <mat-option [value]="24">24 mois</mat-option>
+                        <mat-option [value]="36">36 mois</mat-option>
+                    </mat-select>
+                    <mat-label>Durée d'engagement</mat-label>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Date de début d'abonnement</mat-label>
+                    <input matInput readonly [matDatepicker]="picker" formControlName="debutAbo" [min]="today"
+                           (click)="picker.open()">
+                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                    <mat-error>{{ getFormControlErrorText(creationAbonnementForm.get('debutAbo')!) }}</mat-error>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Titulaire</mat-label>
+                    <input type="text" matInput formControlName="titulaire">
+                    <mat-error></mat-error>
+                </mat-form-field>
+            </div>
+            <div class="line-input">
+                <mat-form-field appearance="outline" class="w-50">
+                    <mat-label>IBAN</mat-label>
+                    <input type="text" matInput formControlName="iban">
+                    <mat-error>{{ getFormControlErrorText(creationAbonnementForm.get('iban')!) }}</mat-error>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="w-50">
+                    <mat-label>BIC</mat-label>
+                    <input type="text" matInput formControlName="bic">
+                    <mat-error>{{ getFormControlErrorText(creationAbonnementForm.get('bic')!) }}</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="wrapper-save-btn">
+                @if (creationAbonnementForm.valid && !creationAbonnementForm.pristine) {
+                    <button class="btn-main-outline" (click)="sendEditAbonnement()">
+                        Enregistrer
+                    </button>
+                } @else {
+                    <button class="btn-main-outline disabled">
+                        Enregistrer
+                    </button>
+                }
+                <div *ngIf="editView()" class="go-back-from-edit">
+                    <button class="btn-main-outline" (click)="switchView()">retour</button>
+                </div>
+            </div>
+        </div>
+    } @else {
+        <div class="content-bloc" [formGroup]="creationAbonnementForm">
+            <div class="line-input qte-prix-moyen-paiement">
+                <mat-form-field appearance="outline">
+                    <mat-label>Quantité de crédits</mat-label>
+                    <input type="text" matInput formControlName="quantite">
+                    <mat-error>{{ getFormControlErrorText(creationAbonnementForm.get('quantite')!) }}</mat-error>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Prix unitaire HT</mat-label>
+                    <input type="text" matInput formControlName="prix_unitaire_ht">
+                    <mat-error>{{ getFormControlErrorText(creationAbonnementForm.get('prix_unitaire_ht')!) }}</mat-error>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Moyen de paiement</mat-label>
+                    <mat-select formControlName="moyenPaiement">
+                        <mat-option [value]="'PRELEVEMENT'">PRELEVEMENT</mat-option>
+                        <mat-option [value]="'VIREMENT'">VIREMENT</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div class="line-input duree-date-titulaire">
+                <mat-form-field appearance="outline">
+                    <mat-select formControlName="engagement">
+                        <mat-option [value]="12">12 mois</mat-option>
+                        <mat-option [value]="24">24 mois</mat-option>
+                        <mat-option [value]="36">36 mois</mat-option>
+                    </mat-select>
+                    <mat-label>Durée d'engagement</mat-label>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Date de début d'abonnement</mat-label>
+                    <input matInput readonly [matDatepicker]="picker" formControlName="debutAbo" [min]="today"
+                           (click)="picker.open()">
+                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                    <mat-error>{{ getFormControlErrorText(creationAbonnementForm.get('debutAbo')!) }}</mat-error>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Titulaire</mat-label>
+                    <input type="text" matInput formControlName="titulaire">
+                    <mat-error></mat-error>
+                </mat-form-field>
+            </div>
+            <div class="line-input">
+                <mat-form-field appearance="outline" class="w-50">
+                    <mat-label>IBAN</mat-label>
+                    <input type="text" matInput formControlName="iban">
+                    <mat-error>{{ getFormControlErrorText(creationAbonnementForm.get('iban')!) }}</mat-error>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="w-50">
+                    <mat-label>BIC</mat-label>
+                    <input type="text" matInput formControlName="bic">
+                    <mat-error>{{ getFormControlErrorText(creationAbonnementForm.get('bic')!) }}</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="wrapper-save-btn">
+                @if (creationAbonnementForm.valid && !creationAbonnementForm.pristine) {
+                    <button class="btn-main-outline" (click)="sendCreationAbonnement()">
+                        Enregistrer
+                    </button>
+                } @else {
+                    <button class="btn-main-outline disabled">
+                        Enregistrer
+                    </button>
+                }
+            </div>
+        </div>
+
+    }
+}
+
+

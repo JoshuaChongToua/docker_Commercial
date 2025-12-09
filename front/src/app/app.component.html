@@ -1,0 +1,14 @@
+<main class="main">
+    <!--    Si l'utilisateur n'est pas connecté le router outlet l'emmenera vers la page de login (ou reset password) sinon app-side-nav est chargé et un autre router outlet prendra le relais-->
+    @if (isLogged$ | async) {
+        <app-side-nav>
+
+        </app-side-nav>
+    } @else {
+        <router-outlet></router-outlet>
+    }
+</main>
+
+
+
+

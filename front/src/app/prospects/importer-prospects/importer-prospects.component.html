@@ -1,0 +1,162 @@
+<div class="wrapper-blocs-importation-prospects">
+    <div class="bloc custom-shadow importation">
+        <div class="wrapper-heading">
+            <h5>Importer une liste</h5>
+        </div>
+        <div class="wrapper-container-stepper">
+            <div class="container-stepper">
+                <mat-stepper linear #stepper>
+                    <mat-step>
+                        <div class="content-stepper">
+                            <div class="title-stepper">
+                                1. Télécharger le modèle CSV
+                            </div>
+                            <p class="description">
+                                Commencez par télécharger le <span>template CSV</span> mis à disposition. Ce modèle
+                                contient
+                                tous les champs
+                                obligatoires nécessaires à l'import des prospects.
+                            </p>
+                            <div class="wrapper-cta-download">
+                                <a href="assets/file/template_import_prospect.xlsx">
+                                    <button class="btn-main-outline">
+                                        Télécharger le template
+                                    </button>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="wrapper-btn-nav">
+                            <button class="btn-main-outline" matButton matStepperNext>Suivant</button>
+                        </div>
+
+                    </mat-step>
+                    <mat-step>
+                        <div class="content-stepper">
+                            <div class="title-stepper">
+                                2. Compléter tous les champs du fichier
+                            </div>
+                            <p class="description">
+                                Remplissez toutes les colonnes du fichier. Attention : les prospects avec des champs
+                                manquants ne seront pas importés.
+                            </p>
+                        </div>
+                        <div class="wrapper-btn-nav">
+                            <button class="btn-main-outline" matButton matStepperPrevious>Précédent</button>
+                            <button class="btn-main-outline" matButton matStepperNext>Suivant</button>
+                        </div>
+                    </mat-step>
+                    <mat-step>
+                        <div class="content-stepper">
+                            <div class="title-stepper">
+                                3. Utiliser les valeurs autorisées pour les champs spécifiques
+                            </div>
+                            <p class="description">
+                                Le fichier liste <span>toutes les activités disponibles</span> dans la colonne
+                                correspondante. Veillez à sélectionner une activité parmi celles proposées.
+                            </p>
+                            <p class="description">
+                                Le fichier liste également <span>les enseignes sélectionnables.</span> Si l’enseigne
+                                souhaitée n’apparaît pas, veuillez effectuer une demande d’ajout avant de procéder à
+                                l’import.
+                            </p>
+                        </div>
+                        <div class="wrapper-btn-nav">
+                            <button class="btn-main-outline" matButton matStepperPrevious>Précédent</button>
+                            <button class="btn-main-outline" matButton matStepperNext>Suivant</button>
+                        </div>
+                    </mat-step>
+                    <mat-step>
+                        <div class="content-stepper">
+                            <div class="title-stepper">
+                                4. Importer le fichier complété
+                            </div>
+                            <p class="description">
+                                Une fois que le fichier est entièrement rempli et vérifié, vous pouvez l’importer depuis
+                                votre interface utilisateur via le module dédié à l’import de prospects.
+                            </p>
+                        </div>
+                        <div class="wrapper-btn-nav">
+                            <button class="btn-main-outline" matButton matStepperPrevious>Précédent</button>
+                            <button class="btn-main-outline" matButton matStepperNext>Suivant</button>
+                        </div>
+                    </mat-step>
+                    <mat-step>
+                        <div class="content-stepper">
+                            <div class="title-stepper">
+                                5. Statut automatique des prospects importés
+                            </div>
+                            <p class="description">
+                                Les prospects créés via ce processus seront automatiquement classés avec le statut
+                                “Importés” dans votre tableau de suivi des prospects.
+                            </p>
+                        </div>
+                        <div class="wrapper-btn-nav">
+                            <button class="btn-main-outline" matButton matStepperPrevious>Précédent</button>
+                            <button class="btn-main-outline" matButton matStepperNext>Suivant</button>
+                        </div>
+                    </mat-step>
+                    <mat-step>
+                        <div class="content-stepper">
+                            <div class="wrapper-file-input">
+                                <div class="container-file-input d-flex flex-column mb-3"
+                                     [ngClass]="dropZoneHovered ? 'hover': ''" id="drop_zone"
+                                     (drop)="dropHandler($event)" (dragover)="dragOverHandler($event) "
+                                     (dragleave)="dragLeaveHandler($event)" (click)="file_input.click()">
+                                    <svg width="49" height="57" viewBox="0 0 49 57" fill="none"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M43.728 12.7989L35.4511 4.522C32.5346 1.6055 28.6586 0 24.5356 0H11.4375C5.54513 0 0.75 4.79513 0.75 10.6875V46.3125C0.75 52.2049 5.54513 57 11.4375 57H37.5625C43.4549 57 48.25 52.2049 48.25 46.3125V23.7144C48.25 19.5914 46.6445 15.713 43.728 12.7989ZM42.0489 14.478C43.3575 15.7866 44.3526 17.3232 45.001 19H32.8125C30.8484 19 29.25 17.4016 29.25 15.4375V3.249C30.9268 3.89738 32.4634 4.8925 33.772 6.20113L42.0489 14.478ZM45.875 46.3125C45.875 50.8963 42.1463 54.625 37.5625 54.625H11.4375C6.85375 54.625 3.125 50.8963 3.125 46.3125V10.6875C3.125 6.10375 6.85375 2.375 11.4375 2.375H24.5356C25.3289 2.375 26.1103 2.44625 26.875 2.584V15.4375C26.875 18.7103 29.5398 21.375 32.8125 21.375H45.666C45.8038 22.1397 45.875 22.9211 45.875 23.7144V46.3125ZM33.7934 33.6063C34.2518 34.0741 34.2423 34.827 33.7744 35.2854C33.544 35.511 33.2424 35.625 32.9431 35.625C32.6344 35.625 32.328 35.5063 32.0953 35.2687L26.1221 29.165C25.9891 29.032 25.8443 28.9204 25.6875 28.8277V46.3149C25.6875 46.9704 25.1555 47.5024 24.5 47.5024C23.8445 47.5024 23.3125 46.9704 23.3125 46.3149V28.8301C23.1558 28.9251 23.0061 29.0391 22.8684 29.1769L16.9048 35.2711C16.4464 35.7414 15.6959 35.7509 15.2256 35.2901C14.7578 34.8317 14.7483 34.0789 15.2066 33.611L21.1798 27.5072C22.0918 26.5952 23.284 26.1369 24.4763 26.1297C24.4834 26.1297 24.4905 26.1297 24.4976 26.1297C24.5048 26.1297 24.5119 26.1297 24.519 26.1297C25.7113 26.1345 26.9011 26.5905 27.806 27.4977L33.7886 33.611L33.7934 33.6063Z"
+                                        />
+                                    </svg>
+
+                                    <input #file_input type="file" hidden accept=".xlsx"
+                                           #f_input (change)="handleFileInputChange($event)"/>
+                                    <span class="info-regle-upload">Déposez le fichier ou cliquez pour parcourir</span>
+                                    <span class="info-regle-small">Uniquement le fichier téléchargé à l'étape 1 au format .xlsx</span>
+                                    @if (fichierImportForm.has('file')) {
+                                        <span class="filename">{{ fileName }}</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="wrapper-btn-nav">
+                                <button class="btn-main-outline" matButton matStepperPrevious>Précédent</button>
+                                @if (fichierImportForm.has('file')) {
+                                    <button class="btn-main-outline" (click)="sendFileImportForPreview()">
+                                        Importer
+                                    </button>
+                                } @else {
+                                    <button class="btn-main-outline disabled">Importer</button>
+                                }
+                            </div>
+                        </div>
+                    </mat-step>
+                </mat-stepper>
+            </div>
+        </div>
+    </div>
+    <div class="bloc custom-shadow historique">
+        <div class="wrapper-heading">
+            <h5>Historique des importations</h5>
+        </div>
+        <div class="content-histo">
+            <table class="table table-striped">
+                <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Nb. prospects</th>
+                    <th>Realisé par</th>
+                </tr>
+                </thead>
+                <tbody>
+                    @for (importation of histoImportation(); track $index) {
+                        <tr>
+                            <td>{{ importation.created_at | date : 'dd/MM/YYYY HH:mm' }}</td>
+                            <td>{{ importation.nb_prospect }}</td>
+                            <td>{{ importation.user.prenom }} {{ importation.user.nom }}</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

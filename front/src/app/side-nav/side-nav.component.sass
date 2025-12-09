@@ -1,0 +1,159 @@
+@use '../../variables' as *
+
+
+.side-sidenav
+    display: flex
+    align-items: center
+    justify-content: center
+    max-width: 300px
+    min-width: 250px
+    background: var(--bloc-color)
+    padding: 20px 0
+    font-family: "DM Sans", sans-serif !important
+
+    svg
+        fill: var(--text-color-main)
+        max-width: 20px
+
+        &.active
+            fill: $main-color
+
+    mat-expansion-panel.active
+        span.header
+            color: $main-color
+
+        svg
+            fill: $main-color
+
+
+    .container-logo
+        padding: 0 20px
+
+        .wrapper-logo-title
+            display: flex
+            width: 100%
+
+            svg
+                width: 40px
+                height: 40px
+                max-width: unset
+                fill: $main-color
+
+            span.title
+                font-size: 28px !important
+                font-weight: 700
+                color: $main-color
+
+                &.dark
+                    color: var(--text-color-main)
+
+
+    //svg
+    //    width: 90%
+    //    height: auto
+    //    max-width: unset
+
+    .menu
+
+        span
+            //color: var(--text-color-third)
+            color: var(--text-color-main)
+            font-size: 16px !important
+
+
+        a
+            color: var(--text-color-main)
+
+        .active
+            color: $main-color
+            font-weight: bold
+
+            & + svg
+                fill: $main-color
+
+        ul.custom-nav
+            list-style: none
+            padding-left: 0
+
+            & > li
+                min-height: 50px
+
+                ul
+                    list-style: none
+                    padding-left: 20px
+
+                    li
+                        display: flex
+                        align-items: center
+                        min-height: 30px
+                        position: relative
+                        z-index: 100
+
+                        a
+                            text-decoration: none
+                            color: var(--text-color-main)
+
+                            &.active
+                                color: $main-color
+
+
+                &.simple
+                    display: flex
+                    flex-direction: row-reverse
+                    justify-content: start
+                    align-items: center
+                    padding: 0 20px
+
+                    a
+                        text-decoration: none
+                        color: var(--text-color-main)
+
+                        &.active
+                            color: $main-color
+
+                mat-expansion-panel
+                    background-color: transparent
+                    box-shadow: unset
+
+                    mat-expansion-panel-header
+                        padding: 0 20px
+
+                        ::ng-deep span.mat-content
+                            display: flex
+                            align-items: center
+
+                &.logout
+                    display: flex
+                    align-items: center
+                    padding: 0 20px
+                    cursor: pointer
+
+    .wrapper-loader
+        display: flex
+        justify-content: center
+        align-items: center
+
+
+//svg
+//    fill: darkred
+
+.wrapper-toggleButton
+    position: fixed
+    top: 20px
+    left: 20px
+    z-index: 99999
+
+
+    span
+        position: relative
+        z-index: 999
+        cursor: pointer
+
+        svg
+            fill: var(--text-color-main) !important
+
+.main-content
+    padding: 20px
+
+
+

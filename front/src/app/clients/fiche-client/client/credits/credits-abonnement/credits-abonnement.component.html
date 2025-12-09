@@ -1,0 +1,46 @@
+<div class="hors-periode-essai">
+    <div class="infos-consos">
+        <div class="wrapper-type">
+            <span class="type">Abonnement</span>
+        </div>
+        <div class="nb-credits-dispos">
+            <p class="wrapper-nb-credit-abo"><span
+                class="nb">{{ baseAboNbCredits }} crédits</span>
+            </p>
+            <div class="detail-prix">
+                /mois à <span class="color">{{ client.abonnement.prix_ht }} €</span>, engagement sur <span
+                class="color">{{ client.abonnement.duree_engagement }} mois</span>
+            </div>
+            <p class="date-debut-abo">
+                Du {{ client.abonnement.date_debut | date :'dd/MM/yyy' }}
+                au {{ client.abonnement.date_cloture | date :'dd/MM/yyy' }}
+            </p>
+        </div>
+    </div>
+</div>
+<div class="consommation-graphique">
+    <div class="conso-barre-wrapper">
+        <div class="barre-pleine abo">
+            <div class="consommation vert" [style]="{width : pourcentageConsommationAbo + '%'}">
+                <div class="line-abo" [style]="{left: positionnementBarreAbo + '%'}"></div>
+            </div>
+        </div>
+        <div class="conso-ecrite-wrapper abo">
+            @if (consommation <= 1) {
+                <p class="credits-consommes vert"><span
+                    class="fw-bold">{{ consommation }}</span>
+                    crédit consommé
+                </p>
+            } @else {
+                <p class="credits-consommes vert">
+                    <span class="fw-bold">{{ consommation }}</span>
+                    crédits consommés
+                </p>
+            }
+            <p class="credits-abonnement">
+                <span class="fw-bold">{{ creditsAbonnement }}</span>
+                crédits d'abonnement
+            </p>
+        </div>
+    </div>
+</div>

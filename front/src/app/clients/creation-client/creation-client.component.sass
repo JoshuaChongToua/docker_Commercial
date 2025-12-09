@@ -1,0 +1,54 @@
+@use '../../../variables' as *
+
+.wrapper-blocs
+
+    .bloc
+        background-color: var(--bloc-color)
+        border-radius: 15px
+        padding: 20px
+
+        .wrapper-input-radio
+            background-color: var(--bg-color)
+            display: flex
+            padding: 10px
+            border-radius: 50px
+            max-width: fit-content
+
+            label
+                padding: 8px 16px
+                text-align: center
+                border-radius: 50px
+                user-select: none
+                cursor: pointer
+
+            input:checked + label
+                color: #fff !important
+
+        .plateforme-container
+            .wrapper-plateforme
+                label
+                    min-width: 170px
+
+                input:checked + .custom-label.nota
+                    background-color: var(--not-main)
+
+                input:checked + .custom-label.ep
+                    background-color: $ep-vert
+
+                input:checked + .custom-label.nr
+                    background-color: $nr-orange
+
+
+.nota
+    color: var(--not-main)
+    font-weight: bold
+
+.ep
+    color: $ep-vert
+    font-weight: bold
+.nr
+    color: $nr-orange
+    font-weight: bold
+
+
+

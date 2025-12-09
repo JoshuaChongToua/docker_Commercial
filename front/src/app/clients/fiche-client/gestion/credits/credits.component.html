@@ -1,0 +1,76 @@
+<div class="wrapper-credits">
+
+    <div class="header-bloc">
+        <h5>Crédits</h5>
+    </div>
+    <div class="content-bloc">
+        @if (client.abonnement.length == 0) {
+            <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="512"
+                 height="512" x="0" y="0" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512"
+                 xml:space="preserve"
+                 class="">
+            <g>
+            <path fill="#c40050"
+                  d="M141.662 405.646c-12.906-12.905-47.17-51.068-47.395-114.367.008-43.157 16.839-83.75 47.395-114.303l-66.647-66.651C26.641 158.695 0 222.971 0 291.311s26.641 132.616 75.015 180.986c2.929 2.929 6.767 4.393 10.606 4.393s7.678-1.465 10.607-4.394l45.434-45.437c5.858-5.858 5.858-15.355 0-21.213z"
+                  opacity="1" data-original="#9bff00" class="">
+            </path>
+                <path fill="#ffaa32"
+                      d="M436.985 110.324C388.608 61.951 324.333 35.311 256 35.311s-132.608 26.64-180.985 75.014c-5.859 5.859-5.852 15.36 0 21.213l45.434 45.437c5.859 5.859 15.362 5.853 21.215-.001C172.22 146.41 212.826 129.577 256 129.577s83.78 16.833 114.337 47.396a15.003 15.003 0 0 0 10.607 4.395c6.482 0 10.295-4.081 10.607-4.394l45.434-45.437c5.859-5.858 5.853-15.36 0-21.213z"
+                      opacity="1" data-original="#ffe600" class="">
+                </path>
+                <path fill="#ffe600"
+                      d="M436.985 110.324C388.608 61.951 324.333 35.311 256 35.311v94.267c43.174 0 83.78 16.833 114.337 47.396a15.003 15.003 0 0 0 10.607 4.395c6.482 0 10.295-4.081 10.607-4.394l45.434-45.437c5.859-5.859 5.853-15.361 0-21.214z"
+                      opacity="1" data-original="#ffaa32" class="">
+                </path>
+                <path fill="#00d200"
+                      d="M370.338 405.646c12.906-12.905 47.17-51.068 47.395-114.367-.008-43.157-16.839-83.75-47.395-114.303l66.647-66.651C485.359 158.695 512 222.971 512 291.311s-26.641 132.616-75.015 180.986c-2.929 2.929-6.767 4.393-10.606 4.393s-7.678-1.465-10.607-4.394l-45.434-45.437c-5.858-5.858-5.858-15.355 0-21.213z"
+                      opacity="1" data-original="#ff1e5a" class="">
+                </path>
+                <path fill="#ff1e5a"
+                      d="M94.267 291.279c.008-43.157 16.839-83.75 47.395-114.303l-66.647-66.651C26.641 158.695 0 222.971 0 291.311z"
+                      opacity="1" data-original="#00d200" class="">
+                </path>
+                <path fill="#9bff00"
+                      d="M370.338 405.646c12.906-12.905 47.17-51.068 47.395-114.367l94.267.032c0 68.34-26.641 132.616-75.015 180.986-2.929 2.929-6.767 4.393-10.606 4.393s-7.678-1.465-10.607-4.394l-45.434-45.437c-5.858-5.858-5.858-15.355 0-21.213z"
+                      opacity="1" data-original="#c40050" class="">
+                </path>
+                <g id="aiguille" transform-origin="256 290"
+                   [ngStyle]="{transform: 'rotate('+soldeCreditsAiguille()+'deg)'}">
+                <path [attr.fill]="isDarkTheme() ? '#505770' : '#003c50'"
+                      d="M289.328 257.986c-18.377-18.377-48.279-18.377-66.657 0-23.216 23.216-96.066 137.311-104.296 150.245a15 15 0 0 0 20.708 20.708c12.933-8.23 127.029-81.08 150.245-104.296 18.378-18.378 18.378-48.28 0-66.657z"
+                      opacity="1" data-original="#003c50" class="">
+
+                </path>
+                    <path [attr.fill]="isDarkTheme() ? '#424c6f' : '#001428'"
+                          d="M289.328 257.986 120.424 426.89a15 15 0 0 0 18.66 2.048c12.933-8.23 127.029-81.08 150.245-104.296 18.377-18.377 18.377-48.279-.001-66.656z"
+                          opacity="1" data-original="#001428" class="">
+                </path>
+                </g>
+            </g>
+        </svg>
+            <div class="infos-conso d-flex">
+                <div class="solde d-flex flex-column">
+                    Solde actuel:
+                    <span>
+                {{ soldeActuel() }}
+            </span>
+                </div>
+                <div class="solde-dernier-achat d-flex flex-column">
+                    Solde au dernier achat:
+                    <span>{{ soldeDernierAchat() }}</span>
+                </div>
+            </div>
+
+            <div class="wrapper-btn d-flex flex-column">
+                @if (soldeActuel() > 0) {
+                    <button class="btn-main-outline" (click)="resetCredits()">Remise à 0 crédit</button>
+                } @else {
+                    <button class="btn-main-outline disabled">Remise à 0 crédit</button>
+                }
+            </div>
+
+        } @else {
+            Abonnement en cours pour le client
+        }
+    </div>
+</div>

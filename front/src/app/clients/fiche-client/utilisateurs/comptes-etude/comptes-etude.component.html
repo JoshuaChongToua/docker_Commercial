@@ -1,0 +1,38 @@
+<div class="wrapper-comptes-etude">
+    <div class="wrapper-bloc custom-shadow">
+
+        <div class="bloc">
+
+            <div class="header-bloc">
+                <h5>Tous les utilisateurs</h5>
+            </div>
+            <div class="content-bloc">
+                <div class="wrapper-ag-grid">
+                    <div class="wrapper-search-and-refresh d-flex">
+                        <app-search-bar (searchChange)="onFilterTextBoxChanged($event)"></app-search-bar>
+                        <button class="btn-main-outline" (click)="createUtilisateurEtude()">
+                            Ajouter un utilisateur
+                        </button>
+                        <app-refresh-component (refresh)="refreshListeUtilisateurs()"></app-refresh-component>
+                    </div>
+                    <ag-grid-angular class="ag-theme-alpine" style="height: 35vh;width: auto;" [columnDefs]="colDefs"
+                                     [defaultColDef]="defaultColDef" [rowData]="rowData" [rowHeight]="50"
+                                     [animateRows]="true"
+                                     [pagination]="true" [paginationPageSize]="paginationPageSize"
+                                     (gridReady)="onGridReady($event)"
+                                     [localeText]="localeTextFr" [gridOptions]="gridOptions"
+                                     [suppressRowHoverHighlight]="true"
+                                     (firstDataRendered)="firstDataRendered($event)" [context]="context">
+                    </ag-grid-angular>
+                </div>
+            </div>
+            @if (displayCopiedNotif()) {
+                <div class="notif-copied"
+                     [ngStyle]="{position:'absolute',left:notifCopiedX+'px' , top:notifCopiedY+'px', backgroundColor:'#333', transform: 'translate(50%, -50%)'}">
+                    Copied
+                </div>
+            }
+        </div>
+
+    </div>
+</div>

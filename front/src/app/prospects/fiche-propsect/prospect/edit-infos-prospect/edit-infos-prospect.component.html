@@ -1,0 +1,144 @@
+<div class="top-card d-flex justify-content-between">
+    <h5>Edition Informations</h5>
+    <div class="cta-switch-edit-infos" (click)="switchToInfosNonEditableMode()">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M0.125 10.3674V12.5208C0.125 12.7191 0.280833 12.8749 0.479167 12.8749H2.6325C2.72458 12.8749 2.81667 12.8395 2.88042 12.7687L10.6154 5.04077L7.95917 2.38452L0.23125 10.1124C0.160417 10.1833 0.125 10.2683 0.125 10.3674ZM12.6696 2.98661C12.9458 2.71036 12.9458 2.26411 12.6696 1.98786L11.0121 0.330356C10.7358 0.0541064 10.2896 0.0541064 10.0133 0.330356L8.71708 1.62661L11.3733 4.28286L12.6696 2.98661V2.98661Z"
+                fill="#4318FF"/>
+        </svg>
+    </div>
+</div>
+
+<!--<div class="wrapper-infos" [formGroup]="editInfosProspectForm" [ngClass]="editInfoUser() ? 'edit': ''">-->
+<form class="wrapper-infos edit" [formGroup]="editInfosProspectForm">
+    <div class="line d-flex">
+        <mat-form-field appearance="outline">
+            <mat-label class="nom-info">Société</mat-label>
+            <input matInput formControlName="societe"/>
+            <mat-error>{{ getFormControlErrorText(editInfosProspectForm.get('societe')!) }}</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label class="nom-info">CRPCEN</mat-label>
+            <input matInput formControlName="crpcen"/>
+            <mat-error>{{ editInfosProspectForm.get('crpcen')?.errors?.['doublon'] || getFormControlErrorText(editInfosProspectForm.get('crpcen')!) }}</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label class="nom-info">SIREN</mat-label>
+            <input matInput formControlName="siren"/>
+            <mat-error>{{ getFormControlErrorText(editInfosProspectForm.get('siren')!) }}</mat-error>
+        </mat-form-field>
+    </div>
+    <div class="line d-flex">
+        <mat-form-field appearance="outline">
+            <mat-label class="nom-info">Plateforme</mat-label>
+            <mat-select formControlName="plateforme">
+                @for (plateforme of allPlateformes | async; track $index) {
+                    <mat-option [value]="plateforme.id">{{ plateforme.libelle }}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label class="nom-info">Activité</mat-label>
+            <mat-select formControlName="activite">
+                @for (activite of listeActivites | async; track $index) {
+                    <mat-option [value]="activite.id">{{ activite.nom }}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label>Logiciel</mat-label>
+            <mat-select formControlName="logiciel">
+                <mat-option [value]="null"> -- Aucun --</mat-option>
+                @for (logiciel of listeLogiciels | async; track logiciel.id) {
+                    @if (logiciel.actif) {
+                        <mat-option [value]="logiciel.id">{{ logiciel.nom }}</mat-option>
+                    }
+                }
+            </mat-select>
+            <mat-error></mat-error>
+        </mat-form-field>
+    </div>
+    <div class="line">
+        <mat-form-field appearance="outline">
+            <mat-label>Forme Juridique</mat-label>
+            <mat-select formControlName="forme_juridique">
+                <mat-option [value]="null"> -- Aucun --</mat-option>
+                @for (fj of listeFormesJuridiques | async; track fj.id) {
+                    <mat-option [value]="fj.id">{{ fj.libelle }}</mat-option>
+                }
+            </mat-select>
+            <mat-error></mat-error>
+        </mat-form-field>
+    </div>
+    <div class="line d-flex">
+        <mat-form-field appearance="outline">
+            <mat-select formControlName="civilite">
+                <mat-option [value]="1">Monsieur</mat-option>
+                <mat-option [value]="2">Madame</mat-option>
+                <mat-option [value]="3">Maître</mat-option>
+            </mat-select>
+            <mat-label class="nom-info">Civilité</mat-label>
+            <mat-error>{{ getFormControlErrorText(editInfosProspectForm.get('civilite')!) }}</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label class="nom-info">Nom dirigeant</mat-label>
+            <input matInput formControlName="nom_dirigeant"/>
+            <mat-error>{{ getFormControlErrorText(editInfosProspectForm.get('nom_dirigeant')!) }}</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label class="nom-info">Prénom</mat-label>
+            <input matInput formControlName="prenom_dirigeant"/>
+            <mat-error>{{ getFormControlErrorText(editInfosProspectForm.get('prenom_dirigeant')!) }}</mat-error>
+        </mat-form-field>
+    </div>
+    <div class="line d-flex">
+        <mat-form-field appearance="outline">
+            <mat-label class="nom-info">Téléphone</mat-label>
+            <input matInput formControlName="telephone"/>
+            <mat-error>{{ getFormControlErrorText(editInfosProspectForm.get('telephone')!) }}</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label class="nom-info">Mail</mat-label>
+            <input matInput formControlName="mail"/>
+            <mat-error>{{ editInfosProspectForm.get('mail')?.errors?.['doublon'] || getFormControlErrorText(editInfosProspectForm.get('mail')!) }}</mat-error>
+        </mat-form-field>
+    </div>
+    <div class="line d-flex">
+        <mat-form-field appearance="outline">
+            <mat-label class="nom-info">Adresse</mat-label>
+            <input matInput formControlName="adresse"/>
+            <mat-error>{{ getFormControlErrorText(editInfosProspectForm.get('adresse')!) }}</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label class="nom-info">Code Postal</mat-label>
+            <input matInput formControlName="code_postal"/>
+            <mat-error>{{ getFormControlErrorText(editInfosProspectForm.get('code_postal')!) }}</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label class="nom-info">Ville</mat-label>
+            <input matInput formControlName="ville"/>
+            <mat-error>{{ getFormControlErrorText(editInfosProspectForm.get('ville')!) }}</mat-error>
+        </mat-form-field>
+    </div>
+    <div class="line d-flex infos-complementaires">
+        <mat-form-field appearance="outline">
+            <mat-label class="nom-info">Infos. complémentaires</mat-label>
+            <input matInput formControlName="informations_complementaires"/>
+            <mat-error>{{ getFormControlErrorText(editInfosProspectForm.get('informations_complementaires')!) }}</mat-error>
+        </mat-form-field>
+    </div>
+
+    <div class="wrapper-save-btn position-relative">
+        @if (!sendingLoader()) {
+            @if (editInfosProspectForm.valid && !editInfosProspectForm.pristine) {
+                <button (click)="sendEditInfos()" class="btn-main-outline">Enregistrer</button>
+            } @else {
+                <button class="btn-main-outline disabled">Enregistrer</button>
+            }
+        } @else {
+            <app-loader-logo [width]="30" [height]="30"></app-loader-logo>
+        }
+    </div>
+</form>
+
+

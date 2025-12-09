@@ -1,0 +1,193 @@
+@use '../../../../variables' as *
+
+.bloc.show
+    background-color: var(--bloc-color)
+    padding: 25px
+    border-radius: 15px
+    h4
+        margin: 0
+
+    .wrapper-header
+        display: flex
+        align-items: center
+        gap: 15px
+
+        h2
+            margin: 0
+
+        .wrapper-icon
+            display: flex
+            justify-content: center
+            padding: 15px
+            border-radius: 15px
+
+            svg
+                width: 20px
+                height: 20px
+                fill: #ffffff
+
+            &.commentaires
+                background-color: $main-color
+
+            &.rdv
+                background-color: $rendez-vous-color
+
+    .wrapper-cross-btn
+        display: flex
+        justify-content: end
+        flex-grow: 1
+
+        .cross-btn
+            padding: 15px
+            border-radius: 15px
+            background-color: var(--bg-color)
+            display: flex
+            justify-content: center
+            align-items: center
+            border: none !important
+            outline: none !important
+
+            &:hover
+                svg
+                    fill: $error-color !important
+
+            svg
+                width: 18px
+                height: 18px
+                fill: var(--text-color-main)
+
+    .infos-contact-wrapper
+        margin-top: 30px
+        display: flex
+        flex-direction: column
+        gap: 20px
+
+        .line
+            width: 100%
+            display: flex
+            justify-content: space-between
+
+            .libelle-data
+                display: flex
+                flex-direction: column
+                width: 50%
+
+                .libelle
+                    color: var(--text-color-second)
+                    font-size: 14px
+
+                .data
+                    font-weight: bold
+
+                    a
+                        display: flex
+                        align-items: center
+
+                    svg
+                        margin-left: 10px
+
+                    &.plateforme
+                        display: flex
+                        gap: 10px
+
+                        .pastille
+                            display: block
+                            width: 20px
+                            height: 20px
+                            border-radius: 50px
+
+                            &.nota
+                                background-color: $not-dore
+
+                            &.natural
+                                background-color: $nr-orange
+
+                            &.ere
+                                background-color: $ep-vert
+
+    .infos-alerte-rdv-wrapper
+        display: flex
+        flex-direction: column
+        gap: 15px
+        margin-top: 30px
+
+        .line
+            display: flex
+            gap: 15px
+
+            & > div
+                width: 50%
+
+            .date-heure-rdv
+                display: flex
+                flex-direction: column
+
+            .libelle
+                color: var(--text-color-second)
+                font-size: 14px
+
+            .data
+                display: flex
+                gap: 10px
+
+                span
+                    font-weight: bold
+
+    .wrapper-statut
+        .libelle
+            color: var(--text-color-second)
+            font-size: 14px
+
+        .custom-radio-traitement
+            display: flex
+            gap: 20px
+
+            label
+                min-width: 35%
+                background-color: #F4F7FE
+                color: #AEB8D5
+                border-radius: 10px
+                padding: 15px 15px
+                text-align: center
+                cursor: pointer
+                display: flex
+                justify-content: center
+                transition: 0.5s all ease-in-out
+                font-weight: bold
+                user-select: none
+
+            input:checked + label.a-traiter
+                background-color: $light-red
+                color: $error-color
+                flex-grow: 1
+
+
+            input:checked + label.traitee
+                background-color: $light-green
+                color: $validation-color
+                flex-grow: 1
+
+    .services-choice
+        margin-top: 30px
+        padding: 0 !important
+
+    .wrapper-btn
+        display: flex
+        justify-content: space-between
+        gap: 20px
+        margin-top: 30px
+
+        .btn-edit, .btn-remove
+            width: 50%
+
+            button
+                width: 100%
+
+                &.remove
+                    border-color: var(--text-color-third)
+                    color: var(--text-color-third)
+
+                    &:hover
+                        background-color: transparent
+                        color: $error-color !important
+                        border-color: $error-color !important

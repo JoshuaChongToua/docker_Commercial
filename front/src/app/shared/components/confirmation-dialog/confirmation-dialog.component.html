@@ -1,0 +1,30 @@
+<div class="container-coonfirm">
+    <div class="wrapper-title">
+        <h2 mat-dialog-title class="title">{{ this.title }}</h2>
+    </div>
+    <mat-dialog-content>
+        <div class="wrapper-msg">
+            <p class="message">{{ this.message }}</p>
+        </div>
+        @if (crpcen) {
+            <app-crpcen-association></app-crpcen-association>
+        }
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div class="wrapper-cta">
+            <button class="btn-main-outline cancel" mat-button mat-dialog-close
+                    (click)="cancel()">{{ this.btnCancelText | titlecase }}
+            </button>
+            @if (crpcen) {
+                <button [ngClass]="crpcenIsValid() ? 'btn-main' : 'btn-main disabled'" mat-button mat-dialog-close
+                        [disabled]="!crpcenIsValid()"
+                        (click)="confirm()">{{ this.btnOkText | titlecase }}
+                </button>
+            } @else {
+                <button class="btn-main" mat-button mat-dialog-close cdkFocusInitial
+                        (click)="confirm()">{{ this.btnOkText | titlecase }}
+                </button>
+            }
+        </div>
+    </mat-dialog-actions>
+</div>

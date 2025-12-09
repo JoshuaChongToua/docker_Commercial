@@ -1,0 +1,71 @@
+<div class="wrapper-content-indicateur-top-bar">
+    <div class="wrapper-bloc custom-shadow">
+        <div class="header-bloc">
+            <h5>Clients en fin de pack
+            </h5>
+        </div>
+        <div class="container-plateforme-cta">
+            <div class="wrapper-plateforme d-flex">
+                <div class="input-label">
+                    <input class="d-none" type="checkbox" id="not" (change)="togglePlateformeSelection('NOT')"
+                           [checked]="selectedPlateformes.includes('NOT')">
+                    <label class="custom-label nota" for="not">Nota Risques Urba</label>
+                </div>
+                <div class="input-label">
+                    <input class="d-none" type="checkbox" id="ep" (change)="togglePlateformeSelection('EP')"
+                           [checked]="selectedPlateformes.includes('EP')">
+                    <label class="custom-label ep" for="ep">Ere Pro</label>
+                </div>
+                <div class="input-label">
+                    <input class="d-none" type="checkbox" id="nr" (change)="togglePlateformeSelection('NR')"
+                           [checked]="selectedPlateformes.includes('NR')">
+                    <label class="custom-label nr" for="nr">Natural Risks</label>
+                </div>
+            </div>
+            @if (this.selectedPlateformes.length > 0) {
+                <div class="btn-nouveaux-clients">
+                    <button class="btn-main-outline" (click)="loadClients()">Charger les clients</button>
+                </div>
+            } @else {
+                <i>Veuillez choisir au moins une plateforme</i>
+                <div class="btn-nouveaux-clients">
+                    <button class="btn-main disabled">Charger les clients</button>
+                </div>
+            }
+        </div>
+
+
+        <div class="wrapper-bloc-grid">
+            <div class="content-bloc ag-grid-search ">
+                <div class="wrapper-ag-grid">
+                    <div class="wrapper-search-and-refresh">
+                        <app-search-bar (searchChange)="onFilterTextBoxChanged($event)"></app-search-bar>
+                    </div>
+                    @if (!this.clientsLoader()) {
+                        <ag-grid-angular class="ag-theme-alpine" style="height: 55vh;width: auto;"
+                                         [columnDefs]="colDefs"
+                                         [defaultColDef]="defaultColDef" [rowData]="rowData" [rowHeight]="50"
+                                         [animateRows]="true"
+                                         [pagination]="true" [paginationPageSize]="paginationPageSize"
+                                         (gridReady)="onGridReady($event)"
+                                         [localeText]="localeTextFr" [gridOptions]="gridOptions"
+                                         [suppressRowHoverHighlight]="true"
+                                         (firstDataRendered)="firstDataRendered($event)" [context]="context"
+                        >
+                        </ag-grid-angular>
+                    } @else if ((this.selectedPlateformes.length > 0) && this.loadClientClicked()) {
+                        <div class="loader-center">
+                            <app-loader-logo [width]="35" [height]="35"></app-loader-logo>
+                        </div>
+                    }
+                </div>
+            </div>
+            @if (displayCopiedNotif()) {
+                <div class="notif-copied"
+                     [ngStyle]="{position:'absolute',left:notifCopiedX+'px' , top:notifCopiedY+'px', backgroundColor:'#333', transform: 'translate(50%, -50%)'}">
+                    Copied
+                </div>
+            }
+        </div>
+    </div>
+</div>

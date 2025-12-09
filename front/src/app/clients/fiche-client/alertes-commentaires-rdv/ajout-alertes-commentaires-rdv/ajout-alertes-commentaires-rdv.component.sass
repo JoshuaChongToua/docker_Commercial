@@ -1,0 +1,157 @@
+@use '../../../../../variables' as *
+
+.pop-up-window
+    background-color: var(--bloc-color)
+    flex-direction: column
+    height: 100%
+    padding: 20px
+    border-radius: 15px
+
+    .title
+        span
+            padding: 0
+            font-size: 20px
+            font-weight: 700
+
+    .custom-bloc-ajout
+
+        .wrapper-line
+
+            .btn-bottom
+                display: flex
+                justify-content: space-between
+                margin-top: 20px
+
+            
+            //&.retour
+            //    border: 2px solid $opacity-color !important
+            //    background-color: var(--bloc-color)
+            //    color: $opacity-color !important
+            //    padding: 10px 50px
+            //
+            //    &:hover
+            //        background-color: $opacity-color
+            //        color: $main-color-dark !important
+            //
+            //&.ajouter
+            //    background-color: $main-color-dark
+            //    padding: 10px 50px
+            //    border: 2px solid $main-color !important
+            //
+            //    &:hover
+            //        background: $main-color
+            //        color: $main-color-dark !important
+            //        border: 2px solid $main-color !important
+            //
+            //&.disabled
+            //    color: lighten($main-color, 20%) !important
+            //    padding: 10px 50px
+            //
+            //    &:hover
+            //        color: lighten($main-color, 20%) !important
+            //        background-color: var(--bloc-color)
+
+
+            .wrapper-btn
+                width: 35%
+
+                &.client
+                    width: 100%
+
+                &.switch
+                    display: flex
+                    border-radius: 50px
+                    background: var(--bg-color)
+                    justify-content: center
+                    width: 100%
+                    margin-top: 20px
+                    margin-bottom: 30px
+
+                    &.page-client
+                        margin-top: 0
+
+                    .btn-main
+                        color: var(--text-color-light) !important
+                        font-weight: 700
+                        padding: 10px 10px
+                        font-size: 14px
+                        flex-grow: 1
+
+                        &.btn-alerte
+                            min-width: 30%
+
+                        &.btn-commentaire
+                            min-width: 35%
+
+                        &.btn-rdv
+                            min-width: 35%
+
+                        &.transparent
+                            color: var(--text-color-main) !important
+                            background: var(--bg-color)
+
+                .btn-main-outline
+                    width: 100%
+
+
+            &.form
+                .line
+                    flex-direction: column
+                    //margin-bottom: 20px
+
+                    &.date-input
+                        gap: 20px
+                        flex-direction: row
+
+                        &.alertes
+
+                            .input
+                                width: 100%
+
+                                mat-form-field
+                                    width: 100%
+
+                        &.rdv
+                            .input
+                                width: 50%
+
+                            mat-form-field
+                                width: 100%
+
+                            .rdv-date-fin
+                                width: calc((100% - 40px) / 2)
+
+
+                    .mdc-text-field--outlined
+                        --mdc-outlined-text-field-container-shape: 16px
+
+                    .plus-email
+                        background-color: $main-color
+                        color: $main-color-dark !important
+                        padding: 1px 5px
+                        border-radius: 7px
+
+                    .mat-pseudo-checkbox
+                        content: ''
+                        width: 15px
+                        height: 15px
+                        border: 1px solid $main-color
+                        position: absolute
+                        left: -25px
+                        top: 50%
+                        transform: translateY(-50%)
+                        border-radius: 4px
+
+                    textarea
+                        height: 50px
+                        max-height: 150px
+                        white-space: pre-wrap
+                        overflow-wrap: break-word
+
+                .services-title
+                    padding-bottom: 5px
+
+                    span
+                        padding: 0
+                        font-size: 20px
+                        font-weight: 700

@@ -1,0 +1,104 @@
+@use '../../../../variables' as *
+
+$loader--width: 250px
+$loader-dot--size: 20px
+
+.container-loader
+    height: 100%
+    width: 100%
+    position: absolute
+    top: 0
+    left: 0
+    z-index: 9999999
+    background-color: transparent
+    display: flex
+    align-items: center
+
+    &.overlay
+        background-color: rgba(0, 0, 0, 0.4)
+
+
+.loader
+    height: $loader-dot--size
+    width: $loader--width
+    margin: 0 auto
+
+    &--dot
+        animation: loader ease-in-out 3s infinite
+        height: $loader-dot--size
+        width: $loader-dot--size
+        border-radius: 100%
+        background-color: black
+        position: absolute
+
+        &:first-child
+            background-color: $nr-noir
+            animation-delay: 0.5s
+
+        &:nth-child(2)
+            background-color: $nr-orange
+            animation-delay: 0.4s
+
+        &:nth-child(3)
+            background-color: $ep-vert
+            animation-delay: 0.3s
+
+        &:nth-child(4)
+            background-color: $ep-bleu-second
+            animation-delay: 0.2s
+
+        &:nth-child(5)
+            background-color: $not-dore
+            animation-delay: 0.1s
+
+        &:nth-child(6)
+            background-color: $not-blue
+            animation-delay: 0s
+
+
+    &--text
+        position: absolute
+        bottom: 0
+        left: 50%
+        width: 4rem
+        margin: auto
+        transform: translateX(-50%)
+
+//&:after
+//  content: "Chargement"
+//  font-weight: bold
+//  animation: loading-text 3s infinite
+//  display: flex
+//  justify-content: center
+//
+
+
+
+@keyframes loader
+    15%
+        transform: translateX(0)
+
+    45%
+        transform: translateX($loader--width - $loader-dot--size)
+
+    65%
+        transform: translateX($loader--width - $loader-dot--size)
+
+    95%
+        transform: translateX(0)
+
+
+@keyframes loading-text
+    0%
+        content: "Chargement"
+
+    25%
+        content: "Chargement."
+
+    50%
+        content: "Chargement.."
+
+    75%
+        content: "Chargement..."
+
+
